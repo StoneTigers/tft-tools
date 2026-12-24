@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>콜라보 스미치 빌드업</title>
+<style>
+:root{--bg:#14121f;--card:#1f1c30;--line:#34304d;--ink:#ece8ff;--dim:#a39dc4;--acc:#ffb347;--ok:#5fd6a8;--pink:#ff6fb0;--col:#58c7ff;
+--c1:#8a8f9c;--c2:#3fb871;--c3:#3c8fe0;--c4:#b35ce6;--c5:#f0b43c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:26px 0 10px}.sub{color:var(--dim);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.note{color:var(--dim);font-size:13px;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,button,input{font:inherit;color:var(--ink);background:#2b2742;border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+button{cursor:pointer}button.main{background:linear-gradient(90deg,var(--pink),var(--acc));color:#1a0f00;font-weight:700;border:0;padding:8px 16px}
+button.on{border-color:var(--col);background:#163447}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:10px;max-height:330px;overflow:auto;padding:12px 4px 4px}
+.costh{grid-column:1/-1;font-size:12.5px;color:var(--dim);margin-top:4px}
+.u{width:62px;text-align:center;font-size:11.5px;position:relative;cursor:pointer;outline:none}
+.u .pic{width:54px;height:54px;border-radius:10px;overflow:hidden;border:3px solid var(--c1);margin:0 auto 2px;background:#0d0c16}
+.u .pic svg{width:100%;height:100%;display:block}
+.u.dim .pic{opacity:.35}.u.dim{color:var(--dim)}
+.u.sel .pic{box-shadow:0 0 0 3px var(--col),0 0 12px var(--col)}
+.u.new .pic{box-shadow:0 0 0 2px var(--ok),0 0 12px var(--ok)}
+.u.hold .pic{opacity:.5;border-style:dashed}
+.u .tag{position:absolute;top:-4px;right:0;font-size:10px;padding:0 4px;border-radius:6px;font-weight:700}
+.tag.co{background:var(--col);color:#04202e}.tag.hd{background:var(--acc);color:#2a1a00}.tag.lk{background:var(--pink);color:#2a0b18}
+.u .tip{display:none;position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);z-index:9;background:#0b0a14;border:1px solid var(--acc);border-radius:8px;padding:5px 8px;white-space:nowrap;font-size:12px;text-align:left;box-shadow:0 4px 14px #0009;pointer-events:none}
+.u .tip b{display:block;color:var(--acc)}.u:hover .tip,.u:focus .tip{display:block}
+.units{display:flex;flex-wrap:wrap;gap:6px}
+.meter{display:flex;gap:4px;margin:8px 0 2px}.meter i{flex:1;height:11px;border-radius:4px;background:#2b2742}.meter i.on{background:linear-gradient(90deg,var(--pink),var(--acc))}
+.tr{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.tr span{font-size:12px;padding:1px 7px;border-radius:6px;background:#2d2a45}.tr span em{font-style:normal;color:var(--acc);margin-left:3px}.tr span.co{background:#163447;color:var(--col)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.opt{cursor:pointer;padding:10px 12px}.opt.cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.opt .mini{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.opt .mini span{font-size:11.5px;padding:0 6px;border-radius:5px;background:#2b2742}.opt .mini span.c{background:#163447;color:var(--col)}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center}@media(max-width:700px){.step{grid-template-columns:1fr}}
+.when{font-weight:700;color:var(--acc)}.when small{display:block;color:var(--dim);font-weight:400;font-size:12px}
+.cnt{font-weight:700}.cnt.full{color:var(--ok)}
+.warn{border-color:#7a5a20;background:#2a2316}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}.subs{border-collapse:collapse;font-size:13px;margin-top:6px}.subs td{padding:3px 10px 3px 0;border-bottom:1px solid var(--line);vertical-align:top}.subs td:first-child{color:var(--acc);white-space:nowrap}.u.own .pic{position:relative;box-shadow:0 0 0 3px var(--ok)!important;opacity:1!important;border-style:solid!important}
+.u.own .pic::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;background:rgba(20,90,60,.55);text-shadow:0 1px 3px #000}
+.u.own{color:var(--ok)}[data-own]{cursor:pointer}.ownbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}.when small.ownc,.ownc{font-weight:700;color:var(--ok);font-size:13px;margin-top:4px}.itl{margin:6px 0 4px;padding-left:20px;font-size:13.5px}.itl li{margin:2px 0}.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;margin:3px 4px 0 0;border:1px solid var(--line);background:#2b2742}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+a{color:#9fc4ff}.foot{margin-top:30px;font-size:12.5px;color:var(--dim)}
+</style></head><body><div class="wrap">
+<h1>콜라보로 스미치까지 빌드업</h1>
+<p class="sub">이번 판에 <b style="color:var(--col)">콜라보</b> 특성을 받은 챔피언을 고르면, <b>콜라보 3명(켜짐)을 유지하면서</b> 9레벨에 스미치를 열고, 10레벨에 소나까지 넣는 빌드업을 찾아 줘요.</p>
+
+<div class="card warn"><b style="color:var(--acc)">규칙 요약</b>
+<div class="note" style="color:var(--ink)">• 스미치 해금: <b>일반 특성 9개 동시 활성</b>. Mobalytics는 9레벨 조건도 적었고, SeeMeta는 레벨 조건을 쓰지 않았어요.<br>
+• 콜라보: 판마다 <b>5~6명 묶음</b>(전체 40가지)이 콜라보 특성을 받아요(op.gg). <b>3명부터 켜지는</b> 일반 특성이라 9개에 들어가요. 콜라보를 받아도 원래 특성은 그대로예요. 다만 이 두 가지는 출처에 직접 쓰여 있지 않아서 제가 추정한 거예요.<br>
+• 소나(7코, 프로듀서·콜라보) 해금: <b>콜라보 챔피언이 플레이어 전투에서 영감을 20번 받기</b>(SeeMeta). 영감은 콜라보 챔피언이 피해를 8번 주거나 받을 때마다 생겨요(MOBAFire). 그래서 초반부터 콜라보 3명을 켜 두는 덱을 찾아요(3명이면 켜져요). 콜라보가 켜져 있어야 영감이 쌓인다는 부분은 제 추정이에요.</div></div>
+
+<h2>1. 이번 판 콜라보 챔피언 고르기 <span class="note" id="selN"></span></h2>
+<div class="card">
+  <div class="row"><select id="preset" style="max-width:100%"><option value="">op.gg에서 확인한 묶음 고르기…</option></select>
+  <button id="clr">모두 지우기</button>
+  <label class="note"><input type="checkbox" id="five"> 5코스트도 조합에 넣기</label>
+  <label class="note"><input type="checkbox" id="lock"> 해금 유닛도 넣기</label></div>
+  <div class="row" style="margin-top:8px"><span class="note" style="margin:0"><b style="color:var(--acc)">일찍 먹은 상징</b> (있으면 고르세요):</span>
+  <select class="emb"></select><select class="emb"></select><select class="emb"></select></div>
+  <div class="note">상징 1개 = 그 특성 1명 추가로 계산해요. 상징은 원래 그 특성이 없는 유닛에게 들려야 효과가 있어요. 조합법은 METAsrc 기준이에요.</div>
+  <div class="note">초상화를 눌러서 고르세요(파란 테두리). 마우스를 올리면 특성이 보여요.</div>
+  <div class="picker" id="picker"></div>
+<div class="row" style="margin-top:8px"><button id="modeBtn">콜라보 없이: 꺼짐</button><span class="note" id="pickHint"></span></div>
+<div class="note" id="deckNote" style="color:var(--acc);font-weight:700"></div>
+  <div class="row" style="margin-top:10px"><button class="main" id="go">조합 찾기</button><span class="note" id="status"></span></div>
+</div>
+
+<div id="out" style="display:none">
+<h2>2. 9레벨 조합 고르기</h2>
+<div class="note">콜라보 3명 이상을 넣어 콜라보를 켜 두면서 9레벨에 일반 특성 9개를 켜는 조합이에요. <b>힘 점수</b>가 높은 순이에요. 힘 점수는 op.gg 메타 덱 성적(그 유닛이 핵심인 덱의 평균 등수)과 코스트로 매기고, 실제로 모을 수 있게 <b>코스트 분포</b>(9레벨 기준 1~2코 3명 이상, 3코는 2명 위주, 4코는 1~2명)를 맞춰요. 실제 승률이 아니라 대략적인 지표예요. 하나를 누르면 아래 빌드업이 바뀌어요. 파란 칸이 콜라보 챔피언이에요.</div>
+<div class="note" id="ownNote" style="color:var(--acc);font-weight:700;min-height:1em"></div>
+<div class="opts" id="opts"></div>
+<h2>3. 단계별 빌드업</h2>
+<div class="ownbar"><span class="note" style="margin:0">체크리스트처럼 쓰세요: 이미 가진 유닛의 초상화를 누르면 <b style="color:var(--ok)">✓ 보유</b> 표시가 돼요. 다시 누르면 풀려요.</span><button id="replan" class="main" style="padding:6px 12px">가진 유닛으로 다시 짜기</button><button id="ownClr">보유 표시 모두 지우기</button><span class="note" id="replanMsg" style="margin:0;color:var(--acc);font-weight:700"></span></div>
+<div class="legend note"><span style="color:var(--ok)">■</span> 새로 넣기 · <span style="color:var(--acc)">■</span> 대기석에 들고 있기 · <span style="color:var(--col)">■</span> 콜라보 · 레벨업 시점은 추천기 결과에 맞춘 추정이에요</div>
+<div class="steps" id="steps"></div>
+<h2>4. 10레벨 최종 덱 (4~5코스트만)</h2>
+<div class="note">위 빌드업으로 해금을 마친 뒤 10레벨에서 갈아탈 덱이에요. 스미치·소나 말고는 <b>4~5코스트만</b> 써요. 해금하고 나면 특성 9개나 콜라보를 맞출 필요가 없어서, 유닛 힘(코스트 + op.gg 메타 덱 성적)과 켜진 특성 수로 골랐어요. 해금 유닛은 빼고 계산했고, 점수가 비슷하면 서로 다른 유닛으로 짠 대안을 보여 줘요. 실제 승률이 아니라 대략적인 지표예요.</div>
+<h3 style="margin:14px 0 8px">스미치 + 소나 (10레벨, 10명)</h3><div class="grid2" id="finB"></div>
+<h3 style="margin:14px 0 8px">스미치만 열렸을 때 (10레벨, 10명)</h3><div class="grid2" id="finA"></div>
+<div class="card" style="margin-top:12px"><b>통계로 확인된 스미치 덱 (참고, 해금 유닛 포함)</b><div class="note" style="color:var(--ink)">
+• 클래식 스미치: 루시안·나서스·갈리오·크산테·진·멜·쓰레쉬·블라디미르 + 스미치 → 평균 2.59등, 4등 안 86% (18,044판, metabot)<br>
+• 위 덱 + 렐 (10명) → 평균 1.65등, 4등 안 98% (1,941판이라 운이 섞였을 수 있어요)<br>
+• 재즈 스미치: 올라프·바드·갈리오·스웨인·케일·로크·멜·요릭 + 스미치 → 평균 3.05등 (4,964판)<br>
+• 소나와 스미치를 같이 쓴 덱의 통계는 출처에 없었어요. 소나 혼자는 평균 2.59등(mid.gg).</div></div>
+</div>
+
+<div class="foot">출처: <a href="https://op.gg/tft/collab" target="_blank" rel="noopener">op.gg 콜라보 묶음</a> · <a href="https://www.mobafire.com/league-of-legends/news/tft-set-19-all-traits" target="_blank" rel="noopener">MOBAFire 세트 19 특성</a> · <a href="https://mobalytics.gg/tft/guides/set-19-unlock-smeech" target="_blank" rel="noopener">Mobalytics 스미치 해금</a> · <a href="https://seemeta.com/en/tft/set-19/unlocks" target="_blank" rel="noopener">SeeMeta 해금 목록</a> (2026-12-13 확인). 특성 수는 연습기 패치 자료(19.1c)로 계산해요.</div>
+</div>
+<script>/* 챔피언 초상화: 게임 그림을 쓰지 않고 코드로 직접 그린 자체 그림.
+   빛과 그림자, 머리카락 결, 표정, 옷, 무기까지 그린다. 바깥에서 쓰는 방법은 Portraits.portrait(챔피언) 하나뿐이다.
+   목록(SPEC)에 없는 새 챔피언은 이름으로 정해지는 기본 얼굴로 그린다.
+   데이터 파일 champions[].look 에 아래 SPEC 과 같은 모양의 값을 넣으면 그 값을 쓴다.
+   (예전 방식인 [종족, 머리색, 머리모양, 소품, 피부] 목록도 그대로 받는다.) */
+(function (root) {
+'use strict';
+const cx = 50;
+function rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); const n = parseInt(h, 16); return [n >> 16, n >> 8 & 255, n & 255]; }
+function mix(a, b, t) { const A = rgb(a), B = rgb(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+const lt = (c, t) => mix(c, '#fff6e8', t), dk = (c, t) => mix(c, '#140c1c', t);
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const lin = (id, a, b, c, x1, y1, x2, y2) => `<linearGradient id="${id}§" x1="${x1 == null ? .15 : x1}" y1="${y1 == null ? 0 : y1}" x2="${x2 == null ? .85 : x2}" y2="${y2 == null ? 1 : y2}"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+const rad = (id, a, b, c) => `<radialGradient id="${id}§" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+const mir = s => `<g transform="translate(100 0) scale(-1 1)">${s}</g>`;
+const both = s => s + mir(s);
+const METAL = lin('m', '#f4f6fa', '#9aa3b4', '#4a5163');
+const GOLD = lin('g', '#fff0b0', '#e0b040', '#8a5c14');
+
+/* ---------- 얼굴 틀 ---------- */
+const FACE = {
+  f: { w: 16, jw: 12, cy: 69, cw: 4.5, ey: 46, dx: 7.4, es: 1.08, T: 21, n: 4.6, mw: 4.1, bw: 1.2, sy: 78.5, sw: 38, nk: 10 },
+  m: { w: 17, jw: 14.6, cy: 71, cw: 7, ey: 45.5, dx: 7.6, es: .92, T: 20, n: 7.2, mw: 4.8, bw: 2, sy: 77, sw: 46, nk: 13 },
+  k: { w: 17, jw: 14, cy: 69.5, cw: 5.5, ey: 47.5, dx: 7.8, es: 1.28, T: 22, n: 4.2, mw: 3.8, bw: 1.1, sy: 81, sw: 30, nk: 8 },
+  y: { w: 20, jw: 17, cy: 73, cw: 8, ey: 51, dx: 9, es: 1.5, T: 27, n: 4.5, mw: 4.2, bw: 1.5, sy: 84.5, sw: 28, nk: 8 }
+};
+const EX = {
+  calm: { open: 1, bi: 0, bo: 0, m: 'calm' }, cold: { open: .72, bi: .7, bo: -.4, m: 'calm' },
+  fierce: { open: .78, bi: 2, bo: -1.2, m: 'frown' }, mad: { open: .85, bi: 2.4, bo: -1.4, m: 'snarl' },
+  smirk: { open: .78, bi: .8, bo: -.6, m: 'smirk', raise: 1.4 }, smile: { open: .95, bi: -.3, bo: 0, m: 'smile' },
+  grin: { open: .88, bi: 1, bo: -.8, m: 'grin' }, joy: { open: 1.1, bi: -.8, bo: 0, m: 'grin' }, sad: { open: .95, bi: -1.8, bo: 1.2, m: 'frown' }
+};
+function facePath(F) {
+  const { w, jw, cy, cw, ey, T } = F;
+  return `M${cx - w} ${ey - 3}C${cx - w} ${T + 7} ${cx - w * .62} ${T} ${cx} ${T}C${cx + w * .62} ${T} ${cx + w} ${T + 7} ${cx + w} ${ey - 3}` + jawPath(F) + 'Z';
+}
+function jawPath(F) { // 오른쪽 관자놀이에서 턱을 돌아 왼쪽 관자놀이까지
+  const { w, jw, cy, cw, ey } = F;
+  return `C${cx + w} ${ey + 7} ${cx + jw + 1.5} ${ey + 12} ${cx + jw} ${ey + 16}C${cx + jw - 2.5} ${ey + 21} ${cx + cw} ${cy} ${cx} ${cy}C${cx - cw} ${cy} ${cx - jw + 2.5} ${ey + 21} ${cx - jw} ${ey + 16}C${cx - jw - 1.5} ${ey + 12} ${cx - w} ${ey + 7} ${cx - w} ${ey - 3}`;
+}
+function eyes(F, o, sD) {
+  const s = F.es, y = F.ey; let clip = '', a = '', b = '', c = '';
+  [-1, 1].forEach(d => {
+    if (o.patch && d === 1) return;
+    const x = cx + d * F.dx, op = o.open;
+    const ix = x - d * 3.9 * s, iy = y + .5 * s, ox = x + d * 4.5 * s, oy = y - .8 * s;
+    const up = `M${ix} ${iy}Q${x - d * .4 * s} ${y - 3.9 * s * op} ${ox} ${oy}`, shape = `${up}Q${x + d * .5 * s} ${y + 2.4 * s} ${ix} ${iy}Z`;
+    const g = o.glow && (o.glow === 1 || o.glowSide === d || !o.glowSide);
+    clip += `<path d="${shape}"/>`;
+    a += `<ellipse cx="${x}" cy="${y - 1.4 * s}" rx="${5.6 * s}" ry="${3.8 * s}" fill="${sD}" opacity=".24"/>`;
+    if (g) {
+      a += `<ellipse cx="${x}" cy="${y}" rx="${6.8 * s}" ry="${4.6 * s}" fill="${o.glowC}" opacity=".32"/><path d="${shape}" fill="${lt(o.glowC, .8)}"/>`; b += `<circle cx="${x}" cy="${y - .45 * s}" r="${2.8 * s}" fill="${o.glowC}" stroke="${dk(o.glowC, .3)}" stroke-width="${.4 * s}"/><circle cx="${x}" cy="${y - .45 * s}" r="${1.2 * s}" fill="#fff"/>`;
+    } else {
+      a += `<path d="${shape}" fill="#f4ede8"/>`;
+      const iy2 = y - .45 * s, lk = (o.look || 0) * s;
+      b += `<circle cx="${x + lk}" cy="${iy2}" r="${2.55 * s}" fill="${o.iris}" stroke="${dk(o.iris, .6)}" stroke-width="${.55 * s}"/><circle cx="${x + lk}" cy="${iy2}" r="${1.1 * s}" fill="#120a10"/><path d="M${x + lk - 1.7 * s} ${iy2 + 1 * s}Q${x + lk} ${iy2 + 2.6 * s} ${x + lk + 1.7 * s} ${iy2 + 1 * s}" stroke="${lt(o.iris, .55)}" stroke-width="${.7 * s}" fill="none" opacity=".8"/><ellipse cx="${x}" cy="${y - 2.9 * s}" rx="${4.4 * s}" ry="${1.7 * s}" fill="#1a0c14" opacity=".38"/><circle cx="${x + lk - 1 * s}" cy="${iy2 - 1.1 * s}" r="${.8 * s}" fill="#fff"/>`;
+    }
+    c += `<path d="${up}" stroke="#1a1016" stroke-width="${(o.lash ? 1.35 : 1.1) * s}" fill="none" stroke-linecap="round"/><path d="M${ix + d * 1.2} ${iy - 2.2 * s}Q${x} ${y - 5.7 * s * op} ${ox - d * .6} ${oy - 1.7 * s}" stroke="${sD}" stroke-width=".55" fill="none" opacity=".6"/><path d="M${ox} ${oy}Q${x + d * .5 * s} ${y + 2.4 * s} ${ix} ${iy}" stroke="${sD}" stroke-width=".5" fill="none" opacity=".7"/>`;
+    if (o.lash) c += `<path d="M${ox - d * .3} ${oy + .1}l${d * 2 * s} ${-1.5 * s}" stroke="#1a1016" stroke-width="${.9 * s}" stroke-linecap="round"/>`;
+  });
+  return { def: `<clipPath id="e§">${clip}</clipPath>`, svg: a + `<g clip-path="url(#e§)">${b}</g>` + c };
+}
+function brows(F, E, col) {
+  const s = F.es; let r = '';
+  [-1, 1].forEach(d => {
+    const x = cx + d * F.dx, by = F.ey - 5.9 * s - (d === 1 ? (E.raise || 0) : 0);
+    r += `<path d="M${x - d * 4.2 * s} ${by + E.bi}Q${x + d * 1.2 * s} ${by - 1.7 + (E.bi + E.bo) * .25} ${x + d * 5.4 * s} ${by + .9 + E.bo}" stroke="${col}" stroke-width="${F.bw}" fill="none" stroke-linecap="round"/>`;
+  });
+  return r;
+}
+function mouth(F, kind, lip, sD, fang) {
+  const my = F.ey + 15.6, w = F.mw, l = dk(lip, .45);
+  if (kind === 'grin' || kind === 'snarl') {
+    const up = kind === 'snarl' ? 1 : -1;
+    return `<path d="M${cx - w - .6} ${my - .4 + up * .8}Q${cx} ${my + (kind === 'snarl' ? -1.6 : .8)} ${cx + w + .6} ${my - .8 + up * .8}Q${cx + w * .6} ${my + 4.6} ${cx} ${my + 4.7}Q${cx - w * .6} ${my + 4.6} ${cx - w - .6} ${my - .4 + up * .8}Z" fill="#3a0f1a" stroke="${l}" stroke-width=".7"/><path d="M${cx - w + .4} ${my + .2 + up * .5}Q${cx} ${my + (kind === 'snarl' ? -.9 : 1.4)} ${cx + w - .4} ${my - .1 + up * .5}L${cx + w - 1.2} ${my + 1.7}Q${cx} ${my + 2.9} ${cx - w + 1.2} ${my + 1.9}Z" fill="#fbf7f0"/>` +
+      (fang ? `<path d="M${cx - w + 1} ${my + .6}l1 3.4l1.1 -3.2ZM${cx + w - 1} ${my + .4}l-1 3.4l-1.1 -3.2Z" fill="#fff"/>` : '') + `<path d="M${cx - 2.4} ${my + 4}Q${cx} ${my + 3} ${cx + 2.4} ${my + 4}" stroke="#c2566b" stroke-width="1.1" fill="none" opacity=".8"/>`;
+  }
+  const cl = kind === 'smile' ? -1.1 : kind === 'frown' ? .9 : 0, cr = kind === 'smirk' ? -1.7 : cl;
+  return `<path d="M${cx - w} ${my + cl}Q${cx - w / 2} ${my - 1.5} ${cx} ${my - .5}Q${cx + w / 2} ${my - 1.5} ${cx + w} ${my + cr}Q${cx} ${my + 1.3 + (kind === 'smile' ? .8 : 0)} ${cx - w} ${my + cl}Z" fill="${l}"/><path d="M${cx - w + .8} ${my + .5 + cl * .7}Q${cx} ${my + 3.6} ${cx + w - .8} ${my + .5 + cr * .7}Q${cx} ${my + 1.4 + (kind === 'smile' ? .8 : 0)} ${cx - w + .8} ${my + .5 + cl * .7}Z" fill="${lip}"/><path d="M${cx - 1.6} ${my + 2}h2.2" stroke="#fff" stroke-width=".7" opacity=".4" stroke-linecap="round"/><path d="M${cx - 2.5} ${my + 4.6}Q${cx} ${my + 5.6} ${cx + 2.5} ${my + 4.6}" stroke="${sD}" stroke-width=".7" fill="none" opacity=".5"/>` +
+    (fang ? `<path d="M${cx - 2.6} ${my + .2}l.7 2.2l.8 -2.1ZM${cx + 2.6} ${my + .2}l-.7 2.2l-.8 -2.1Z" fill="#fff"/>` : '');
+}
+function strandsFrom(ox, oy, pts, cD, cL, seed, wd) {
+  let s = '';
+  pts.forEach((p, i) => {
+    const r = ((seed >>> (i * 2 % 24)) & 3) / 3, mx = (ox + p[0]) / 2 + (p[2] || 0), my = (oy + p[1]) / 2 + (p[3] || 0);
+    s += `<path d="M${ox} ${oy}Q${mx} ${my} ${p[0]} ${p[1]}" stroke="${i % 3 === 1 ? cL : cD}" stroke-width="${(wd || 1) * (.55 + r * .5)}" opacity="${i % 3 === 1 ? .5 : .5}"/>`;
+  });
+  return `<g fill="none" stroke-linecap="round">${s}</g>`;
+}
+
+/* ---------- 머리카락 ---------- */
+function frontHair(st, F, c, seed) {
+  const { w, ey, T } = F, W = w + 2.6, L = cx - W, R = cx + W, Ht = T - 6, ty = ey + 3;
+  if (st === 'bald' || st === 'none') return { d: '', svg: `<path d="M${cx - 9} ${T + 4}Q${cx - 3} ${T + 1} ${cx + 4} ${T + 3}" stroke="#fff" stroke-width="2.4" opacity=".28" fill="none" stroke-linecap="round"/>`, def: '' };
+  let flip = false; if (st === 'sweepR') { st = 'sweepL'; flip = true; }
+  let outer = `M${L} ${ty}C${L - 1.5} ${T + 3} ${cx - w * .72} ${Ht} ${cx} ${Ht}C${cx + w * .72} ${Ht} ${R + 1.5} ${T + 3} ${R} ${ty}`, d, O = [cx, T - 1], extra = [], shave = '';
+  if (st === 'spiky' || st === 'spikyS') outer = `M${L} ${ty}L${L - 2.5} ${T + 3}L${cx - w + 2} ${T + 2}L${cx - 15} ${Ht - 5}L${cx - 9} ${Ht + 1}L${cx - 4} ${Ht - 9}L${cx + 2} ${Ht}L${cx + 8} ${Ht - 8}L${cx + 12} ${Ht + 2}L${R + 2} ${T - 3}L${R - 1} ${T + 6}L${R} ${ty}`;
+  if (st === 'part') { d = `L${cx + w - 1.2} ${ty - 1}C${cx + w - 1.5} ${ey - 11} ${cx + 7} ${T + 4} ${cx + .5} ${T + 2.5}C${cx - 7} ${T + 4} ${cx - w + 1.5} ${ey - 11} ${cx - w + 1.2} ${ty - 1}Z`; O = [cx + .5, T + 1]; }
+  else if (st === 'sweepL') { d = `L${cx + w - 1} ${ty - 2}C${cx + w - 1} ${ey - 10} ${cx + 11} ${T + 3.5} ${cx + 6} ${T + 2.5}C${cx + 3} ${ey - 12} ${cx - 7} ${ey - 7.5} ${cx - w + .8} ${ey - 5}L${cx - w + 1.2} ${ty - 1}Z`; O = [cx + 6.5, T + 1.5]; extra = [[cx - w, ey - 5, -2, -6], [cx - 9, ey - 7.5, -1, -5], [cx - 3, ey - 9.5, 0, -4]]; }
+  else if (st === 'bangs') { let z = ''; const n = 7; for (let i = 0; i <= n; i++) { const x = cx + w - 2 - (2 * w - 4) * i / n; z += `L${x} ${ey - 6.3 - (i % 2) * 2.2 + Math.abs(i - n / 2) * .5}`; } d = `L${cx + w - 1} ${ty - 1}${z}L${cx - w + 1} ${ty - 1}Z`; O = [cx, T - 2]; extra = [[cx - 10, ey - 7, 0, -3], [cx - 4, ey - 7, 0, -3], [cx + 3, ey - 7, 0, -3], [cx + 10, ey - 7, 0, -3]]; }
+  else if (st === 'messy' || st === 'spiky') { d = `L${cx + w - 1} ${ty - 1}L${cx + w - 2} ${ey - 8.5}L${cx + 11} ${ey - 5.6}L${cx + 7.5} ${ey - 10.5}L${cx + 2.5} ${ey - 5.2}L${cx - 2} ${ey - 10.5}L${cx - 7} ${ey - 4.8}L${cx - 10.5} ${ey - 9.5}L${cx - w + 2} ${ey - 5.2}L${cx - w + 1} ${ty - 1}Z`; extra = [[cx - 7, ey - 5, 0, -3], [cx + 2.5, ey - 5.5, 0, -3], [cx + 11, ey - 6, 0, -3]]; }
+  else if (st === 'mohawk') { outer = `M${cx - 6.5} ${T + 5}C${cx - 9} ${T - 4} ${cx - 7} ${Ht - 10} ${cx + 1} ${Ht - 11}C${cx + 9} ${Ht - 10} ${cx + 9} ${T - 2} ${cx + 6.5} ${T + 5}`; d = `Q${cx} ${T + 2.5} ${cx - 6.5} ${T + 5}Z`; O = [cx, T + 4]; extra = [[cx - 4, Ht - 8], [cx, Ht - 10], [cx + 4, Ht - 8], [cx + 7, Ht - 3]]; shave = `<path d="M${L + 1.5} ${ey - 3}C${L} ${T + 4} ${cx - w * .7} ${T - 1.5} ${cx} ${T - 1.5}C${cx + w * .7} ${T - 1.5} ${R} ${T + 4} ${R - 1.5} ${ey - 3}C${cx + w - 2} ${T + 6} ${cx + 8} ${T + 3} ${cx} ${T + 4}C${cx - 8} ${T + 3} ${cx - w + 2} ${T + 6} ${L + 1.5} ${ey - 3}Z" fill="${c.h}" opacity=".5"/>`; }
+  else { const lo = st === 'crop' ? 1.4 : 0; d = `L${cx + w + .2} ${ey - 3 + lo * 3}C${cx + w - 2} ${T + 6 + lo} ${cx + 8} ${T + 3 + lo} ${cx} ${T + 4.2 + lo}C${cx - 8} ${T + 3 + lo} ${cx - w + 2} ${T + 6 + lo} ${cx - w - .2} ${ey - 3 + lo * 3}L${L} ${ty}Z`; O = [cx, T + 5]; }
+  const path = outer + d, pts = [];
+  if (st !== 'mohawk') for (let t = -205; t <= 25; t += 16) { const a = t * Math.PI / 180; pts.push([cx + (W + 5) * Math.cos(a), ey - 4 + (ey - Ht + 4) * Math.sin(a), 3 * Math.cos(a), 4 * Math.sin(a)]); }
+  const svg = `<path d="${path}" fill="#1a0c14" opacity=".3" transform="translate(0 1.8)"/>${shave}<path d="${path}" fill="url(#h§)" stroke="${c.hD}" stroke-width=".6" stroke-linejoin="round"/><g clip-path="url(#hc§)">${strandsFrom(O[0], O[1], pts.concat(extra), c.hD, c.hL, seed)}<path d="M${cx - 12} ${T + 1}Q${cx - 4} ${T - 4.5} ${cx + 7} ${T - 1.5}" stroke="${c.hL}" stroke-width="2.6" opacity=".4" fill="none" stroke-linecap="round"/>${c.h2 && st !== 'mohawk' ? `<path d="M${O[0] + 2} ${O[1]}Q${cx + w - 2} ${T + 4} ${cx + w + 1} ${ey - 2}" stroke="${c.h2}" stroke-width="3.4" fill="none" opacity=".9"/>` : ''}</g>`;
+  return { def: `<clipPath id="hc§"><path d="${path}"/></clipPath>`, svg: flip ? mir(svg) : svg, flip };
+}
+function backHair(st, F, c, seed) {
+  const { w, jw, ey, T, sy } = F, W = w + 2.6, L = cx - W, R = cx + W;
+  let d = '', lock = '', extra = '', top = ey - 12;
+  const lk = `M${L + .5} ${ey}C${L - 3.5} ${ey + 14} ${L - 2} ${sy + 6} ${L + 5} ${sy + 17}L${L + 10.5} ${sy + 13}C${L + 5} ${sy + 2} ${cx - w + 1.8} ${ey + 18} ${cx - w + 1} ${ey + 5}Z`;
+  if (st === 'long' || st === 'locs') { d = `M${L - 1} ${ey - 8}C${L - 7} ${ey + 14} ${L - 6} 86 ${L} 99L${R} 99C${R + 6} 86 ${R + 7} ${ey + 14} ${R + 1} ${ey - 8}Z`; lock = lk; }
+  else if (st === 'wavy') { d = `M${L - 2} ${ey - 8}C${L - 13} ${ey + 6} ${L - 4} ${ey + 18} ${L - 11} ${ey + 30}C${L - 15} ${ey + 40} ${L - 5} 90 ${L - 3} 99L${R + 3} 99C${R + 5} 90 ${R + 15} ${ey + 40} ${R + 11} ${ey + 30}C${R + 4} ${ey + 18} ${R + 13} ${ey + 6} ${R + 2} ${ey - 8}Z`; lock = `M${L + .5} ${ey}C${L - 5} ${ey + 10} ${L + 1} ${ey + 20} ${L - 3} ${sy + 4}C${L - 3} ${sy + 10} ${L + 2} ${sy + 15} ${L + 6} ${sy + 18}L${L + 11} ${sy + 12}C${L + 4} ${sy + 4} ${cx - w + 3} ${ey + 18} ${cx - w + 1} ${ey + 5}Z`; }
+  else if (st === 'pony') { d = `M${cx + 5} ${T - 5}C${cx + 24} ${T - 13} ${R + 17} ${T + 6} ${R + 14} ${ey + 10}C${R + 13} ${ey + 24} ${R + 6} ${ey + 34} ${R + 11} ${ey + 46}C${R + 1} ${ey + 38} ${R + 2} ${ey + 18} ${R + 1} ${ey + 4}C${R} ${T + 10} ${cx + 16} ${T + 2} ${cx + 5} ${T + 4}ZM${L} ${ey - 2}C${L - 2} ${ey + 10} ${L + 1} ${ey + 17} ${cx - jw + 1} ${ey + 19}L${cx + jw - 1} ${ey + 19}C${R - 1} ${ey + 17} ${R + 2} ${ey + 10} ${R} ${ey - 2}Z`; top = T - 8; extra = `<ellipse cx="${cx + 15}" cy="${T - 2}" rx="2.6" ry="4.4" fill="${c.tc}" transform="rotate(-40 ${cx + 15} ${T - 2})"/>`; }
+  else if (st === 'twin' || st === 'drill') { const k = st === 'drill' ? 5 : 0; d = `M${L + 3} ${ey - 6}C${L - 12 - k} ${ey} ${L - 15 - k} ${ey + 26} ${L - 8} 98L${L + 4 + k} 98C${L - 1} ${ey + 30} ${L + 3} ${ey + 12} ${L + 5} ${ey + 2}ZM${R - 3} ${ey - 6}C${R + 12 + k} ${ey} ${R + 15 + k} ${ey + 26} ${R + 8} 98L${R - 4 - k} 98C${R + 1} ${ey + 30} ${R - 3} ${ey + 12} ${R - 5} ${ey + 2}Z`; if (k) for (let i = 0; i < 5; i++) extra += both(`<path d="M${L - 11 + i * .6} ${ey + 8 + i * 9}Q${L - 3} ${ey + 15 + i * 9} ${L + 5} ${ey + 11 + i * 9}" stroke="${c.hD}" stroke-width="1.1" fill="none" opacity=".7"/>`); else for (let i = 0; i < 6; i++) extra += both(`<path d="M${L - 10} ${ey + 10 + i * 8}L${L - 2} ${ey + 14 + i * 8}L${L + 4} ${ey + 9 + i * 8}" stroke="${c.hD}" stroke-width="1" fill="none" opacity=".7"/>`); }
+  else if (st === 'bun' || st === 'buns') { d = st === 'bun' ? `M${cx - 8} ${T - 8}a8 7.5 0 1 0 16 0a8 7.5 0 1 0 -16 0Z` : `M${cx - 21} ${T - 2}a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM${cx + 7} ${T - 2}a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z`; d += `M${L} ${ey - 2}C${L - 2} ${ey + 10} ${L + 1} ${ey + 17} ${cx - jw + 1} ${ey + 19}L${cx + jw - 1} ${ey + 19}C${R - 1} ${ey + 17} ${R + 2} ${ey + 10} ${R} ${ey - 2}Z`; top = T - 16; }
+  else if (st === 'mane') { let p = ''; for (let i = 0; i <= 16; i++) { const a = (-200 + i * 13.75) * Math.PI / 180, r1 = W + 6 + ((seed >> i) & 3), r2 = W + 14 + ((seed >> (i + 3)) & 3) * 1.5; p += `${i ? 'L' : 'M'}${cx + r1 * Math.cos(a)} ${ey - 4 + r1 * 1.15 * Math.sin(a)}L${cx + r2 * Math.cos(a + .11)} ${ey - 4 + r2 * 1.15 * Math.sin(a + .11)}`; } d = p + `L${R + 4} 99L${L - 4} 99Z`; top = T - 24; lock = lk; }
+  else if (st === 'bob') { d = `M${L - 1} ${ey - 6}C${L - 6} ${ey + 8} ${L - 4} ${ey + 19} ${L + 3} ${ey + 23}L${R - 3} ${ey + 23}C${R + 4} ${ey + 19} ${R + 6} ${ey + 8} ${R + 1} ${ey - 6}Z`; lock = `M${L} ${ey - 2}C${L - 4} ${ey + 10} ${L - 2} ${ey + 19} ${L + 4} ${ey + 22}C${L + 5.5} ${ey + 14} ${cx - w + 2.8} ${ey + 8} ${cx - w + 1.5} ${ey}Z`; }
+  else if (st === 'short') d = `M${L} ${ey - 2}C${L - 2} ${ey + 10} ${L + 1} ${ey + 17} ${cx - jw + 1} ${ey + 19}L${cx + jw - 1} ${ey + 19}C${R - 1} ${ey + 17} ${R + 2} ${ey + 10} ${R} ${ey - 2}Z`;
+  if (!d) return { def: '<clipPath id="hb§"/>', back: '', lock: '' };
+  let s = ''; const n = st === 'locs' ? 9 : 15;
+  for (let i = 0; i <= n; i++) { const x0 = L - 12 + (2 * W + 24) * i / n, r = ((seed >>> (i % 20)) & 7) - 3.5; s += `<path d="M${cx + (x0 - cx) * .55} ${top}C${x0 - r} ${ey + 8} ${x0 + r} ${ey + 28} ${x0 + r * .4} 99" stroke="${i % 3 === 1 ? c.hL : c.hD}" stroke-width="${st === 'locs' ? 1.5 : .6 + (i % 2) * .4}" opacity="${st === 'locs' ? .7 : .5}"/>`; }
+  const tip = c.h2 && /long|wavy|twin|drill|pony|mane/.test(st) ? `<rect x="0" y="${st === 'pony' ? ey + 18 : sy - 6}" width="100" height="60" fill="${c.h2}" opacity=".75"/>` : '';
+  const lockSvg = lock ? both(`<path d="${lock}" fill="url(#h§)" stroke="${c.hD}" stroke-width=".5"/><path d="M${L + 2} ${ey + 4}C${L - 1} ${ey + 16} ${L + 1} ${sy + 4} ${L + 7} ${sy + 14}" stroke="${c.hL}" stroke-width=".8" fill="none" opacity=".5"/>`) : '';
+  return { def: `<clipPath id="hb§"><path d="${d}"/></clipPath>`, back: `<path d="${d}" fill="url(#h2§)" stroke="${c.hD}" stroke-width=".6"/><g clip-path="url(#hb§)">${tip}<g fill="none" stroke-linecap="round">${s}</g></g>${extra}`, lock: lockSvg };
+}
+
+/* ---------- 옷 ---------- */
+function outfit(F, sp, c, g) {
+  const { sy, sw, nk, ey, n } = F, oc = c.oc, tc = c.tc, k = sp.o || 'robe';
+  const body = g === 'm' ? 'M4 100C5 86 19 79.5 37 77L63 77C81 79.5 95 86 96 100Z' : g === 'f' ? 'M12 100C13 88 24 81.5 40 78.5L60 78.5C76 81.5 87 88 88 100Z' : g === 'k' ? 'M20 100C21 90 30 84 42 81L58 81C70 84 79 90 80 100Z' : 'M22 100C23 92 31 87 42 84.5L58 84.5C69 87 77 92 78 100Z';
+  const skinBody = k === 'bare' || k === 'dress';
+  let s = `<path d="${body}" fill="url(#${skinBody ? 's2' : 'c'}§)"/>`;
+  const neck = `<path d="M${cx - n} ${ey + 13}L${cx - n - .8} ${sy + 2}Q${cx} ${sy + 7} ${cx + n + .8} ${sy + 2}L${cx + n} ${ey + 13}Z" fill="${c.sk}"/><path d="M${cx - n} ${ey + 13}L${cx - n - .5} ${ey + 22}Q${cx} ${ey + 30} ${cx + n + .5} ${ey + 22}L${cx + n} ${ey + 13}Z" fill="${c.sDD}" opacity=".55"/><path d="M${cx + n * .2} ${ey + 20}L${cx + n + .8} ${sy + 2}L${cx + n} ${ey + 13}Z" fill="${c.sDD}" opacity=".35"/>`;
+  const clav = `<path d="M${cx - nk - 4} ${sy + 5}Q${cx - 6} ${sy + 5.5} ${cx - 2} ${sy + 8}M${cx + nk + 4} ${sy + 5}Q${cx + 6} ${sy + 5.5} ${cx + 2} ${sy + 8}" stroke="${c.sD}" stroke-width=".8" fill="none" opacity=".7"/>`;
+  const seam = `<path d="M${cx - sw + 8} 100Q${cx - sw + 10} ${sy + 10} ${cx - nk - 6} ${sy + 3}M${cx + sw - 8} 100Q${cx + sw - 10} ${sy + 10} ${cx + nk + 6} ${sy + 3}" stroke="${dk(oc, .5)}" stroke-width=".8" fill="none" opacity=".6"/>`;
+  if (k === 'robe') s += neck + `<path d="M${cx - nk + 1} ${sy}L${cx} ${sy + 15}L${cx + nk - 1} ${sy}Q${cx} ${sy + 5} ${cx - nk + 1} ${sy}Z" fill="${c.sk}"/><path d="M${cx - nk + 1} ${sy}L${cx} ${sy + 15}L${cx + nk - 1} ${sy}" stroke="${c.sDD}" stroke-width="2.6" fill="none" opacity=".25"/><path d="M${cx - nk - 2} ${sy - .5}L${cx} ${sy + 17}L${cx + nk + 2} ${sy - .5}" stroke="${tc}" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M${cx - nk - 3.5} ${sy + .5}L${cx} ${sy + 20}L${cx + nk + 3.5} ${sy + .5}" stroke="${dk(oc, .5)}" stroke-width=".7" fill="none"/>` + seam;
+  else if (k === 'armor') s += neck + `<path d="M${cx - nk - 1} ${sy - 2}Q${cx} ${sy + 6} ${cx + nk + 1} ${sy - 2}L${cx + nk + 3} ${sy + 5}Q${cx} ${sy + 14} ${cx - nk - 3} ${sy + 5}Z" fill="url(#m§)" stroke="${dk(oc, .6)}" stroke-width=".6"/><path d="M${cx} ${sy + 10}V100" stroke="${dk(oc, .55)}" stroke-width=".9"/><path d="M${cx - 3} ${sy + 15}l3 -3.5l3 3.5l-3 3.5Z" fill="${tc}" stroke="#fff" stroke-width=".5" stroke-opacity=".6"/>` +
+    both(`<ellipse cx="${cx - sw * .66}" cy="${sy + 10}" rx="${sw * .42}" ry="10.5" fill="url(#c§)" stroke="${dk(oc, .6)}" stroke-width=".7"/><path d="M${cx - sw * 1.02} ${sy + 12}A${sw * .42} 10.5 0 0 1 ${cx - sw * .3} ${sy + 9}" stroke="${tc}" stroke-width="1.8" fill="none"/><path d="M${cx - sw * .92} ${sy + 6}A${sw * .36} 9 0 0 1 ${cx - sw * .52} ${sy + 1.5}" stroke="#fff" stroke-width="1.5" fill="none" opacity=".45" stroke-linecap="round"/>`);
+  else if (k === 'jacket' || k === 'suit') s += neck + `<path d="M${cx - nk} ${sy}L${cx} ${sy + 20}L${cx + nk} ${sy}Q${cx} ${sy + 5} ${cx - nk} ${sy}Z" fill="${k === 'suit' ? '#eef0f4' : (sp.ic || dk(oc, .55))}"/>` + (k === 'suit' ? `<path d="M${cx - 1.8} ${sy + 5.5}h3.6l1.4 3l-3.2 12l-3.2 -12Z" fill="${tc}"/>` : `<path d="M${cx} ${sy + 20}V100" stroke="${tc}" stroke-width="1.1"/>`) +
+    both(`<path d="M${cx - nk - .5} ${sy - 1.5}L${cx - 1.5} ${sy + 21}L${cx - nk - 8} ${sy + 25}L${cx - nk - 10} ${sy + 3}Z" fill="${lt(oc, .14)}" stroke="${dk(oc, .55)}" stroke-width=".7" stroke-linejoin="round"/><path d="M${cx - nk - 8.5} ${sy + 4.5}L${cx - nk - 1} ${sy + .5}" stroke="${lt(oc, .45)}" stroke-width=".9" opacity=".6"/>`) + seam;
+  else if (k === 'hood') s += neck + `<path d="M${cx - nk - 7} ${sy + 2}Q${cx} ${sy + 16} ${cx + nk + 7} ${sy + 2}Q${cx + nk + 9} ${sy - 6} ${cx + nk + 2} ${sy - 7}Q${cx} ${sy + 6} ${cx - nk - 2} ${sy - 7}Q${cx - nk - 9} ${sy - 6} ${cx - nk - 7} ${sy + 2}Z" fill="${lt(oc, .12)}" stroke="${dk(oc, .5)}" stroke-width=".7"/><path d="M${cx - 3} ${sy + 9}v9M${cx + 3} ${sy + 9}v9" stroke="${tc}" stroke-width="1.1" stroke-linecap="round"/>` + seam;
+  else if (k === 'dress') s += neck + clav + `<path d="M${cx - sw + 7} 100C${cx - sw + 9} ${sy + 13} ${cx - nk} ${sy + 9.5} ${cx} ${sy + 14}C${cx + nk} ${sy + 9.5} ${cx + sw - 9} ${sy + 13} ${cx + sw - 7} 100Z" fill="url(#c§)"/><path d="M${cx - sw + 7} 100C${cx - sw + 9} ${sy + 13} ${cx - nk} ${sy + 9.5} ${cx} ${sy + 14}C${cx + nk} ${sy + 9.5} ${cx + sw - 9} ${sy + 13} ${cx + sw - 7} 100" stroke="${tc}" stroke-width="1.6" fill="none"/><path d="M${cx - n - 1} ${sy + 1}Q${cx} ${sy + 9} ${cx + n + 1} ${sy + 1}" stroke="${tc}" stroke-width=".9" fill="none"/><circle cx="${cx}" cy="${sy + 6}" r="1.5" fill="${tc}"/>`;
+  else if (k === 'bare') s += neck + clav + `<path d="M${cx - nk - 8} ${sy + 15}Q${cx - 8} ${sy + 22} ${cx} ${sy + 17}Q${cx + 8} ${sy + 22} ${cx + nk + 8} ${sy + 15}M${cx} ${sy + 9}V100" stroke="${c.sD}" stroke-width="1" fill="none" opacity=".7"/><path d="M${cx - sw + 2} ${sy + 16}L${cx + nk + 2} ${sy + 1}L${cx + nk + 7} ${sy + 3}L${cx - sw + 6} ${sy + 22}Z" fill="${oc}" stroke="${dk(oc, .5)}" stroke-width=".6"/><circle cx="${cx - 6}" cy="${sy + 12}" r="2.4" fill="${tc}" stroke="${dk(tc, .5)}" stroke-width=".5"/>`;
+  else if (k === 'fur') { let z = `M${cx - sw + 2} ${sy + 20}`; for (let i = 0; i <= 12; i++) { const t = i / 12, x = cx - sw + 2 + (2 * sw - 4) * t, y = sy + 3 + Math.abs(t - .5) * 22; z += `L${x} ${y - 7 + (i % 2) * 5}`; } z += `L${cx + sw - 2} ${sy + 20}`; for (let i = 12; i >= 0; i--) { const t = i / 12, x = cx - sw + 6 + (2 * sw - 12) * t, y = sy + 14 + Math.abs(t - .5) * 16; z += `L${x} ${y + (i % 2) * 5}`; } s += neck + `<path d="${z}Z" fill="${tc}" stroke="${dk(tc, .45)}" stroke-width=".7" stroke-linejoin="round"/><path d="M${cx - sw + 8} ${sy + 12}Q${cx} ${sy - 4} ${cx + sw - 8} ${sy + 12}" stroke="${lt(tc, .5)}" stroke-width="1.6" fill="none" opacity=".5" stroke-dasharray="2 3"/>`; }
+  else if (k === 'ninja') s += neck + `<path d="M${cx - nk - 2} ${sy + 3}L${cx - n - 1.5} ${ey + 19}Q${cx} ${ey + 24} ${cx + n + 1.5} ${ey + 19}L${cx + nk + 2} ${sy + 3}Q${cx} ${sy + 11} ${cx - nk - 2} ${sy + 3}Z" fill="${lt(oc, .1)}" stroke="${dk(oc, .5)}" stroke-width=".7"/><path d="M${cx - n - 1} ${ey + 21}L${cx + nk} ${sy + 5}M${cx - nk - 6} ${sy + 2}L${cx + 2} ${sy + 22}" stroke="${tc}" stroke-width="1.4" fill="none"/>` + seam;
+  else if (k === 'coat') s += neck + `<path d="M${cx - nk + 1} ${sy}L${cx} ${sy + 16}L${cx + nk - 1} ${sy}Q${cx} ${sy + 5} ${cx - nk + 1} ${sy}Z" fill="${sp.ic || dk(oc, .5)}"/>` + both(`<path d="M${cx - nk - 5} ${sy + 6}L${cx - n - 7} ${ey + 12}L${cx - n - .5} ${sy + 1}L${cx - 2.5} ${sy + 15}Z" fill="${lt(oc, .1)}" stroke="${dk(oc, .55)}" stroke-width=".7" stroke-linejoin="round"/><path d="M${cx - nk - 4.5} ${sy + 5}L${cx - n - 6.5} ${ey + 13.5}" stroke="${tc}" stroke-width="1.3"/>`) + `<path d="M${cx} ${sy + 16}V100" stroke="${tc}" stroke-width="1.2"/>` + seam;
+  else s += neck;
+  return s;
+}
+
+/* ---------- 무기·소품 ---------- */
+function prop(p, pc, tc) {
+  if (!p) return ['', ''];
+  const wood = '#6b4a2e', shaft = `<rect x="-1.4" y="-26" width="2.8" height="70" fill="${wood}"/><rect x="-1.4" y="-26" width="1" height="70" fill="#fff" opacity=".25"/>`;
+  const long = {
+    sword: `<path d="M-2.7 12L-2.7 -29L0 -37L2.7 -29L2.7 12Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".5"/><path d="M0 -34V12" stroke="#fff" stroke-width=".7" opacity=".6"/><rect x="-8" y="11" width="16" height="3.2" rx="1.2" fill="${tc}"/><rect x="-1.6" y="14" width="3.2" height="11" fill="#3a2a22"/><circle cy="26.5" r="2.4" fill="${tc}"/>`,
+    greatsword: `<path d="M-5 12L-5 -27L0 -37L5 -27L5 12Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".5"/><path d="M0 -34V12" stroke="${pc}" stroke-width="1.6" opacity=".7"/><path d="M-11 10h22l-2 4.5h-18Z" fill="${tc}"/><rect x="-1.8" y="14" width="3.6" height="13" fill="#3a2a22"/><circle cy="28" r="2.8" fill="${tc}"/>`,
+    katana: `<path d="M-1.5 12C-1.7 -10 -.5 -27 3.2 -37C2.4 -26 1.9 -8 1.7 12Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".4"/><ellipse cy="12.5" rx="4" ry="1.5" fill="${tc}"/><rect x="-1.4" y="13" width="2.8" height="13" fill="${pc}"/>`,
+    staff: `${shaft}<circle cy="-31" r="9" fill="${pc}" opacity=".3"/><path d="M-6.8 -30A6.8 6.8 0 0 0 6.8 -30" stroke="${tc}" stroke-width="1.8" fill="none"/><circle cy="-32" r="5" fill="${pc}"/><circle cx="-1.5" cy="-33.6" r="2.1" fill="#fff" opacity=".75"/>`,
+    spear: `${shaft}<path d="M0 -40L4 -28L0 -23L-4 -28Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".5"/><path d="M-3 -22h6" stroke="${tc}" stroke-width="2"/>`,
+    bow: `<path d="M-4 -37C12 -22 12 22 -4 37" stroke="${pc}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-3.4 -35C10.5 -21 10.5 21 -3.4 35" stroke="#fff" stroke-width=".9" fill="none" opacity=".55"/><path d="M-4 -37L-4 37" stroke="#fff" stroke-width=".5" opacity=".7"/><rect x="5.5" y="-4" width="3" height="8" rx="1" fill="${tc}"/>`,
+    axe: `${shaft}<path d="M1 -36C13 -40 17 -29 15 -17C11 -22 6 -22 1 -20Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".5"/><path d="M-1 -36C-13 -40 -17 -29 -15 -17C-11 -22 -6 -22 -1 -20Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".5"/><rect x="-2.2" y="-37" width="4.4" height="18" fill="${tc}"/>`,
+    hammer: `${shaft}<rect x="-9.5" y="-39" width="19" height="13" rx="2.2" fill="url(#m§)" stroke="#3a4050" stroke-width=".5"/><path d="M-3 -32.5l3 -3.5l3 3.5l-3 3.5Z" fill="${pc}" stroke="#fff" stroke-width=".4"/><rect x="-10.5" y="-41" width="21" height="2.4" rx="1" fill="${tc}"/><rect x="-10.5" y="-26.4" width="21" height="2.4" rx="1" fill="${tc}"/>`,
+    scythe: `${shaft}<path d="M-1 -36C5 -44 13 -36 12 -18C9 -27 5 -29 -1 -28Z" fill="url(#m§)" stroke="${pc}" stroke-width=".8"/><circle cy="-32" r="2.6" fill="${pc}"/>`,
+    rifle: `<rect x="-2.2" y="-37" width="4.4" height="52" rx="1" fill="#3b3f4a"/><rect x="-2.2" y="-37" width="1.4" height="52" fill="#fff" opacity=".25"/><rect x="-3.6" y="-10" width="7.2" height="26" rx="1.6" fill="${pc}"/><rect x="-3.4" y="-39" width="6.8" height="3.4" rx="1" fill="${tc}"/><circle cy="2" r="2" fill="${tc}"/>`,
+    rocket: `<rect x="-6" y="-37" width="12" height="54" rx="3.5" fill="${pc}" stroke="${dk(pc, .5)}" stroke-width=".6"/><rect x="-6" y="-37" width="3.6" height="54" rx="1.8" fill="#fff" opacity=".25"/><path d="M-6 -30h12M-6 -6h12" stroke="${tc}" stroke-width="2.4"/><path d="M-4.4 -36.4l2.2 3.6l2.2 -3.6l2.2 3.6l2.2 -3.6" stroke="#fff" stroke-width="1" fill="none"/><circle cx="2.4" cy="-23" r="1.5" fill="#fff"/>`,
+    mace: `${shaft}<circle cy="-31" r="7.5" fill="url(#m§)" stroke="#2a2d38" stroke-width=".7"/><path d="M0 -42l2 5h-4ZM-10.5 -31l5 -2v4ZM10.5 -31l-5 -2v4ZM-7.5 -38.5l5 2.2l-2.8 2.8ZM7.5 -38.5l-5 2.2l2.8 2.8Z" fill="#cfd4de"/><circle cy="-31" r="2.6" fill="${pc}"/>`,
+    shovel: `${shaft}<path d="M-6.5 -38h13v8Q6.5 -20 0 -18Q-6.5 -20 -6.5 -30Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".5" transform="rotate(180 0 -28)"/>`,
+    lamp: `${shaft}<path d="M-5.5 -38h11l2 12h-15Z" fill="#2c2a30" stroke="${tc}" stroke-width=".8"/><circle cy="-31" r="10" fill="${pc}" opacity=".3"/><rect x="-3.6" y="-35.5" width="7.2" height="8" fill="${pc}"/><path d="M-6.5 -39.5h13" stroke="${tc}" stroke-width="2"/>`,
+    lance: `<path d="M-4.4 16L0 -40L4.4 16Z" fill="url(#m§)" stroke="#2a2d38" stroke-width=".5"/><path d="M0 -36V16" stroke="${tc}" stroke-width="1.1"/><path d="M-7 14h14l-2 5h-10Z" fill="${tc}"/><rect x="-1.6" y="19" width="3.2" height="14" fill="#2c2a30"/>`,
+    xbow: `<rect x="-1.6" y="-30" width="3.2" height="52" fill="#3a2f3a"/><path d="M-13 -22Q0 -34 13 -22" stroke="url(#m§)" stroke-width="2.6" fill="none"/><path d="M-13 -22L0 -10L13 -22" stroke="#fff" stroke-width=".5" fill="none" opacity=".7"/><path d="M0 -38l1.8 8h-3.6Z" fill="${pc}"/><rect x="-3" y="-8" width="6" height="12" rx="1.5" fill="${tc}"/>`,
+    harpoon: `${shaft}<path d="M0 -41L3.4 -30L1.4 -30L5.5 -22L0 -25L-5.5 -22L-1.4 -30L-3.4 -30Z" fill="url(#m§)" stroke="${pc}" stroke-width=".7"/>`
+  };
+  if (long[p]) return [`<g transform="translate(82 57) rotate(${p === 'bow' ? 4 : 9})">${long[p]}</g>`, ''];
+  const sm = {
+    orb: `<circle r="11.5" fill="${pc}" opacity=".28"/><circle r="7.4" fill="${pc}" stroke="${dk(pc, .4)}" stroke-width=".5"/><circle cx="-2.2" cy="-2.6" r="3.3" fill="${lt(pc, .7)}" opacity=".8"/><circle cx="-3" cy="-3.4" r="1.2" fill="#fff"/>`,
+    orbs: `<circle cx="-2" cy="2" r="9" fill="${pc}" opacity=".25"/><circle cx="-2" cy="2" r="5.6" fill="${dk(pc, .55)}" stroke="${pc}" stroke-width="1"/><circle cx="-4" cy="0" r="1.6" fill="${lt(pc, .6)}"/><circle cx="62" cy="-48" r="4.6" fill="${dk(pc, .55)}" stroke="${pc}" stroke-width="1"/><circle cx="61" cy="-49.4" r="1.3" fill="${lt(pc, .6)}"/><circle cx="66" cy="-4" r="5" fill="${dk(pc, .55)}" stroke="${pc}" stroke-width="1"/>`,
+    bomb: `<circle r="7.6" fill="#2b2b35" stroke="#0c0c12" stroke-width=".6"/><circle cx="-2.6" cy="-2.8" r="2.6" fill="#fff" opacity=".3"/><path d="M3.5 -6.5Q7 -11 10 -9.5" stroke="#b99a66" stroke-width="1.5" fill="none"/><path d="M10 -14l1.2 3l3.2 .3l-2.5 2l.9 3.1l-2.8 -1.8l-2.7 1.8l.9 -3.1l-2.5 -2l3.2 -.3Z" fill="#ffd95a" stroke="#ff8a2a" stroke-width=".7"/>`,
+    cards: [-26, 0, 26].map((a, i) => `<g transform="rotate(${a} 0 9)"><rect x="-4.6" y="-9" width="9.2" height="13.5" rx="1.2" fill="#fbf6ea" stroke="${tc}" stroke-width=".9"/><path d="M0 -5.2l2 2.9l-2 2.9l-2 -2.9Z" fill="${['#2a62c8', '#d9a520', '#c62f3a'][i]}"/></g>`).join(''),
+    daggers: `<g transform="rotate(-32)"><path d="M-1.8 4L-1.8 -9L0 -14L1.8 -9L1.8 4Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".4"/><rect x="-4" y="3.6" width="8" height="2" fill="${tc}"/><rect x="-1.2" y="5.6" width="2.4" height="6" fill="#2a2228"/></g><g transform="translate(5 1) rotate(28)"><path d="M-1.8 4L-1.8 -9L0 -14L1.8 -9L1.8 4Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".4"/><rect x="-4" y="3.6" width="8" height="2" fill="${tc}"/><rect x="-1.2" y="5.6" width="2.4" height="6" fill="#2a2228"/></g>`,
+    gun: `<g transform="rotate(-48)"><path d="M-9 -4h17v4.6h-8.5l-1.6 8.6h-5l1.2 -8.6h-3.1Z" fill="#3a3d48" stroke="#14151c" stroke-width=".6" stroke-linejoin="round"/><rect x="-9" y="-4" width="17" height="1.5" fill="#fff" opacity=".3"/><rect x="2" y="-4.6" width="6.4" height="5.6" rx="1" fill="${pc}"/><circle cx="-4" cy="-1.7" r="1.2" fill="${tc}"/></g>`,
+    lantern: `<circle r="12" fill="${pc}" opacity=".3"/><path d="M-5 -6h10l2 12h-14Z" fill="#1c2a26" stroke="#0a1412" stroke-width=".6"/><rect x="-3.4" y="-4" width="6.8" height="8.5" fill="${pc}"/><path d="M-4 -6Q0 -14 4 -6" stroke="#8a9a94" stroke-width="1.3" fill="none"/><circle cy="0" r="2" fill="#fff" opacity=".85"/>`,
+    chakram: `<g transform="rotate(20)"><path d="M0 -12l3 5h-6ZM0 12l3 -5h-6ZM-12 0l5 -3v6ZM12 0l-5 -3v6Z" fill="#dfe3ea"/><circle r="7.2" fill="none" stroke="url(#m§)" stroke-width="3.6"/><circle r="7.2" fill="none" stroke="${tc}" stroke-width=".9"/><circle r="2.4" fill="${pc}"/></g>`,
+    cask: `<g transform="rotate(-14)"><rect x="-8" y="-9" width="16" height="18" rx="5" fill="#8a5a30" stroke="#3a2412" stroke-width=".7"/><path d="M-8 -4.5h16M-8 4.5h16" stroke="#c9ccd4" stroke-width="1.8"/><path d="M-4 -9v18M0 -9v18M4 -9v18" stroke="#3a2412" stroke-width=".5" opacity=".6"/><rect x="-6.4" y="-8" width="2.6" height="16" rx="1.3" fill="#fff" opacity=".22"/></g>`,
+    book: `<g transform="rotate(-12)"><rect x="-8.5" y="-10" width="17" height="20" rx="1.6" fill="${pc}" stroke="${dk(pc, .5)}" stroke-width=".7"/><rect x="-8.5" y="-10" width="3.4" height="20" fill="${dk(pc, .3)}"/><path d="M-1 -3a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z" fill="${tc}"/><path d="M-3.4 5.4h10" stroke="${tc}" stroke-width="1.2"/></g>`,
+    boomerang: `<path d="M-10 6Q-4 -12 9 -9Q11 -6 8 -4Q-2 -5 -5 8Q-8 10 -10 6Z" fill="#efe6d0" stroke="#8a7a5a" stroke-width=".8" stroke-linejoin="round"/><path d="M-7 5Q-2 -8 7 -7" stroke="#fff" stroke-width="1" fill="none" opacity=".6"/>`,
+    shuriken: `<g transform="rotate(18)"><path d="M0 -11L2.6 -2.6L11 0L2.6 2.6L0 11L-2.6 2.6L-11 0L-2.6 -2.6Z" fill="url(#m§)" stroke="#2a2d38" stroke-width=".6"/><circle r="2" fill="${pc}"/></g><circle r="12" fill="${pc}" opacity=".18"/>`,
+    snowball: `<circle r="8.5" fill="#eaf4ff" stroke="#9db8d8" stroke-width=".7"/><path d="M-6 3Q0 8 6 3" stroke="#9db8d8" stroke-width="2" fill="none" opacity=".6"/><circle cx="-3" cy="-3.4" r="2.6" fill="#fff"/>`,
+    scissors: `<g transform="rotate(-24)"><path d="M-1.2 6L-3.4 -13L0 -4Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".4"/><path d="M1.2 6L3.4 -13L0 -4Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".4"/><circle cx="-3.2" cy="8.6" r="3" fill="none" stroke="${tc}" stroke-width="1.6"/><circle cx="3.2" cy="8.6" r="3" fill="none" stroke="${tc}" stroke-width="1.6"/><circle cy="1.6" r="1.2" fill="${pc}"/></g>`,
+    idol: `<circle r="12" fill="${pc}" opacity=".3"/><circle r="7.6" fill="url(#g§)" stroke="#6a4410" stroke-width=".6"/><path d="M-3.4 -1.6h2.4M1 -1.6h2.4M-2.6 2.6Q0 4.4 2.6 2.6" stroke="#5a3a0c" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M-7 5Q-12 10 -8 15M7 5Q12 10 9 16" stroke="${pc}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+    shield: `<g transform="translate(-3 4)"><circle r="17" fill="url(#m§)" stroke="#2a2d38" stroke-width=".8"/><circle r="13.4" fill="${pc}" stroke="${tc}" stroke-width="1.6"/><path d="M0 -9l2.4 6.2l6.6 .5l-5.1 4.2l1.7 6.4l-5.6 -3.6l-5.6 3.6l1.7 -6.4l-5.1 -4.2l6.6 -.5Z" fill="${tc}"/><path d="M-12 -8A14.5 14.5 0 0 1 2 -14.2" stroke="#fff" stroke-width="1.6" fill="none" opacity=".5" stroke-linecap="round"/></g>`,
+    door: `<g transform="translate(-3 4)"><rect x="-13" y="-17" width="26" height="34" rx="6" fill="url(#m§)" stroke="#2a2d38" stroke-width=".8"/><rect x="-9.6" y="-13.6" width="19.2" height="27" rx="4" fill="${pc}" stroke="${tc}" stroke-width="1.4"/><path d="M-5 -5Q0 -12 5 -5Q7 2 0 6Q-7 2 -5 -5Z" fill="${tc}"/></g>`,
+    fist: `<g transform="translate(-1 3) rotate(-8)"><rect x="-11" y="-9" width="22" height="19" rx="6" fill="${pc}" stroke="${dk(pc, .55)}" stroke-width=".8"/><path d="M-5.5 -9v8M0 -9v8M5.5 -9v8" stroke="${dk(pc, .55)}" stroke-width=".9"/><rect x="-11" y="2" width="22" height="3.2" fill="${tc}"/><rect x="-9" y="-7.6" width="18" height="2.4" rx="1.2" fill="#fff" opacity=".3"/><circle cy="-13" r="3" fill="${tc}" opacity=".9"/></g>`,
+    flame: `<circle r="12" fill="${pc}" opacity=".25"/><path d="M0 10C-9 6 -8 -3 -3 -8C-3 -3 1 -4 0 -14C7 -7 10 3 0 10Z" fill="${pc}"/><path d="M0 9C-4.5 6 -4 0 -1 -3C-1 0 1.4 -1 1 -6C4.5 -2 5 5 0 9Z" fill="#ffe680"/>`,
+    cleaver: `<g transform="rotate(-30)"><path d="M-7 -13h13v15h-13Q-9 -6 -7 -13Z" fill="url(#m§)" stroke="#3a4050" stroke-width=".6"/><circle cx="3" cy="-10" r="1.3" fill="#2a2d38"/><rect x="-1.6" y="2" width="3.4" height="10" rx="1" fill="#5a3a22"/><path d="M-6 -3l4 -3" stroke="#b02a3a" stroke-width="1.6" opacity=".8"/></g>`,
+    raven: `<g transform="translate(60 -12)"><path d="M-7 6Q-9 -4 -1 -7Q4 -8 6 -4l5 1l-5 1.6Q7 6 0 8Z" fill="#15121c" stroke="#3a304a" stroke-width=".5"/><path d="M-6 4Q-12 8 -11 13Q-6 9 -2 8Z" fill="#221c2c"/><circle cx="3" cy="-3.6" r="1.1" fill="${pc}"/><circle cx="3" cy="-3.6" r="2.4" fill="${pc}" opacity=".3"/></g>`,
+    stones: `<path d="M-8 -2l5 -6l7 2l2 7l-6 4l-7 -2Z" fill="#8a7566" stroke="#4a3a30" stroke-width=".6" stroke-linejoin="round"/><path d="M-8 -2l5 -6l7 2l-6 2Z" fill="#b8a493"/><path d="M58 -50l4 -3l4 3l-1 5l-6 .5Z" fill="#8a7566" stroke="#4a3a30" stroke-width=".5"/><path d="M-12 -22l3 -3l4 2l-1 4l-4 1Z" fill="#a39080" stroke="#4a3a30" stroke-width=".5"/>`,
+    kama: `<g transform="rotate(-20)"><rect x="-1.3" y="-8" width="2.6" height="20" fill="#2a2228"/><path d="M-1 -8C3 -15 11 -13 13 -6C8 -10 4 -9 1 -5Z" fill="url(#m§)" stroke="${pc}" stroke-width=".7"/><path d="M-1.3 2h2.6" stroke="${tc}" stroke-width="2"/></g>`,
+    stars: `<path d="M0 -9l1.8 5.4l5.6 .2l-4.4 3.5l1.6 5.4l-4.6 -3.2l-4.6 3.2l1.6 -5.4l-4.4 -3.5l5.6 -.2Z" fill="${pc}" stroke="#fff" stroke-width=".5"/><path d="M60 -52l1 3l3 .1l-2.4 1.9l.9 3l-2.5 -1.8l-2.5 1.8l.9 -3l-2.4 -1.9l3 -.1Z" fill="${tc}"/><circle r="11" fill="${pc}" opacity=".2"/>`,
+    flower: `<g>${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-5" rx="3" ry="5" fill="${pc}" transform="rotate(${a})"/>`).join('')}<circle r="2.6" fill="${tc}"/></g>`
+  };
+  return ['', `<g transform="translate(21 80)">${sm[p] || ''}</g>`];
+}
+
+/* ---------- 머리 위·얼굴 꾸밈 ---------- */
+function accessories(A, F, sp, c) {
+  const { w, jw, ey, T, es, dx, cy, sy } = F, W = w + 2.6, L = cx - W, R = cx + W, tc = c.tc, ac = sp.ac || tc;
+  let back = '', mid = '', face = '', top = '';
+  if (A.has('wings')) back += both(`<path d="M${cx - 12} ${sy + 6}C${cx - 30} ${sy - 30} ${cx - 44} ${sy - 44} ${cx - 49} ${sy - 62}C${cx - 50} ${sy - 30} ${cx - 44} ${sy - 4} ${cx - 30} ${sy + 12}Z" fill="${lt(ac, .5)}" stroke="${ac}" stroke-width=".8"/><path d="M${cx - 18} ${sy}C${cx - 32} ${sy - 24} ${cx - 42} ${sy - 36} ${cx - 47} ${sy - 50}M${cx - 24} ${sy + 4}C${cx - 36} ${sy - 12} ${cx - 44} ${sy - 22} ${cx - 48} ${sy - 34}" stroke="${ac}" stroke-width=".9" fill="none" opacity=".8"/>`);
+  if (A.has('halo')) back += `<ellipse cx="${cx}" cy="${T - 12}" rx="15" ry="4" fill="none" stroke="#ffe680" stroke-width="2"/><ellipse cx="${cx}" cy="${T - 12}" rx="15" ry="4" fill="none" stroke="#fff" stroke-width=".6"/>`;
+  if (A.has('spiderlegs')) back += both(`<path d="M${cx - 14} ${sy + 4}Q${cx - 30} ${ey - 20} ${cx - 44} ${ey - 28}L${cx - 47} ${ey + 2}" stroke="#2a0f1c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M${cx - 14} ${sy + 4}Q${cx - 30} ${ey - 20} ${cx - 44} ${ey - 28}" stroke="${ac}" stroke-width=".9" fill="none"/><path d="M${cx - 16} ${sy + 8}Q${cx - 34} ${ey} ${cx - 46} ${ey + 10}L${cx - 44} ${ey + 34}" stroke="#2a0f1c" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`);
+  if (A.has('lashers')) back += both(`<path d="M${cx - 14} ${sy + 8}C${cx - 34} ${sy - 4} ${cx - 44} ${ey - 4} ${cx - 36} ${ey - 26}C${cx - 34} ${ey - 32} ${cx - 42} ${ey - 34} ${cx - 44} ${ey - 28}" stroke="#2a1038" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M${cx - 14} ${sy + 8}C${cx - 34} ${sy - 4} ${cx - 44} ${ey - 4} ${cx - 36} ${ey - 26}" stroke="${ac}" stroke-width=".9" fill="none" opacity=".9"/><path d="M${cx - 44} ${ey - 28}l-3 -5l5 2Z" fill="${ac}"/>`);
+  if (A.has('feathers')) back += both(`<path d="M${cx - 20} ${sy + 8}L${cx - 46} ${sy - 20}L${cx - 40} ${sy - 2}L${cx - 49} ${sy - 4}L${cx - 36} ${sy + 12}Z" fill="${ac}" stroke="${dk(ac, .5)}" stroke-width=".6" stroke-linejoin="round"/><path d="M${cx - 22} ${sy + 8}L${cx - 44} ${sy - 16}" stroke="${lt(ac, .5)}" stroke-width=".8"/>`);
+  if (A.has('pods')) back += both(`<path d="M${cx - 24} ${sy + 4}Q${cx - 44} ${sy - 10} ${cx - 40} ${sy - 30}Q${cx - 30} ${sy - 22} ${cx - 22} ${sy - 4}Z" fill="#3a2458" stroke="#1c1030" stroke-width=".7"/><ellipse cx="${cx - 35}" cy="${sy - 16}" rx="3.4" ry="6" fill="${ac}" transform="rotate(-24 ${cx - 35} ${sy - 16})"/><ellipse cx="${cx - 35}" cy="${sy - 16}" rx="6" ry="9" fill="${ac}" opacity=".25"/>`);
+  // 귀
+  const er = sp.ears;
+  if (er === 'yordle' || er === 'elf') { const k = er === 'elf' ? .55 : 1; mid += both(`<path d="M${cx - w + 1.5} ${ey - 2}L${cx - w - 19 * k} ${ey - 11 * k - 2}Q${cx - w - 9 * k} ${ey + 6} ${cx - w + 2} ${ey + 8}Z" fill="${c.sk}" stroke="${c.sD}" stroke-width=".6"/><path d="M${cx - w + .5} ${ey + 1}L${cx - w - 13 * k} ${ey - 7 * k - 1}Q${cx - w - 6 * k} ${ey + 4} ${cx - w + 1} ${ey + 5.5}Z" fill="${c.sD}" opacity=".6"/>`); }
+  if (er === 'fox' || er === 'cat' || er === 'beast') { const ec = sp.earC || c.h, hh = er === 'fox' ? 22 : 16; top += both(`<path d="M${cx - w + 1.5} ${T + 2}L${cx - w - 2} ${T - hh}Q${cx - 6} ${T - 12} ${cx - 3.5} ${T - 4.5}Z" fill="${ec}" stroke="${dk(ec, .5)}" stroke-width=".6" stroke-linejoin="round"/><path d="M${cx - w + 3.5} ${T}L${cx - w + .5} ${T - hh + 6}Q${cx - 8} ${T - 10} ${cx - 7} ${T - 4.5}Z" fill="${sp.earIn || '#f3c9c9'}" opacity=".85"/><path d="M${cx - w - 1.5} ${T - hh + 1}l-1.5 -3.5l3 2Z" fill="${lt(ec, .5)}"/>`); }
+  if (er === 'bunny') { const ec = sp.earC || c.h; top += both(`<path d="M${cx - 12} ${T}C${cx - 20} ${T - 12} ${cx - 20} ${T - 26} ${cx - 15} ${T - 30}C${cx - 9} ${T - 26} ${cx - 5} ${T - 12} ${cx - 5} ${T - 3}Z" fill="${ec}" stroke="${dk(ec, .5)}" stroke-width=".6"/><path d="M${cx - 11} ${T - 4}C${cx - 16} ${T - 14} ${cx - 16} ${T - 22} ${cx - 14.5} ${T - 25}C${cx - 11} ${T - 20} ${cx - 8.5} ${T - 12} ${cx - 8} ${T - 5}Z" fill="${sp.earIn || '#f6c6cf'}"/><path d="M${cx - 18.6} ${T - 22}Q${cx - 15} ${T - 31} ${cx - 11} ${T - 22}Z" fill="#fff" opacity=".8"/>`); }
+  if (er === 'fawn') { const ec = sp.earC || c.h; mid += both(`<path d="M${cx - w + 2} ${ey - 8}C${cx - w - 14} ${ey - 16} ${cx - w - 22} ${ey - 10} ${cx - w - 23} ${ey - 4}C${cx - w - 14} ${ey - 2} ${cx - w - 4} ${ey - 1} ${cx - w + 2} ${ey - 2}Z" fill="${ec}" stroke="${dk(ec, .45)}" stroke-width=".6"/><path d="M${cx - w - 2} ${ey - 7}C${cx - w - 12} ${ey - 11} ${cx - w - 17} ${ey - 8} ${cx - w - 19} ${ey - 5}C${cx - w - 12} ${ey - 4} ${cx - w - 6} ${ey - 4} ${cx - w - 2} ${ey - 4}Z" fill="${sp.earIn || '#f6dbe3'}"/>`); }
+  if (er === 'feather') top += both(`<path d="M${cx - w + 2} ${T + 1}C${cx - w - 6} ${T - 12} ${cx - w - 4} ${T - 24} ${cx - w + 2} ${T - 31}C${cx - w + 6} ${T - 20} ${cx - 6} ${T - 10} ${cx - 5} ${T - 3}Z" fill="${sp.earC || c.oc}" stroke="${dk(sp.earC || c.oc, .5)}" stroke-width=".6"/><path d="M${cx - w + 1.5} ${T - 27}Q${cx - w + 2} ${T - 12} ${cx - 8} ${T - 3}" stroke="${ac}" stroke-width="1.1" fill="none"/>`);
+  if (er === 'frill') mid += both(`<path d="M${cx - w + 2} ${ey - 6}C${cx - w - 16} ${ey - 20} ${cx - w - 24} ${ey - 4} ${cx - w - 20} ${ey + 8}C${cx - w - 17} ${ey + 2} ${cx - w - 12} ${ey + 4} ${cx - w - 10} ${ey + 12}C${cx - w - 6} ${ey + 6} ${cx - w - 2} ${ey + 8} ${cx - w + 2} ${ey + 10}Z" fill="${sp.earC || '#f2a83a'}" stroke="${dk(sp.earC || '#f2a83a', .4)}" stroke-width=".6"/><path d="M${cx - w} ${ey}L${cx - w - 17} ${ey - 6}M${cx - w} ${ey + 3}L${cx - w - 12} ${ey + 5}" stroke="${ac}" stroke-width="1.2" opacity=".85"/>`);
+  // 얼굴 위
+  if (A.has('freckles')) face += both(`<path d="M${cx - 10} ${ey + 6}h.1M${cx - 7.5} ${ey + 7.4}h.1M${cx - 12} ${ey + 8}h.1M${cx - 9.5} ${ey + 9}h.1M${cx - 5.4} ${ey + 5.6}h.1" stroke="#9a5a3c" stroke-width="1" stroke-linecap="round" opacity=".7"/>`);
+  if (A.has('whiskers')) face += both(`<path d="M${cx - 13.5} ${ey + 7}l4 1M${cx - 13.8} ${ey + 9.6}l4 .2M${cx - 13.2} ${ey + 12.2}l3.8 -.6" stroke="${ac}" stroke-width="1" stroke-linecap="round" opacity=".85"/>`);
+  if (A.has('dots')) face += both(`<circle cx="${cx - dx - 1.5}" cy="${ey + 5.6}" r="1.1" fill="${ac}"/><circle cx="${cx - dx + 2}" cy="${ey + 6.4}" r=".9" fill="${ac}"/>`);
+  if (A.has('cheekmark')) face += both(`<path d="M${cx - dx - 3.5} ${ey + 6}l5 2.6l-5.2 .8Z" fill="${ac}" opacity=".9"/>`);
+  if (A.has('undereye')) face += both(`<path d="M${cx - dx - 3} ${ey + 4.6}Q${cx - dx} ${ey + 6.6} ${cx - dx + 3.4} ${ey + 4.6}" stroke="${ac}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`);
+  if (A.has('browmark')) face += `<path d="M${cx} ${ey - 13}l2.2 3.4l-2.2 3.4l-2.2 -3.4Z" fill="${ac}"/><circle cx="${cx}" cy="${ey - 9.6}" r="4.4" fill="${ac}" opacity=".25"/>`;
+  if (A.has('moon')) face += `<path d="M${cx - 3} ${ey - 12.5}a3.6 3.6 0 1 0 6 0a4.6 4.6 0 0 1 -6 0Z" fill="${ac}"/><circle cx="${cx}" cy="${ey - 10}" r="5" fill="${ac}" opacity=".22"/>`;
+  if (A.has('facepaint')) face += `<path d="M${cx - 5} ${ey + 2}L${cx} ${ey + 6.5}L${cx + 5} ${ey + 2}L${cx + 5} ${ey + 9}L${cx} ${ey + 5}L${cx - 5} ${ey + 9}Z" fill="${ac}" opacity=".85"/>`;
+  if (A.has('tattoo')) face += `<path d="M${cx - dx - 4} ${ey + 5}l2 5.4l2 -5.4M${cx - dx + 1.6} ${ey + 5}v5.4" stroke="${ac}" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if (A.has('lines')) face += both(`<path d="M${cx - dx - 1} ${ey + 4.5}L${cx - dx - 2.5} ${ey + 14}M${cx - dx + 2.2} ${ey + 4.8}L${cx - dx + 1.6} ${ey + 11}" stroke="${ac}" stroke-width="1" stroke-linecap="round" opacity=".9"/>`);
+  if (A.has('scarEye')) face += `<path d="M${cx - dx + .5} ${ey - 9}L${cx - dx - .8} ${ey + 8}" stroke="#a03040" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>`;
+  if (A.has('scarNose')) face += `<path d="M${cx - 6} ${ey + 3.4}L${cx + 6.5} ${ey + 4.6}" stroke="#9a3a44" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path d="M${cx - 2} ${ey + 2.4}l.6 2.6M${cx + 2.4} ${ey + 2.8}l.6 2.6" stroke="#9a3a44" stroke-width=".6" opacity=".8"/>`;
+  if (A.has('darkin')) face += `<path d="M${cx - w} ${ey - 3}C${cx - w} ${T + 8} ${cx - 10} ${T + 2} ${cx - 3} ${T + 3}L${cx - 1.5} ${ey - 4}L${cx - 4} ${ey + 4}L${cx - 2.5} ${ey + 10}L${cx - 9} ${ey + 16}L${cx - 12} ${ey + 16}C${cx - w - .5} ${ey + 10} ${cx - w} ${ey + 4} ${cx - w} ${ey - 3}Z" fill="#3a0d1a" opacity=".88"/><path d="M${cx - 1.5} ${ey - 4}L${cx - 4} ${ey + 4}L${cx - 2.5} ${ey + 10}L${cx - 9} ${ey + 16}" stroke="#ff4a3a" stroke-width=".7" fill="none"/><ellipse cx="${cx - dx}" cy="${ey}" rx="5" ry="3" fill="#ff3a2a" opacity=".35"/><path d="M${cx - dx - 3.6} ${ey + .4}Q${cx - dx} ${ey - 3} ${cx - dx + 3.8} ${ey - .6}Q${cx - dx} ${ey + 2} ${cx - dx - 3.6} ${ey + .4}Z" fill="#ff5a3a"/><path d="M${cx - dx - 1.4} ${ey - .4}h2.8" stroke="#fff" stroke-width=".8"/>`;
+  if (A.has('patch')) face += `<path d="M${cx + dx - 5.5} ${ey - 4}Q${cx + dx} ${ey - 6.5} ${cx + dx + 5.5} ${ey - 4}L${cx + dx + 4} ${ey + 3.5}Q${cx + dx} ${ey + 6} ${cx + dx - 4} ${ey + 3.5}Z" fill="#17131a" stroke="${ac}" stroke-width=".7"/><path d="M${cx - w + 1} ${ey - 12}L${cx + dx - 5} ${ey - 4}M${cx + dx + 5.2} ${ey - 3.4}L${cx + w} ${ey - 5}" stroke="#17131a" stroke-width="1.3"/>`;
+  if (A.has('glasses') || A.has('shades')) { const sh = A.has('shades'), r = 5.3 * Math.max(es, 1); face += `<circle cx="${cx - dx}" cy="${ey}" r="${r}" fill="${sh ? ac : '#bfe6ff'}" opacity="${sh ? .8 : .22}"/><circle cx="${cx + dx}" cy="${ey}" r="${r}" fill="${sh ? ac : '#bfe6ff'}" opacity="${sh ? .8 : .22}"/><path d="M${cx - dx - r} ${ey}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0ZM${cx + dx - r} ${ey}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0ZM${cx - dx + r} ${ey - .6}Q${cx} ${ey - 2.4} ${cx + dx - r} ${ey - .6}M${cx - dx - r} ${ey - .6}L${cx - w} ${ey - 2}M${cx + dx + r} ${ey - .6}L${cx + w} ${ey - 2}" fill="none" stroke="${sh ? '#1a1218' : '#2a2026'}" stroke-width="1.1"/><path d="M${cx - dx - r * .55} ${ey - r * .5}l${r * .5} ${-r * .3}M${cx + dx - r * .55} ${ey - r * .5}l${r * .5} ${-r * .3}" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".8"/>`; }
+  if (A.has('blindfold')) face += `<path d="M${cx - w - .5} ${ey - 4.5}Q${cx} ${ey - 6.5} ${cx + w + .5} ${ey - 4.5}L${cx + w + .5} ${ey + 3.5}Q${cx} ${ey + 2} ${cx - w - .5} ${ey + 3.5}Z" fill="${ac}" stroke="${dk(ac, .5)}" stroke-width=".6"/><path d="M${cx - w} ${ey - 2}Q${cx} ${ey - 4} ${cx + w} ${ey - 2}" stroke="${lt(ac, .4)}" stroke-width=".8" fill="none" opacity=".7"/><path d="M${cx + w} ${ey - 3}l10 6l-3 -6l6 0" stroke="${ac}" stroke-width="2.2" fill="none" stroke-linejoin="round"/>`;
+  if (A.has('maskLow')) face += `<path d="M${cx - w + .2} ${ey + 5}Q${cx} ${ey + 1} ${cx + w - .2} ${ey + 5}C${cx + w - .5} ${ey + 11} ${cx + jw + .5} ${ey + 14} ${cx + jw} ${ey + 16.5}C${cx + jw - 2.5} ${ey + 21.5} ${cx + F.cw} ${cy + .6} ${cx} ${cy + .6}C${cx - F.cw} ${cy + .6} ${cx - jw + 2.5} ${ey + 21.5} ${cx - jw} ${ey + 16.5}C${cx - jw - .5} ${ey + 14} ${cx - w + .5} ${ey + 11} ${cx - w + .2} ${ey + 5}Z" fill="${sp.mc || '#22202a'}" stroke="${dk(sp.mc || '#22202a', .5)}" stroke-width=".6"/><path d="M${cx - w + 2} ${ey + 6}Q${cx} ${ey + 2.6} ${cx + w - 2} ${ey + 6}" stroke="${ac}" stroke-width="1" fill="none"/><path d="M${cx - 1} ${ey + 5}Q${cx + 2} ${ey + 11} ${cx} ${ey + 17}M${cx - 9} ${ey + 9}Q${cx - 5} ${ey + 14} ${cx - 6} ${ey + 19}" stroke="#fff" stroke-width=".6" fill="none" opacity=".25"/>`;
+  if (A.has('headset')) top += `<path d="M${L - 1} ${ey}C${L - 4} ${T - 4} ${cx - 8} ${T - 12} ${cx} ${T - 12}C${cx + 8} ${T - 12} ${R + 4} ${T - 4} ${R + 1} ${ey}" stroke="#f4f4fa" stroke-width="2.6" fill="none"/>` + both(`<rect x="${L - 4.5}" y="${ey - 4}" width="6.5" height="11" rx="3" fill="#f4f4fa" stroke="${ac}" stroke-width="1"/>`) + `<path d="M${L - 1} ${ey + 6}Q${L + 2} ${ey + 17} ${cx - 7} ${ey + 17}" stroke="#f4f4fa" stroke-width="1.2" fill="none"/><circle cx="${cx - 7}" cy="${ey + 17}" r="1.6" fill="${ac}"/>`;
+  // 머리 위
+  if (A.has('horns') || A.has('hornsBig')) { const b = A.has('hornsBig') ? 1.35 : 1, hc = sp.hornC || '#e8dcc0'; top += both(`<path d="M${cx - w + 4} ${T + 3}C${cx - w - 10 * b} ${T - 1} ${cx - w - 11 * b} ${T - 14 * b} ${cx - w - 3 * b} ${T - 21 * b}C${cx - w - 6 * b} ${T - 12 * b} ${cx - w - 1} ${T - 6} ${cx - w + 10} ${T - 2}Z" fill="${hc}" stroke="${dk(hc, .5)}" stroke-width=".7" stroke-linejoin="round"/><path d="M${cx - w - 3} ${T}C${cx - w - 8 * b} ${T - 5} ${cx - w - 8 * b} ${T - 12 * b} ${cx - w - 4.5 * b} ${T - 17 * b}" stroke="${lt(hc, .6)}" stroke-width="1" fill="none" opacity=".7"/><path d="M${cx - w - 5} ${T - 2}l5 -3M${cx - w - 8 * b} ${T - 8 * b}l5 -2" stroke="${dk(hc, .45)}" stroke-width=".7"/>`); }
+  if (A.has('antlers')) top += both(`<path d="M${cx - 9} ${T - 1}Q${cx - 13} ${T - 10} ${cx - 12} ${T - 18}M${cx - 12.4} ${T - 10}Q${cx - 18} ${T - 12} ${cx - 20} ${T - 17}M${cx - 12.4} ${T - 14}Q${cx - 9} ${T - 17} ${cx - 8} ${T - 20}" stroke="#6b4a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${cx - 9.6} ${T - 2}Q${cx - 13.4} ${T - 10} ${cx - 12.6} ${T - 17}" stroke="#b89078" stroke-width=".8" fill="none" stroke-linecap="round"/>`) + both(`<circle cx="${cx - 12}" cy="${T - 19}" r="2" fill="${ac}"/><circle cx="${cx - 12}" cy="${T - 19}" r="4" fill="${ac}" opacity=".3"/>`);
+  if (A.has('crown')) top += `<path d="M${cx - 11.5} ${T - 1}L${cx - 13} ${T - 12}L${cx - 6.5} ${T - 6}L${cx} ${T - 15.5}L${cx + 6.5} ${T - 6}L${cx + 13} ${T - 12}L${cx + 11.5} ${T - 1}Q${cx} ${T - 4.5} ${cx - 11.5} ${T - 1}Z" fill="${sp.crownC ? sp.crownC : 'url(#g§)'}" stroke="${sp.crownC ? dk(sp.crownC, .5) : '#7a5210'}" stroke-width=".7" stroke-linejoin="round"/><circle cx="${cx}" cy="${T - 6.5}" r="2" fill="${ac}" stroke="#fff" stroke-width=".4"/><circle cx="${cx - 8}" cy="${T - 4}" r="1.1" fill="${ac}"/><circle cx="${cx + 8}" cy="${T - 4}" r="1.1" fill="${ac}"/>`;
+  if (A.has('tiara')) top += `<path d="M${cx - w + .5} ${ey - 9.5}Q${cx} ${ey - 15.5} ${cx + w - .5} ${ey - 9.5}" stroke="url(#g§)" stroke-width="1.9" fill="none"/><path d="M${cx - 3} ${ey - 13}L${cx} ${ey - 19}L${cx + 3} ${ey - 13}L${cx} ${ey - 10.4}Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".5"/><circle cx="${cx}" cy="${ey - 13.6}" r="1.4" fill="${ac}"/>`;
+  if (A.has('sun')) top += `<path d="M${cx - 13} ${T + 1}L${cx - 17} ${T - 9}L${cx - 9} ${T - 3}L${cx - 8} ${T - 13}L${cx - 3} ${T - 5}L${cx} ${T - 17}L${cx + 3} ${T - 5}L${cx + 8} ${T - 13}L${cx + 9} ${T - 3}L${cx + 17} ${T - 9}L${cx + 13} ${T + 1}Q${cx} ${T - 3} ${cx - 13} ${T + 1}Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".7" stroke-linejoin="round"/><circle cx="${cx}" cy="${T - 4}" r="2.2" fill="${ac}"/>`;
+  if (A.has('headband')) top += `<path d="M${L + .5} ${ey - 8}Q${cx} ${T - 9} ${R - .5} ${ey - 8}" stroke="${ac}" stroke-width="2.8" fill="none"/><path d="M${L + 1} ${ey - 9}Q${cx} ${T - 10} ${R - 1} ${ey - 9}" stroke="#fff" stroke-width=".7" fill="none" opacity=".5"/>`;
+  if (A.has('catband')) top += `<path d="M${L + .5} ${ey - 8}Q${cx} ${T - 10} ${R - .5} ${ey - 8}" stroke="${ac}" stroke-width="2.6" fill="none"/>` + both(`<path d="M${cx - 15} ${T - 2}L${cx - 14} ${T - 13}L${cx - 5} ${T - 6}Z" fill="${ac}" stroke="${dk(ac, .45)}" stroke-width=".6" stroke-linejoin="round"/><path d="M${cx - 12.6} ${T - 4}L${cx - 12.4} ${T - 9.4}L${cx - 8} ${T - 6}Z" fill="#fff" opacity=".6"/>`);
+  if (A.has('bigbow')) top += both(`<path d="M${cx} ${T - 7}C${cx - 8} ${T - 18} ${cx - 20} ${T - 16} ${cx - 21} ${T - 9}C${cx - 20} ${T - 1} ${cx - 8} ${T - 2} ${cx} ${T - 7}Z" fill="${ac}" stroke="${dk(ac, .5)}" stroke-width=".7"/><path d="M${cx - 3} ${T - 8}Q${cx - 11} ${T - 13} ${cx - 17} ${T - 10}" stroke="${lt(ac, .4)}" stroke-width=".9" fill="none" opacity=".7"/>`) + `<rect x="${cx - 3}" y="${T - 10.5}" width="6" height="7" rx="2" fill="${lt(ac, .2)}" stroke="${dk(ac, .5)}" stroke-width=".6"/>`;
+  if (A.has('gogglesUp') || A.has('goggles')) { const gy = A.has('goggles') ? ey : T + 3.5, r = A.has('goggles') ? 5.6 * Math.max(1, es * .9) : 5; const gx = A.has('goggles') ? dx : 7.5; (A.has('goggles') ? (face += '') : 0); const g = `<path d="M${L} ${gy + 1}Q${cx} ${gy - 3} ${R} ${gy + 1}" stroke="#4a3526" stroke-width="3.2" fill="none"/>` + both(`<circle cx="${cx - gx}" cy="${gy}" r="${r}" fill="${sp.lensC || '#8fe0ff'}" stroke="${sp.gogC || '#c9a14a'}" stroke-width="1.8"/><circle cx="${cx - gx}" cy="${gy}" r="${r - 1.6}" fill="#fff" opacity=".2"/><path d="M${cx - gx - r * .5} ${gy - r * .35}l${r * .5} ${-r * .35}" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>`); top += g; }
+  if (A.has('hat')) { const hc = sp.hatC || '#3a2c24', k = sp.hat || 'wide';
+    if (k === 'wide') top += `<path d="M${cx - w - 19} ${T + 4}Q${cx - w - 10} ${T - 4} ${cx} ${T - 3}Q${cx + w + 10} ${T - 4} ${cx + w + 19} ${T + 4}Q${cx} ${T + 12} ${cx - w - 19} ${T + 4}Z" fill="${hc}" stroke="${dk(hc, .5)}" stroke-width=".7"/><path d="M${cx - w + 1} ${T + 2}C${cx - w} ${T - 17} ${cx - 6} ${T - 19} ${cx} ${T - 16}C${cx + 6} ${T - 19} ${cx + w} ${T - 17} ${cx + w - 1} ${T + 2}Q${cx} ${T + 6} ${cx - w + 1} ${T + 2}Z" fill="${lt(hc, .1)}" stroke="${dk(hc, .5)}" stroke-width=".7"/><path d="M${cx - w + 1.2} ${T - 1}Q${cx} ${T + 3.4} ${cx + w - 1.2} ${T - 1}" stroke="${ac}" stroke-width="2.4" fill="none"/><path d="M${cx - w - 14} ${T + 3}Q${cx - 6} ${T + 8.4} ${cx + 4} ${T + 8.2}" stroke="#fff" stroke-width=".8" fill="none" opacity=".3"/>`;
+    else if (k === 'witch') top += `<path d="M${cx - w - 17} ${T + 5}Q${cx} ${T - 9} ${cx + w + 17} ${T + 5}Q${cx} ${T + 12} ${cx - w - 17} ${T + 5}Z" fill="${hc}" stroke="${dk(hc, .5)}" stroke-width=".7"/><path d="M${cx - w + 2} ${T + 2}C${cx - 8} ${T - 10} ${cx - 2} ${T - 22} ${cx + 16} ${T - 25}C${cx + 9} ${T - 18} ${cx + 13} ${T - 8} ${cx + w - 2} ${T + 2}Q${cx} ${T + 6.5} ${cx - w + 2} ${T + 2}Z" fill="${lt(hc, .08)}" stroke="${dk(hc, .5)}" stroke-width=".7"/><path d="M${cx - w + 2.4} ${T - .5}Q${cx} ${T + 4} ${cx + w - 2.4} ${T - .5}" stroke="${ac}" stroke-width="2.6" fill="none"/><path d="M${cx - 8} ${T - 6}Q${cx - 3} ${T - 15} ${cx + 6} ${T - 20}" stroke="#fff" stroke-width=".9" fill="none" opacity=".3"/>`;
+    else if (k === 'pirate') top += `<path d="M${cx - w - 14} ${T + 5}C${cx - w - 18} ${T - 8} ${cx - 10} ${T - 16} ${cx} ${T - 11}C${cx + 10} ${T - 16} ${cx + w + 18} ${T - 8} ${cx + w + 14} ${T + 5}Q${cx} ${T - 3} ${cx - w - 14} ${T + 5}Z" fill="${hc}" stroke="${dk(hc, .5)}" stroke-width=".7"/><path d="M${cx - w - 13} ${T + 3.6}Q${cx} ${T - 4.6} ${cx + w + 13} ${T + 3.6}" stroke="${ac}" stroke-width="1.5" fill="none"/><circle cx="${cx}" cy="${T - 5.5}" r="3" fill="url(#g§)" stroke="#7a5210" stroke-width=".5"/><path d="M${cx + w + 6} ${T - 8}Q${cx + w + 16} ${T - 20} ${cx + w + 8} ${T - 27}Q${cx + w + 7} ${T - 16} ${cx + w} ${T - 9}Z" fill="#f4efe8" stroke="#b9b0a4" stroke-width=".5"/>`;
+    else if (k === 'cap') top += `<path d="M${cx - w - 1} ${T + 3}C${cx - w - 2} ${T - 9} ${cx - 8} ${T - 13} ${cx} ${T - 13}C${cx + 8} ${T - 13} ${cx + w + 2} ${T - 9} ${cx + w + 1} ${T + 3}Q${cx} ${T - .5} ${cx - w - 1} ${T + 3}Z" fill="${hc}" stroke="${dk(hc, .5)}" stroke-width=".7"/><path d="M${cx - w - 1} ${T + 3}Q${cx - 4} ${T - .5} ${cx + 4} ${T + .5}Q${cx - 4} ${T + 9} ${cx - w - 12} ${T + 9.5}Q${cx - w - 8} ${T + 5} ${cx - w - 1} ${T + 3}Z" fill="${lt(hc, .12)}" stroke="${dk(hc, .5)}" stroke-width=".7"/><circle cx="${cx + 2}" cy="${T - 6}" r="3" fill="${ac}"/>`;
+    else if (k === 'scout') top += `<path d="M${cx - w - 3} ${T + 6}C${cx - w - 5} ${T - 10} ${cx - 8} ${T - 15} ${cx} ${T - 15}C${cx + 8} ${T - 15} ${cx + w + 5} ${T - 10} ${cx + w + 3} ${T + 6}Q${cx} ${T + 1} ${cx - w - 3} ${T + 6}Z" fill="${hc}" stroke="${dk(hc, .5)}" stroke-width=".7"/><path d="M${cx - w - 3} ${T + 6}Q${cx} ${T + 1} ${cx + w + 3} ${T + 6}" stroke="${ac}" stroke-width="3" fill="none"/><path d="M${cx} ${T - 15}V${T + 2}" stroke="${dk(hc, .4)}" stroke-width=".7"/>`;
+  }
+  if (A.has('helmet')) { const hc = sp.helmC || '#c9a84a'; top += `<path d="M${L - 1.5} ${ey + 1}C${L - 4} ${T - 2} ${cx - 10} ${T - 9} ${cx} ${T - 9}C${cx + 10} ${T - 9} ${R + 4} ${T - 2} ${R + 1.5} ${ey + 1}L${cx + w - 2} ${ey + 8}L${cx + w - 3} ${ey - 7}Q${cx + 4} ${ey - 11} ${cx} ${ey - 5}Q${cx - 4} ${ey - 11} ${cx - w + 3} ${ey - 7}L${cx - w + 2} ${ey + 8}Z" fill="${hc}" stroke="${dk(hc, .55)}" stroke-width=".8" stroke-linejoin="round"/><path d="M${cx} ${T - 9}V${ey - 5}" stroke="${dk(hc, .4)}" stroke-width=".8"/><path d="M${cx - 12} ${T + 1}Q${cx - 5} ${T - 5} ${cx + 4} ${T - 4}" stroke="#fff" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/><path d="M${cx - w + 3} ${ey - 7}Q${cx - 4} ${ey - 11} ${cx} ${ey - 5}Q${cx + 4} ${ey - 11} ${cx + w - 3} ${ey - 7}" stroke="${ac}" stroke-width="1.2" fill="none"/>`; }
+  if (A.has('hoodUp')) { const hc = sp.hoodC || c.oc; top += `<path d="M${cx - W - 8} ${sy + 5}C${cx - W - 14} ${ey - 10} ${cx - w - 1} ${T - 13} ${cx} ${T - 13}C${cx + w + 1} ${T - 13} ${cx + W + 14} ${ey - 10} ${cx + W + 8} ${sy + 5}L${cx + jw + 2} ${ey + 19}C${cx + W + 3} ${ey + 2} ${cx + w - 2} ${T - 2} ${cx} ${T - 2}C${cx - w + 2} ${T - 2} ${cx - W - 3} ${ey + 2} ${cx - jw - 2} ${ey + 19}Z" fill="url(#hd§)" stroke="${dk(hc, .55)}" stroke-width=".8" stroke-linejoin="round"/><path d="M${cx + jw + 2} ${ey + 19}C${cx + W + 3} ${ey + 2} ${cx + w - 2} ${T - 2} ${cx} ${T - 2}C${cx - w + 2} ${T - 2} ${cx - W - 3} ${ey + 2} ${cx - jw - 2} ${ey + 19}" stroke="${ac}" stroke-width="1.5" fill="none"/><path d="M${cx - W - 6} ${ey + 4}C${cx - W - 6} ${T} ${cx - 10} ${T - 9} ${cx - 2} ${T - 10}" stroke="#fff" stroke-width="1.4" fill="none" opacity=".3" stroke-linecap="round"/>`; }
+  return { back, mid, face, top, defs: A.has('hoodUp') ? lin('hd', lt(sp.hoodC || c.oc, .22), sp.hoodC || c.oc, dk(sp.hoodC || c.oc, .5)) : '' };
+}
+
+/* ---------- 사람 얼굴 초상화 ---------- */
+function human(sp, id) {
+  const seed = hash(id), g = sp.g || 'f', F = Object.assign({}, FACE[g], sp.F || {});
+  const { w, jw, cy, ey, T, sy } = F, E = Object.assign({}, EX[sp.x || 'calm']);
+  const sk = sp.sk || '#f1cfb8', hC = sp.h || '#2a1c18';
+  const c = { sk, sL: lt(sk, .3), sD: mix(sk, '#6a2438', .4), sDD: mix(sk, '#3a1226', .62), h: hC, hL: lt(hC, .38), hD: dk(hC, .5), h2: sp.h2, oc: sp.oc || '#3d4a6b', tc: sp.tc || '#e0b040' };
+  const A = new Set((sp.a || '').split(' ').filter(Boolean));
+  const lip = sp.lip || (g === 'm' ? mix(sk, '#8a3b3b', .4) : mix(sk, '#c62f4f', .58));
+  const bk = backHair(sp.bk || 'none', F, c, seed), fr = frontHair(sp.fr || 'part', F, c, seed >>> 3);
+  const acc = accessories(A, F, sp, c), [pBack, pFront] = prop(sp.p, sp.pc || c.tc, c.tc);
+  const ee = eyes(F, { iris: sp.e || '#5a3a26', open: E.open, lash: g !== 'm', glow: sp.glow ? 1 : 0, glowC: sp.glow, patch: A.has('patch') }, c.sD);
+  const browC = rgb(hC).reduce((a, b) => a + b) > 520 ? mix(hC, '#6a5040', .5) : dk(hC, .3);
+  const defs = rad('s', c.sL, sk, mix(sk, '#7a2c3c', .34)) + lin('s2', sk, mix(sk, '#7a2c3c', .2), c.sDD, .3, 0, .7, 1) + lin('h', c.hL, hC, c.hD) + lin('h2', hC, dk(hC, .3), dk(hC, .62)) + lin('c', lt(c.oc, .25), c.oc, dk(c.oc, .55)) + METAL + GOLD + ee.def + fr.def + bk.def + acc.defs;
+  const fp = facePath(F);
+  let s = acc.back + bk.back + pBack + outfit(F, sp, c, g) + bk.lock + acc.mid;
+  // 귀
+  if (!sp.ears || sp.ears === 'fox' || sp.ears === 'cat' || sp.ears === 'beast' || sp.ears === 'bunny' || sp.ears === 'feather') s += both(`<ellipse cx="${cx - w - .3}" cy="${ey + 3.4}" rx="2.5" ry="4.3" fill="${c.sk}" stroke="${c.sD}" stroke-width=".5"/><path d="M${cx - w - .6} ${ey + 1.6}q1.6 1.6 .3 4" stroke="${c.sD}" stroke-width=".7" fill="none"/>`);
+  if (A.has('earring')) s += both(`<circle cx="${cx - w - .5}" cy="${ey + 9}" r="1.7" fill="url(#g§)" stroke="#7a5210" stroke-width=".4"/>`);
+  // 얼굴
+  s += `<path d="${fp}" fill="url(#s§)" stroke="${c.sDD}" stroke-width=".5" stroke-opacity=".6"/>`;
+  s += `<path d="M${cx + w} ${ey - 3}${jawPath(F).split('C').slice(0, 3).join('C')}C${cx + F.cw + 1.5} ${cy - 3.5} ${cx + jw - 5.5} ${ey + 17} ${cx + jw - 5} ${ey + 10}C${cx + jw - 4.5} ${ey + 4} ${cx + w - 4} ${ey - 1} ${cx + w} ${ey - 3}Z" fill="${c.sD}" opacity=".42"/>`;
+  s += `<path d="M${cx - w + 1.5} ${ey + 2}C${cx - w + 2} ${ey + 9} ${cx - jw + 2} ${ey + 14} ${cx - jw + 3} ${ey + 16}" stroke="${c.sL}" stroke-width="1.6" fill="none" opacity=".45" stroke-linecap="round"/>`;
+  if (g !== 'm') s += both(`<ellipse cx="${cx - F.dx - 1.6}" cy="${ey + 8.4}" rx="${3.8 * F.es}" ry="${2.2 * F.es}" fill="#e2506a" opacity=".2"/>`);
+  if (A.has('stubble') || A.has('beard') || A.has('bigbeard')) { const big = A.has('bigbeard'), st = A.has('stubble'), bc = sp.beardC || hC, by = big ? cy + 17 : cy + (st ? 1 : 5);
+    const bd = `M${cx - w} ${ey + 5}C${cx - w} ${ey + 14} ${cx - jw - (big ? 3 : 0)} ${ey + 20} ${cx - jw + 2 - (big ? 4 : 0)} ${ey + 23}C${cx - 6} ${by + (big ? 6 : 2)} ${cx + 6} ${by + (big ? 6 : 2)} ${cx + jw - 2 + (big ? 4 : 0)} ${ey + 23}C${cx + jw + (big ? 3 : 0)} ${ey + 20} ${cx + w} ${ey + 14} ${cx + w} ${ey + 5}C${cx + w - 3} ${ey + 11.5} ${cx + 8.5} ${ey + 12.6} ${cx + 5.5} ${ey + 12.2}Q${cx} ${ey + 10.6} ${cx - 5.5} ${ey + 12.2}C${cx - 8.5} ${ey + 12.6} ${cx - w + 3} ${ey + 11.5} ${cx - w} ${ey + 5}Z`;
+    s += st ? `<path d="${bd}" fill="${bc}" opacity=".28"/>` : `<path d="${bd}" fill="${bc}" stroke="${dk(bc, .5)}" stroke-width=".6"/><g fill="none" stroke-linecap="round">${[-11, -7, -3, 1, 5, 9, 12].map((x, i) => `<path d="M${cx + x} ${ey + 14 + Math.abs(x) * .3}Q${cx + x * 1.05} ${ey + 20} ${cx + x * .8} ${by + (big ? 3 : 0) - Math.abs(x) * (big ? .5 : .25)}" stroke="${i % 2 ? lt(bc, .4) : dk(bc, .5)}" stroke-width=".7" opacity=".6"/>`).join('')}</g>` + (big ? `<circle cx="${cx - 5}" cy="${by + 1}" r="1.6" fill="url(#g§)"/><circle cx="${cx + 5}" cy="${by + 1}" r="1.6" fill="url(#g§)"/>` : ''); }
+  // 코
+  s += `<path d="M${cx + .9} ${ey + 3}C${cx + 2.4} ${ey + 7} ${cx + 2.9} ${ey + 9} ${cx + 1.4} ${ey + 10.5}Q${cx} ${ey + 11.4} ${cx - 1.8} ${ey + 10.5}" stroke="${c.sD}" stroke-width=".95" fill="none" stroke-linecap="round" opacity=".85"/><path d="M${cx - .7} ${ey + 2}L${cx - .5} ${ey + 8.4}" stroke="${c.sL}" stroke-width="1.3" stroke-linecap="round" opacity=".5"/><circle cx="${cx - .4}" cy="${ey + 9.4}" r=".9" fill="#fff" opacity=".3"/>`;
+  s += ee.svg + (A.has('patch') ? '' : '') + brows(F, E, browC);
+  if (!A.has('maskLow')) s += mouth(F, sp.mouth || E.m, lip, c.sD, A.has('fangs'));
+  if (A.has('mustache')) { const bc = sp.beardC || hC, my = ey + 12.6, k = sp.stache === 'big' ? 1.5 : 1; s += both(`<path d="M${cx + .2} ${my}C${cx - 3} ${my - 1.6} ${cx - 7 * k} ${my - .4} ${cx - 9 * k} ${my + 3.4 * k}C${cx - 10 * k} ${my + (sp.stache === 'big' ? 1 : 4.6)} ${cx - 12 * k} ${my + (sp.stache === 'big' ? -2 : 4)} ${cx - 11.5 * k} ${my + (sp.stache === 'big' ? -4 : 3)}C${cx - 8 * k} ${my + 3.2} ${cx - 3} ${my + 2.4} ${cx + .2} ${my + 1.8}Z" fill="${bc}" stroke="${dk(bc, .5)}" stroke-width=".5"/>`); }
+  if (A.has('tongue')) s += `<path d="M${cx - 2.6} ${ey + 18.4}Q${cx - 4} ${ey + 27} ${cx + 1} ${ey + 28}Q${cx + 5} ${ey + 26} ${cx + 3} ${ey + 18.4}Z" fill="#d85a78" stroke="#8a2a48" stroke-width=".5"/><path d="M${cx + .2} ${ey + 19}V${ey + 25}" stroke="#8a2a48" stroke-width=".6"/>`;
+  s += acc.face + fr.svg + acc.top + pFront;
+  return frame(sp, c.oc, defs, s);
+}
+function frame(sp, base, defs, inner) {
+  const bg = sp.bg || mix(mix(base, '#243a66', .55), '#0c1020', .25);
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="b§" cx=".38" cy=".34" r=".85"><stop offset="0" stop-color="${lt(bg, .42)}"/><stop offset=".5" stop-color="${bg}"/><stop offset="1" stop-color="${dk(bg, .7)}"/></radialGradient><radialGradient id="v§" cx=".5" cy=".46" r=".62"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>${defs}</defs><rect width="100" height="100" fill="url(#b§)"/><path d="M0 100L34 0h10L14 100ZM30 100L62 0h5L44 100Z" fill="#fff" opacity=".05"/>${inner}<rect width="100" height="100" fill="url(#v§)"/></svg>`;
+}
+
+/* ---------- 털북숭이·요들 ---------- */
+function fur(o, id) {
+  const seed = hash(id), f = o.fur, fL = lt(f, .35), fD = dk(f, .45), pt = o.patch || lt(f, .6), k = o.sz || 1, hy = o.hy || 52, E = EX[o.x || 'joy'];
+  const tr = `translate(${cx - cx * k} ${hy - 50 * k}) scale(${k})`;
+  let ears = '', top = '', extra = '', under = '';
+  const ec = o.earC || f, ei = o.earIn || '#f2b8c0';
+  if (o.ears === 'round') ears = both(`<circle cx="30" cy="31" r="8.5" fill="${ec}" stroke="${fD}" stroke-width=".7"/><circle cx="31" cy="32" r="4.8" fill="${ei}"/>`);
+  if (o.ears === 'cat') ears = both(`<path d="M29 40L26 14Q38 20 45 28Z" fill="${ec}" stroke="${fD}" stroke-width=".7" stroke-linejoin="round"/><path d="M31 34L29.5 20Q36 24 40 29Z" fill="${ei}"/>`);
+  if (o.ears === 'long') ears = both(`<path d="M30 44C14 40 4 30 3 18C14 20 28 28 36 36Z" fill="${ec}" stroke="${fD}" stroke-width=".7"/><path d="M28 40C17 36 10 29 8 22C16 24 26 30 32 36Z" fill="${ei}"/>`);
+  if (o.ears === 'yordle') ears = both(`<path d="M30 46C16 44 6 36 2 26C14 26 27 32 35 39Z" fill="${ec}" stroke="${fD}" stroke-width=".7"/><path d="M28 43C18 41 11 36 8 30C16 31 25 35 31 39Z" fill="${ei}"/>`);
+  if (o.ears === 'monkey') ears = both(`<circle cx="25" cy="50" r="7" fill="${pt}" stroke="${fD}" stroke-width=".7"/><circle cx="26" cy="50" r="3.6" fill="${mix(pt, '#b0503c', .4)}"/>`);
+  if (o.horns) ears += both(`<path d="M33 32C22 30 18 20 22 10C26 18 32 22 41 25Z" fill="${o.horns}" stroke="${dk(o.horns, .5)}" stroke-width=".7"/><path d="M27 27C23 23 22 18 23 14" stroke="${lt(o.horns, .6)}" stroke-width="1" fill="none"/>`);
+  const head = 'M26 50C26 34 36 26 50 26C64 26 74 34 74 50C74 58 71 64 66 68L69.5 72L62 70.4C58 73 54 74 50 74C46 74 42 73 38 70.4L30.5 72L34 68C29 64 26 58 26 50Z';
+  const patch = o.mask === 'monkey' ? 'M34 50C34 40 42 37 46 42Q50 45 54 42C58 37 66 40 66 50C66 56 64 58 63 61C62 68 56 71 50 71C44 71 38 68 37 61C36 58 34 56 34 50Z' : 'M33 51C33 42 40 39 45 43Q50 46 55 43C60 39 67 42 67 51C67 63 59 71 50 71C41 71 33 63 33 51Z';
+  let tuft = ''; for (let i = 0; i < 46; i++) { const a = ((seed >>> (i % 13)) + i * 2.4) % 6.283, r = 6 + (i * 7 % 17), x = 50 + r * 1.2 * Math.cos(a), y = 49 + r * Math.sin(a); tuft += `<path d="M${x} ${y}l${1.6 * Math.cos(a) + .4} ${1.6 * Math.sin(a) + 1.6}" stroke="${i % 3 ? fD : fL}" stroke-width=".7" opacity=".45" stroke-linecap="round"/>`; }
+  const F = { ey: o.eyY || 50, dx: o.dx || 8.6, es: o.es || 1.5, bw: 1.6 };
+  const ee = eyes(F, { iris: o.e || '#3a2a20', open: E.open, glow: o.glow ? 1 : 0, glowC: o.glow, lash: false }, fD);
+  const ny = (o.eyY || 50) + 7.5;
+  let mo = `<path d="M47 ${ny - .5}Q50 ${ny - 2} 53 ${ny - .5}Q52 ${ny + 2.6} 50 ${ny + 2.8}Q48 ${ny + 2.6} 47 ${ny - .5}Z" fill="${o.nose || '#2a1820'}"/><ellipse cx="49.2" cy="${ny - .2}" rx="1.1" ry=".6" fill="#fff" opacity=".5"/>`;
+  if (E.m === 'grin' || E.m === 'snarl') mo += `<path d="M43.5 ${ny + 4.6}Q50 ${ny + 6.4} 56.5 ${ny + 4.6}Q55 ${ny + 11} 50 ${ny + 11}Q45 ${ny + 11} 43.5 ${ny + 4.6}Z" fill="#3a0f1a" stroke="${fD}" stroke-width=".6"/><path d="M46 ${ny + 9.4}Q50 ${ny + 7.4} 54 ${ny + 9.4}Q50 ${ny + 11.4} 46 ${ny + 9.4}Z" fill="#e0607c"/>` + (o.fang ? `<path d="M45 ${ny + 5.2}l1.2 3.6l1.3 -3.2ZM55 ${ny + 5.2}l-1.2 3.6l-1.3 -3.2Z" fill="#fff"/>` : `<path d="M45.4 ${ny + 5.3}Q50 ${ny + 6.8} 54.6 ${ny + 5.3}L54 ${ny + 6.8}Q50 ${ny + 8} 46 ${ny + 6.8}Z" fill="#fff"/>`);
+  else mo += `<path d="M50 ${ny + 2.8}V${ny + 4.6}M50 ${ny + 4.6}Q48 ${ny + 7.4} 44.6 ${ny + 5.6 + (E.m === 'frown' ? 1.6 : 0)}M50 ${ny + 4.6}Q52 ${ny + 7.4} 55.4 ${ny + 5.6 + (E.m === 'frown' ? 1.6 : 0)}" stroke="${dk(f, .7)}" stroke-width="1.1" fill="none" stroke-linecap="round"/>` + (o.fang ? `<path d="M46.4 ${ny + 6.2}l.9 2.8l1 -2.6Z" fill="#fff" stroke="${fD}" stroke-width=".3"/>` : '');
+  if (o.whisk) mo += both(`<path d="M41 ${ny + 2}L30 ${ny}M41 ${ny + 4}L30.5 ${ny + 5}" stroke="#fff" stroke-width=".6" opacity=".8"/>`);
+  if (o.blush) mo += both(`<ellipse cx="38.5" cy="${ny + 1.6}" rx="4" ry="2.4" fill="#f0607c" opacity=".3"/>`);
+  const [pBack, pFront] = prop(o.p, o.pc || o.tc || '#e0b040', o.tc || '#e0b040');
+  const oc = o.oc || dk(f, .2);
+  const body = `<path d="M${cx - 30 * k} 100C${cx - 28 * k} ${hy + 30 * k} ${cx - 16 * k} ${hy + 22 * k} ${cx} ${hy + 22 * k}C${cx + 16 * k} ${hy + 22 * k} ${cx + 28 * k} ${hy + 30 * k} ${cx + 30 * k} 100Z" fill="url(#c§)"/>` + (o.belly ? `<path d="M${cx - 13} 100Q${cx} ${hy + 20 * k} ${cx + 13} 100Z" fill="${pt}" opacity=".9"/>` : '') + (o.collar ? `<path d="M${cx - 15 * k} ${hy + 24 * k}Q${cx} ${hy + 33 * k} ${cx + 15 * k} ${hy + 24 * k}" stroke="${o.collar}" stroke-width="3.4" fill="none"/><circle cx="${cx}" cy="${hy + 30.5 * k}" r="2.4" fill="url(#g§)"/>` : '');
+  const defs = rad('f', fL, f, dk(f, .5)) + lin('c', lt(oc, .25), oc, dk(oc, .55)) + METAL + GOLD + ee.def + `<clipPath id="fh§"><path d="${head}"/></clipPath>` + (o.defs || '');
+  const s = (o.back || '') + pBack + body + `<g transform="${tr}">${ears}<path d="${head}" fill="url(#f§)" stroke="${fD}" stroke-width=".8" stroke-linejoin="round"/><g clip-path="url(#fh§)">${tuft}<path d="${patch}" fill="${pt}"/><path d="M58 44C64 44 67 50 66 58C64 64 60 68 56 70L74 74V40Z" fill="${fD}" opacity=".22"/></g>${ee.svg}${o.brow === false ? '' : brows(F, E, dk(f, .65))}${mo}${o.over || ''}</g>` + (o.front || '') + pFront;
+  return frame(o, oc, defs, s);
+}
+
+/* ---------- 따로 그린 얼굴들 ---------- */
+const bust = (oc, w, y) => `<path d="M${cx - (w || 42)} 100C${cx - (w || 42) + 2} ${(y || 78) + 9} ${cx - 16} ${(y || 78) + 1} ${cx} ${(y || 78)}C${cx + 16} ${(y || 78) + 1} ${cx + (w || 42) - 2} ${(y || 78) + 9} ${cx + (w || 42)} 100Z" fill="url(#c§)" stroke="${dk(oc, .6)}" stroke-width=".6"/>`;
+const glowEye = (x, y, c, r, sl) => `<ellipse cx="${x}" cy="${y}" rx="${(r || 4) * 1.9}" ry="${(r || 4) * 1.4}" fill="${c}" opacity=".3"/><path d="M${x - (r || 4)} ${y + (sl || 0)}Q${x} ${y - (r || 4) * .8} ${x + (r || 4)} ${y - (sl || 0)}Q${x} ${y + (r || 4) * .7} ${x - (r || 4)} ${y + (sl || 0)}Z" fill="${c}"/><ellipse cx="${x}" cy="${y}" rx="${(r || 4) * .45}" ry="${(r || 4) * .3}" fill="#fff"/>`;
+const CUSTOM = {
+  croc(o) { const g = '#4f8f4a', gD = dk(g, .5), tc = '#e0b040';
+    let teeth = ''; for (let i = 0; i < 5; i++) teeth += both(`<path d="M${35.4 + i * .5} ${60 + i * 4.2}l-2.6 2l3 1.4Z" fill="#fbf7ea" stroke="#8a8468" stroke-width=".3"/>`);
+    let sc = ''; for (let i = 0; i < 16; i++) sc += `<ellipse cx="${41 + (i % 4) * 6 + (i >> 2) % 2 * 2}" cy="${46 + (i >> 2) * 6.5}" rx="1.8" ry="1.2" fill="${gD}" opacity=".35"/>`;
+    return frame({ bg: '#1f4a56' }, g, rad('f', lt(g, .4), g, dk(g, .55)) + lin('c', '#3d6aa8', '#28487a', '#14243e') + METAL + GOLD,
+      prop('axe', tc, tc)[0] + bust('#28487a', 44, 76) + `<path d="M22 78Q50 66 78 78L74 90Q50 80 26 90Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".6"/>` +
+      both(`<path d="M31 42C26 34 30 24 39 24C46 24 49 30 47 38Z" fill="${dk(g, .15)}" stroke="${gD}" stroke-width=".7"/>`) +
+      `<path d="M30 42C30 30 70 30 70 42L66.5 60C66 72 60 83 50 83C40 83 34 72 33.5 60Z" fill="url(#f§)" stroke="${gD}" stroke-width=".8"/><path d="M43 40Q50 36 57 40L55 76Q50 79 45 76Z" fill="${lt(g, .28)}" opacity=".6"/>${sc}<path d="M58 42C66 44 66 56 64 64C62 74 58 80 52 82.6C62 76 60 56 58 42Z" fill="${gD}" opacity=".35"/>` +
+      both(`<path d="M34.5 36Q39 30 45 35Q40 39 34.5 36Z" fill="#ffd94a" stroke="#1a1408" stroke-width=".8"/><path d="M39.6 32.6v5" stroke="#1a1408" stroke-width="1.5" stroke-linecap="round"/><path d="M33 33Q39 27 46 32" stroke="${gD}" stroke-width="2" fill="none" stroke-linecap="round"/>`) +
+      `<ellipse cx="46" cy="76.5" rx="1.5" ry="1" fill="#16281a"/><ellipse cx="54" cy="76.5" rx="1.5" ry="1" fill="#16281a"/>${teeth}<path d="M40 26L50 14L60 26L55 30Q50 26 45 30Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".6"/><circle cx="50" cy="23" r="2.2" fill="#3ac0ff"/>`); },
+  jackal(o) { const f = '#3b3348', fD = dk(f, .5), gl = '#8fe8ff';
+    const lap = both(`<path d="M36 30L20 84L38 88L41 52Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".6"/><path d="M33 40L37 41M30 50L37.5 52M27 60L38 63M24.5 70L38 74M22 80L38 84.5" stroke="#2a52a8" stroke-width="2.6"/>`);
+    return frame({ bg: '#5a4322' }, '#8a6a2a', rad('f', lt(f, .35), f, dk(f, .6)) + lin('c', '#c9a040', '#8a6420', '#3e2a0c') + METAL + GOLD,
+      prop('axe', gl, '#e0b040')[0] + lap + bust('#8a6420', 44, 78) + `<path d="M30 82Q50 72 70 82L66 92Q50 84 34 92Z" fill="#2a52a8" stroke="#e0b040" stroke-width="1"/>` +
+      both(`<path d="M38 36L31 4L49 28Z" fill="${f}" stroke="${fD}" stroke-width=".8" stroke-linejoin="round"/><path d="M38 30L34 12L45 27Z" fill="#b08a5a" opacity=".8"/>`) +
+      `<path d="M35 44C35 30 65 30 65 44C65 52 60 56 58.5 64C57.5 74 54 81 50 81C46 81 42.5 74 41.5 64C40 56 35 52 35 44Z" fill="url(#f§)" stroke="${fD}" stroke-width=".8"/><path d="M47 46L50 40L53 46L52 72Q50 75 48 72Z" fill="${lt(f, .3)}" opacity=".55"/><path d="M57 40C64 44 62 52 59 60C58 70 55 78 51 80.6C57 70 57 52 57 40Z" fill="${fD}" opacity=".45"/>` +
+      glowEye(42.5, 45, gl, 4, 1.3) + glowEye(57.5, 45, gl, 4, -1.3) + `<path d="M37 39.6L47 43.4M63 39.6L53 43.4" stroke="#17121e" stroke-width="2" stroke-linecap="round"/><path d="M47 77Q50 74.4 53 77Q52 80.6 50 80.8Q48 80.6 47 77Z" fill="#120c16"/><path d="M44 71Q47 74 47.6 77.6M56 71Q53 74 52.4 77.6" stroke="#120c16" stroke-width=".8" fill="none"/>` +
+      `<path d="M35 38Q50 26 65 38L63 31Q50 21 37 31Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".6"/><circle cx="50" cy="29" r="2.4" fill="#3ac0ff" stroke="#fff" stroke-width=".4"/>`); },
+  bull(o) { const f = '#75598a', fD = dk(f, .5), hc = '#efe3c8';
+    return frame({ bg: '#6a3a2a' }, f, rad('f', lt(f, .35), f, dk(f, .55)) + lin('c', lt(f, .2), dk(f, .15), dk(f, .65)) + METAL + GOLD,
+      bust(f, 48, 76) + `<path d="M26 84Q50 74 74 84" stroke="#3a2a22" stroke-width="4" fill="none"/><path d="M50 80v12" stroke="url(#m§)" stroke-width="3"/>` +
+      both(`<path d="M34 36C20 36 8 28 8 12C14 22 24 26 38 27Z" fill="${hc}" stroke="${dk(hc, .5)}" stroke-width=".8" stroke-linejoin="round"/><path d="M12 18C16 25 24 29 34 30.6" stroke="#fff" stroke-width="1.2" fill="none" opacity=".6"/><path d="M18 30l3 -5M25 33l2 -5" stroke="${dk(hc, .45)}" stroke-width=".8"/><path d="M31 40L18 44L22 50L33 47Z" fill="${f}" stroke="${fD}" stroke-width=".7"/>`) +
+      `<path d="M29 44C29 30 39 24 50 24C61 24 71 30 71 44C71 54 68 58 66 66C64 76 58 80 50 80C42 80 36 76 34 66C32 58 29 54 29 44Z" fill="url(#f§)" stroke="${fD}" stroke-width=".8"/><path d="M60 34C70 40 68 54 65 64C63 74 58 79 52 79.6C62 70 62 50 60 34Z" fill="${fD}" opacity=".4"/>` +
+      `<path d="M36 64C36 56 42 54 50 54C58 54 64 56 64 64C64 74 58 79 50 79C42 79 36 74 36 64Z" fill="${lt(f, .42)}" stroke="${fD}" stroke-width=".6"/><ellipse cx="44.4" cy="65" rx="2.4" ry="3" fill="#2a1a2a"/><ellipse cx="55.6" cy="65" rx="2.4" ry="3" fill="#2a1a2a"/><path d="M44 70Q38 76 44 80.5Q50 84 56 80.5Q62 76 56 70" stroke="url(#g§)" stroke-width="2.6" fill="none"/><path d="M45 72Q50 74 55 72" stroke="${fD}" stroke-width="1" fill="none"/>` +
+      glowEye(40.5, 45, '#ff7a3a', 4.2, 1.6) + glowEye(59.5, 45, '#ff7a3a', 4.2, -1.6) + `<path d="M33 39L46 44.4M67 39L54 44.4" stroke="#2a1a2a" stroke-width="2.8" stroke-linecap="round"/><path d="M43 26Q46 18 50 24Q54 16 57 26Q50 30 43 26Z" fill="#3a2a3a"/>`); },
+  skull(o) { const b = o.bone || '#ddd6c4', gl = o.glow, oc = o.oc, bD = dk(b, .5);
+    const flame = o.flame ? `<path d="M24 60C14 44 22 28 30 20C30 28 36 26 36 14C44 20 46 10 50 4C54 12 58 18 64 12C64 24 72 22 70 32C78 40 82 52 76 62Z" fill="${gl}" opacity=".4"/><path d="M30 58C24 44 30 34 36 28C36 34 42 32 44 22C50 28 54 20 56 16C58 26 66 28 66 38C72 44 74 52 70 60Z" fill="${lt(gl, .5)}" opacity=".5"/>` : '';
+    const hood = o.hood ? `<path d="M18 92C10 60 22 18 50 12C78 18 90 60 82 92L68 80C76 56 68 30 50 26C32 30 24 56 32 80Z" fill="url(#c§)" stroke="${dk(oc, .6)}" stroke-width=".8"/><path d="M68 80C76 56 68 30 50 26C32 30 24 56 32 80" stroke="${o.tc}" stroke-width="1.6" fill="none"/>` : `<path d="M30 40L26 4L38 16L44 2L50 14L56 2L62 16L74 4L70 40Z" fill="url(#c§)" stroke="${o.tc}" stroke-width="1.2" stroke-linejoin="round"/><circle cx="50" cy="22" r="3" fill="${gl}"/>`;
+    return frame({ bg: o.bg }, oc, rad('f', lt(b, .5), b, dk(b, .55)) + lin('c', lt(oc, .25), oc, dk(oc, .6)) + METAL + GOLD,
+      flame + (o.pb || '') + bust(oc, 44, 76) + `<path d="M30 78L24 56L40 74L50 68L60 74L76 56L70 78L50 86Z" fill="${dk(oc, .3)}" stroke="${o.tc}" stroke-width="1"/>` + (o.hood ? hood : '') +
+      `<path d="M34 44C34 32 41 26 50 26C59 26 66 32 66 44C66 52 63 55 61 58L60 68C58 73 54 75 50 75C46 75 42 73 40 68L39 58C37 55 34 52 34 44Z" fill="url(#f§)" stroke="${bD}" stroke-width=".8"/><path d="M58 30C66 36 66 48 62 56L60.5 68C59 72 56 74 52 74.8C60 66 60 44 58 30Z" fill="${bD}" opacity=".4"/>` + (o.hood ? '' : hood) +
+      `<path d="M36.5 47C36.5 41 41 40 44.5 41C48 42 48 48 46 51C43 54 36.5 53 36.5 47ZM63.5 47C63.5 41 59 40 55.5 41C52 42 52 48 54 51C57 54 63.5 53 63.5 47Z" fill="#150c16"/>` + glowEye(42, 47, gl, 2.6, .6) + glowEye(58, 47, gl, 2.6, -.6) +
+      `<path d="M50 52L47.4 59Q50 60.4 52.6 59Z" fill="#150c16"/><path d="M41 63Q50 66 59 63L58.4 69Q50 73 41.6 69Z" fill="#150c16"/><path d="M41.6 63.4Q50 66.2 58.4 63.4L58 66Q50 68.6 42 66Z" fill="${lt(b, .5)}"/><path d="M44.4 64.2v2.6M47.2 64.8v2.8M50 65v2.9M52.8 64.8v2.8M55.6 64.2v2.6" stroke="#150c16" stroke-width=".7"/><path d="M36 54Q38 60 40 62M64 54Q62 60 60 62" stroke="${bD}" stroke-width=".9" fill="none"/><path d="M40 32Q46 28 52 30" stroke="#fff" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>` + (o.over || '') + (o.pf || '')); },
+  helm(o) { const st = '#4a5262', sD = dk(st, .55), gl = '#6dffb0';
+    return frame({ bg: '#243a34' }, '#2a2f3a', lin('f', '#aab3c4', st, '#1c2028') + lin('c', '#5a6274', '#2f3542', '#14171e') + METAL + GOLD,
+      prop('mace', gl, '#8a92a4')[0] + bust('#2f3542', 48, 74) + both(`<path d="M6 100C6 82 18 72 34 74L30 100Z" fill="url(#f§)" stroke="${sD}" stroke-width=".8"/><path d="M12 80l-6 -12l12 6ZM22 75l-1 -13l8 10Z" fill="#8a92a4" stroke="${sD}" stroke-width=".6"/>`) +
+      `<path d="M30 34L22 6L38 20L44 4L50 18L56 4L62 20L78 6L70 34Z" fill="url(#f§)" stroke="${sD}" stroke-width=".8" stroke-linejoin="round"/><path d="M29 46C29 32 38 26 50 26C62 26 71 32 71 46L68 70L58 80H42L32 70Z" fill="url(#f§)" stroke="${sD}" stroke-width=".9" stroke-linejoin="round"/><path d="M60 28C70 34 70 46 67.4 70L58 80H52C62 66 62 44 60 28Z" fill="#0c0e14" opacity=".4"/>` +
+      `<path d="M34 42L48 48V76H52V48L66 42L64 52L54 55V78H46V55L36 52Z" fill="#07090c"/><ellipse cx="50" cy="50" rx="18" ry="6" fill="${gl}" opacity=".22"/>` + glowEye(41.5, 47.4, gl, 3.6, 1.6) + glowEye(58.5, 47.4, gl, 3.6, -1.6) +
+      `<path d="M50 56V76" stroke="${gl}" stroke-width="1.4" opacity=".7"/><path d="M36 34Q44 29 52 30" stroke="#fff" stroke-width="2.2" fill="none" opacity=".4" stroke-linecap="round"/><circle cx="50" cy="34" r="2.8" fill="${gl}"/><path d="M32 70L42 80M68 70L58 80" stroke="#8a92a4" stroke-width="1.2"/>`); },
+  jhin(o) { const w = '#efe9df', oc = '#6a2a32';
+    return frame({ bg: '#4a2030' }, oc, rad('f', '#ffffff', w, '#9a8f88') + lin('c', lt(oc, .25), oc, dk(oc, .6)) + lin('h', '#5a4a44', '#2a2022', '#120c10') + METAL + GOLD,
+      prop('rifle', '#e0b040', '#e0b040')[0] + bust(oc, 44, 77) + `<path d="M58 78C70 70 84 72 90 84L92 100H60Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".7"/><path d="M66 80Q76 76 86 84" stroke="#fff" stroke-width="1.2" fill="none" opacity=".5"/><path d="M40 78L50 92L60 78" stroke="#e0b040" stroke-width="2" fill="none"/>` +
+      `<path d="M31 46C29 28 38 16 50 16C62 16 71 28 69 46L66 40H34Z" fill="url(#h§)"/><path d="M40 20Q48 15 58 19" stroke="#8a7a72" stroke-width="1.6" fill="none" opacity=".6"/>` +
+      `<path d="M34 42C34 30 41 24 50 24C59 24 66 30 66 42C66 54 62 64 56.5 69C54 71.4 52 72.4 50 72.4C48 72.4 46 71.4 43.5 69C38 64 34 54 34 42Z" fill="url(#f§)" stroke="#6a5f5a" stroke-width=".7"/><path d="M59 28C67 36 66 52 60 64C58 68 55 71 52 72C60 62 61 42 59 28Z" fill="#5a4a50" opacity=".35"/>` +
+      `<path d="M37.5 44Q42 40.4 47 44.6Q42 47 37.5 44ZM62.5 44Q58 40.4 53 44.6Q58 47 62.5 44Z" fill="#120a10"/><circle cx="42.4" cy="44" r="1.3" fill="#ff5a4a"/><circle cx="57.6" cy="44" r="1.3" fill="#ff5a4a"/><path d="M36 39Q42 36 47.6 39.6M64 39Q58 36 52.4 39.6" stroke="#8a7f78" stroke-width=".8" fill="none"/>` +
+      `<path d="M43 61Q50 64.6 57 61" stroke="#120a10" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M50 24V40M50 52V58M34.4 46Q40 52 43 61M65.6 46Q60 52 57 61" stroke="#c9a040" stroke-width=".9" fill="none"/><path d="M50 26l3 6l-3 6l-3 -6Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".4"/>`); },
+  jax(o) { const oc = '#5a3f96', br = '#d9a94a', gl = '#ffb03a';
+    return frame({ bg: '#2a2456' }, oc, lin('c', lt(oc, .3), oc, dk(oc, .6)) + lin('f', '#f3d58a', br, '#6a4a14') + METAL + GOLD,
+      prop('lamp', gl, br)[0] + bust(oc, 46, 76) + `<path d="M28 84Q50 72 72 84" stroke="${br}" stroke-width="2.6" fill="none"/>` +
+      `<path d="M26 74C18 50 28 18 50 14C72 18 82 50 74 74L66 82H34Z" fill="url(#c§)" stroke="${dk(oc, .6)}" stroke-width=".8"/><path d="M34 22Q44 14 56 17" stroke="#fff" stroke-width="2" fill="none" opacity=".3" stroke-linecap="round"/><path d="M50 14V30" stroke="${dk(oc, .45)}" stroke-width="1"/>` +
+      `<path d="M35 40Q50 30 65 40L63 64Q50 78 37 64Z" fill="url(#f§)" stroke="#5a3c10" stroke-width=".8"/><path d="M58 36L65 40L63 64Q58 70 53 72.6C60 62 60 46 58 36Z" fill="#3a2408" opacity=".4"/>` +
+      [44, 50.5, 57].map((y, i) => `<ellipse cx="50" cy="${y}" rx="${12 - i * 2}" ry="3.2" fill="${gl}" opacity=".3"/><rect x="${40 + i * 2}" y="${y - 1.5}" width="${20 - i * 4}" height="3" rx="1.5" fill="#1a1208"/><rect x="${41 + i * 2}" y="${y - .8}" width="${18 - i * 4}" height="1.6" rx=".8" fill="${gl}"/>`).join('') +
+      `<path d="M50 60V70" stroke="#5a3c10" stroke-width=".9"/><circle cx="50" cy="36.6" r="1.6" fill="#fff" opacity=".7"/>`); },
+  bard(o) { const oc = '#b8643a', mk = '#efe4c8', gl = '#9fefff';
+    return frame({ bg: '#2a5a66' }, oc, rad('f', '#fffaf0', mk, '#a8946a') + lin('c', lt(oc, .3), oc, dk(oc, .6)) + METAL + GOLD,
+      `<circle cx="16" cy="28" r="5" fill="#fff6c8" opacity=".9"/><circle cx="16" cy="28" r="9" fill="#fff6c8" opacity=".25"/><circle cx="85" cy="40" r="4" fill="#fff6c8" opacity=".9"/><circle cx="85" cy="40" r="7.5" fill="#fff6c8" opacity=".25"/>` + bust(oc, 46, 74) +
+      `<path d="M20 100C18 84 30 72 50 72C70 72 82 84 80 100Z" fill="${lt(oc, .15)}" stroke="${dk(oc, .55)}" stroke-width=".7"/><path d="M30 82Q50 74 70 82M26 92Q50 82 74 92" stroke="${dk(oc, .4)}" stroke-width="1" fill="none"/>` +
+      `<path d="M24 70C14 46 26 16 50 14C74 16 86 46 76 70L66 76H34Z" fill="url(#c§)" stroke="${dk(oc, .6)}" stroke-width=".8"/><path d="M32 24Q42 15 56 18" stroke="#fff" stroke-width="2" fill="none" opacity=".3" stroke-linecap="round"/>` +
+      both(`<path d="M30 30C20 24 16 14 20 6C24 14 30 18 38 22Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".6"/>`) +
+      `<path d="M33 46C33 34 40 28 50 28C60 28 67 34 67 46C67 60 60 72 50 72C40 72 33 60 33 46Z" fill="url(#f§)" stroke="#7a6a48" stroke-width=".8"/><path d="M60 32C68 40 68 54 62 64C59 69 55 71.4 52 72C60 62 62 44 60 32Z" fill="#5a4a30" opacity=".35"/>` +
+      glowEye(42, 46, gl, 4.4, 0) + glowEye(58, 46, gl, 4.4, 0) + `<path d="M50 30V40M44 58Q50 54 56 58Q52 64 50 60Q48 64 44 58Z" stroke="#c9a040" stroke-width="1" fill="none"/><circle cx="50" cy="35" r="2" fill="url(#g§)"/><path d="M37 52Q40 60 44 64M63 52Q60 60 56 64" stroke="#c9a040" stroke-width=".8" fill="none"/>`); },
+  mummy(o) { const b = '#b9b48a', bD = dk(b, .5), gl = '#d8ff7a';
+    let wr = ''; [[28, 34, 72, 30], [27, 42, 73, 39], [28, 56, 72, 60], [30, 64, 70, 68], [34, 72, 66, 73]].forEach((l, i) => wr += `<path d="M${l[0]} ${l[1]}L${l[2]} ${l[3]}" stroke="${i % 2 ? bD : lt(b, .4)}" stroke-width="${i % 2 ? .9 : 1.2}" opacity=".7"/>`);
+    return frame({ bg: '#2a3a5a' }, '#6a7a5a', rad('f', lt(b, .4), b, dk(b, .5)) + lin('c', lt(b, .2), dk(b, .15), dk(b, .65)) + METAL + GOLD,
+      `<path d="M72 40Q88 30 94 38Q86 38 82 46Q90 44 96 52" stroke="${b}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M30 34Q18 22 8 28" stroke="${b}" stroke-width="3" fill="none" stroke-linecap="round"/>` + bust(b, 30, 82) + `<path d="M28 90L72 86M30 96L70 94" stroke="${bD}" stroke-width="1" opacity=".6"/>` +
+      `<path d="M26 50C26 34 36 24 50 24C64 24 74 34 74 50C74 66 64 78 50 78C36 78 26 66 26 50Z" fill="url(#f§)" stroke="${bD}" stroke-width=".8"/><path d="M62 28C74 38 74 58 66 70C62 75 56 77.6 52 78C64 66 66 44 62 28Z" fill="${bD}" opacity=".35"/>${wr}` +
+      `<path d="M30 48Q50 40 70 48Q70 56 50 58Q30 56 30 48Z" fill="#17121c"/>` + `<ellipse cx="41" cy="49.6" rx="6" ry="6.4" fill="${gl}" opacity=".3"/><ellipse cx="59" cy="49.6" rx="6" ry="6.4" fill="${gl}" opacity=".3"/><ellipse cx="41" cy="50" rx="4.4" ry="5" fill="${gl}"/><ellipse cx="59" cy="50" rx="4.4" ry="5" fill="${gl}"/><ellipse cx="40" cy="48.4" rx="1.6" ry="2" fill="#fff"/><ellipse cx="58" cy="48.4" rx="1.6" ry="2" fill="#fff"/>` +
+      `<path d="M34.6 43.6L46 41.6M65.4 43.6L54 41.6" stroke="#17121c" stroke-width="2.6" stroke-linecap="round"/><path d="M36 42L46 39.6M64 42L54 39.6" stroke="${b}" stroke-width="2.4" stroke-linecap="round" transform="translate(0 -1.6)"/>` +
+      `<path d="M45 68Q50 65.4 55 68" stroke="#3a3020" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M63 57Q66 63 63.4 66Q60.6 63 63 57Z" fill="#8fdcff" stroke="#fff" stroke-width=".4"/><path d="M38 28Q46 23 54 25" stroke="#fff" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/>`); },
+  prophet(o) { const oc = '#3d3aa0', gl = '#c98aff';
+    return frame({ bg: '#3a1c5a' }, oc, lin('c', lt(oc, .3), oc, dk(oc, .62)) + rad('f', '#3a3050', '#221a34', '#0c0814') + METAL + GOLD,
+      prop('orbs', gl, gl)[1] + bust(oc, 46, 76) + `<path d="M30 84Q50 74 70 84L66 94Q50 86 34 94Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".6"/>` +
+      `<path d="M24 76C12 50 24 14 50 10C76 14 88 50 76 76L66 80C72 58 66 32 50 30C34 32 28 58 34 80Z" fill="url(#c§)" stroke="${dk(oc, .6)}" stroke-width=".8"/><path d="M32 22Q42 12 56 15" stroke="#fff" stroke-width="2" fill="none" opacity=".3" stroke-linecap="round"/>` +
+      `<path d="M34 80C28 58 34 32 50 30C66 32 72 58 66 80Q50 86 34 80Z" fill="url(#f§)"/><path d="M36 54Q50 48 64 54L62 74Q50 82 38 74Z" fill="${dk(oc, .25)}" stroke="${dk(oc, .6)}" stroke-width=".6"/><path d="M50 52V78M42 58L40 74M58 58L60 74" stroke="${lt(oc, .3)}" stroke-width=".7" opacity=".6"/>` +
+      glowEye(42.5, 46, gl, 4, 1) + glowEye(57.5, 46, gl, 4, -1) + `<path d="M40 10L50 2L60 10L56 30Q50 26 44 30Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".6"/><circle cx="50" cy="16" r="3" fill="${gl}" stroke="#fff" stroke-width=".4"/><path d="M34 80C28 58 34 32 50 30C66 32 72 58 66 80" stroke="#e0b040" stroke-width="1.4" fill="none"/>`); },
+  colossus(o) { const st = '#d8d4cc', sD = dk(st, .5), gl = '#6ad0ff';
+    return frame({ bg: '#2a4a7a' }, '#8a8f99', lin('f', '#ffffff', st, '#7a7680') + lin('c', '#e8e4dc', '#a8a4a0', '#4a4852') + METAL + GOLD,
+      both(`<path d="M30 80C10 70 2 46 6 20C14 40 24 54 38 62Z" fill="url(#c§)" stroke="#e0b040" stroke-width="1"/><path d="M12 34Q20 52 34 64M9 46Q18 62 30 72" stroke="#e0b040" stroke-width=".8" fill="none"/>`) + bust('#a8a4a0', 46, 76) + `<path d="M34 82L50 96L66 82" stroke="#e0b040" stroke-width="2.4" fill="none"/><circle cx="50" cy="86" r="3.4" fill="${gl}"/>` +
+      `<path d="M32 44L34 26L50 20L66 26L68 44L62 68L50 76L38 68Z" fill="url(#f§)" stroke="${sD}" stroke-width=".9" stroke-linejoin="round"/><path d="M50 20L66 26L68 44L62 68L50 76L56 56L54 30Z" fill="#3a3640" opacity=".28"/><path d="M34 26L50 32L66 26M50 32V50M38 68L46 58H54L62 68" stroke="${sD}" stroke-width=".8" fill="none"/>` +
+      glowEye(42, 43, gl, 4, 1.4) + glowEye(58, 43, gl, 4, -1.4) + `<path d="M35 37L47 41M65 37L53 41" stroke="#5a5660" stroke-width="2.4" stroke-linecap="round"/><path d="M45 64H55" stroke="#4a4650" stroke-width="1.6" stroke-linecap="round"/>` +
+      `<path d="M32 30L20 6L40 22L50 6L60 22L80 6L68 30L50 22Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".7" stroke-linejoin="round"/><path d="M26 12L40 24M74 12L60 24" stroke="#fff" stroke-width="1" opacity=".5"/>`); },
+  blob(o) { const g = '#4cc060', gD = dk(g, .5);
+    return frame({ bg: '#1c5a66' }, g, rad('f', lt(g, .55), g, dk(g, .5)) + lin('c', lt(g, .3), g, dk(g, .55)) + METAL + GOLD,
+      `<path d="M4 100C4 82 20 74 34 76C40 70 60 70 66 76C80 74 96 82 96 100Z" fill="url(#c§)" stroke="${gD}" stroke-width=".8"/><circle cx="16" cy="70" r="3.4" fill="${g}" stroke="${gD}" stroke-width=".5"/><circle cx="86" cy="64" r="2.4" fill="${g}" stroke="${gD}" stroke-width=".5"/><circle cx="12" cy="58" r="1.8" fill="${lt(g, .3)}"/>` +
+      `<path d="M26 52C24 34 34 24 46 24C44 16 46 8 54 4C52 12 56 18 60 26C70 30 76 40 74 52C73 66 64 78 50 78C36 78 27 66 26 52Z" fill="url(#f§)" stroke="${gD}" stroke-width=".9"/><path d="M62 28C74 36 76 54 68 68C64 74 56 77.6 52 78C64 68 66 44 62 28Z" fill="${gD}" opacity=".3"/><path d="M34 36C36 30 42 27 48 28" stroke="#fff" stroke-width="3.4" fill="none" opacity=".55" stroke-linecap="round"/><circle cx="33" cy="44" r="1.8" fill="#fff" opacity=".5"/>` +
+      `<path d="M34 48Q41 40 48 47Q41 52 34 48ZM66 48Q59 40 52 47Q59 52 66 48Z" fill="#fff3a0" stroke="#1a3a1e" stroke-width=".9"/><circle cx="42" cy="46.6" r="2" fill="#1a3a1e"/><circle cx="58" cy="46.6" r="2" fill="#1a3a1e"/><path d="M33 42L47 43.6M67 42L53 43.6" stroke="#1a4a24" stroke-width="2" stroke-linecap="round"/>` +
+      `<path d="M36 58Q50 62 64 57Q62 72 50 72Q39 72 36 58Z" fill="#12381c" stroke="${gD}" stroke-width=".7"/><path d="M38.4 59.4Q50 62.6 61.6 58.6L60.6 62Q50 65.4 39.6 62.6Z" fill="#f4fff0"/><path d="M44 69Q50 65 56 69Q50 72 44 69Z" fill="#3fae58"/>`); }
+};
+
+/* ---------- 챔피언별 생김새 ---------- */
+const P = '#f4d7c6', TAN = '#d9a67e', BRN = '#9a6444', DRK = '#6e4630';
+const SPEC = {
+  Elise: { sk: '#ead6da', h: '#3a1222', bk: 'bun', fr: 'slick', e: '#d8263a', x: 'cold', o: 'dress', oc: '#5a1226', tc: '#d8263a', a: 'spiderlegs crown', crownC: '#2a0f1c', ac: '#d8263a', bg: '#3a1530' },
+  Gnar: { t: 'fur', fur: '#d98a3a', patch: '#f6e3c4', ears: 'long', earIn: '#f0b8a0', e: '#3a6ad0', x: 'joy', fang: 1, es: 1.7, p: 'boomerang', oc: '#8a5a3a', bg: '#3a5a3a', blush: 1 },
+  Katarina: { sk: P, h: '#b3202c', bk: 'long', fr: 'sweepL', e: '#3fa85a', x: 'smirk', o: 'jacket', oc: '#2a2428', tc: '#b3202c', a: 'scarEye', p: 'daggers', bg: '#4a1a22' },
+  Kayn: { g: 'm', sk: '#e6cbbb', h: '#1c1a26', h2: '#3a6ad0', bk: 'long', fr: 'sweepR', e: '#d8263a', x: 'smirk', o: 'bare', oc: '#2a2a3a', tc: '#d8263a', a: 'darkin', p: 'scythe', pc: '#ff4a3a', bg: '#3a1a2a', F: { jw: 13, cw: 5.5, bw: 1.6 } },
+  Kennen: { t: 'fur', fur: '#5a3a8a', patch: '#e9dcc8', ears: 'yordle', earC: '#5a3a8a', earIn: '#3a2460', e: '#ffd94a', x: 'fierce', es: 1.5, p: 'shuriken', pc: '#b08aff', oc: '#4a2f78', bg: '#2a2456', ninja: 1 },
+  Kobuko: { t: 'fur', fur: '#f3efe6', patch: '#fbe6cc', ears: 'round', earIn: '#f0b8a8', e: '#3a2a20', x: 'smile', es: 1.3, sz: 1.12, belly: 1, blush: 1, oc: '#d8cfc0', collar: '#d8404a', bg: '#3a6a8a' },
+  Lillia: { g: 'k', sk: '#f6dde0', h: '#f08ab8', h2: '#7a9ae8', bk: 'bob', fr: 'bangs', e: '#7a5ad0', x: 'sad', mouth: 'smile', o: 'robe', oc: '#3f8a6a', tc: '#f4c0d8', ears: 'fawn', earC: '#c98a6a', a: 'antlers freckles', ac: '#ffb0d8', p: 'flower', pc: '#ff9acb', bg: '#2a5a5a' },
+  Neeko: { sk: '#8fd0b0', h: '#e0405a', h2: '#b03ad0', bk: 'short', fr: 'sweepL', e: '#ffd94a', x: 'joy', o: 'dress', oc: '#3a7a6a', tc: '#f2a83a', ears: 'frill', earC: '#f2a83a', a: 'dots', ac: '#e84a8a', p: 'flower', pc: '#ff7ab0', bg: '#1f5a4a', lip: '#d8507a' },
+  Olaf: { g: 'm', sk: '#e6bfa2', h: '#c2562a', bk: 'mane', fr: 'slick', e: '#5a9ad8', x: 'mad', o: 'fur', oc: '#5a4030', tc: '#b89a78', a: 'bigbeard mustache hornsBig', stache: 'big', p: 'axe', bg: '#2a4a6a' },
+  Sett: { g: 'm', sk: '#e0b090', h: '#9a3222', bk: 'short', fr: 'spiky', e: '#d8a03a', x: 'smirk', o: 'fur', oc: '#4a2a2a', tc: '#f0ece4', ears: 'beast', earC: '#9a3222', a: 'scarNose stubble', p: 'fist', pc: '#c9a040', bg: '#5a2a1c' },
+  Taric: { g: 'm', sk: '#e6c0a2', h: '#6a4428', bk: 'wavy', fr: 'part', e: '#3ab0e8', x: 'smile', o: 'armor', oc: '#3a78c8', tc: '#7ae0ff', p: 'hammer', pc: '#7ae0ff', bg: '#283a7a' },
+  Varus: { g: 'm', sk: '#cfc0dc', h: '#f0eaf4', bk: 'long', fr: 'part', e: '#c03ad0', glow: '#e86aff', x: 'fierce', o: 'bare', oc: '#4a1c5a', tc: '#e86aff', a: 'lines', ac: '#a02ad0', p: 'bow', pc: '#a02ad0', bg: '#3a1a4a', F: { jw: 13.4, cw: 6 } },
+  Yunara: { sk: P, h: '#e6eaf4', h2: '#f0a8c8', bk: 'long', fr: 'part', e: '#3ab8b0', x: 'calm', o: 'robe', oc: '#e8e4dc', tc: '#e0b040', a: 'tiara earring', ac: '#3ab8b0', p: 'orb', pc: '#7ae8d8', bg: '#2a5a6a' },
+  Ziggs: { t: 'fur', fur: '#c99a5a', patch: '#f0dcb8', ears: 'yordle', earIn: '#e0a890', e: '#3a2a20', x: 'joy', es: 1.4, p: 'bomb', oc: '#6a4a2a', bg: '#6a4a1c', ziggs: 1 },
+  Zoe: { g: 'k', sk: '#e8b890', h: '#f08a3a', h2: '#8a5ae0', bk: 'wavy', fr: 'sweepL', e: '#3ac0ff', x: 'joy', o: 'dress', oc: '#6a3ab0', tc: '#ffd94a', a: 'freckles browmark', ac: '#ffd94a', p: 'stars', pc: '#ffd94a', bg: '#3a2a7a' },
+  Annie: { g: 'k', sk: P, h: '#c8342a', bk: 'bob', fr: 'bangs', e: '#3fa85a', x: 'smirk', o: 'robe', oc: '#6a2a7a', tc: '#f0a0c8', a: 'catband', ac: '#e86aa8', p: 'flame', pc: '#ff7a2a', bg: '#5a2a3a' },
+  Ashe: { sk: '#f2dcd4', h: '#eef4ff', bk: 'long', fr: 'sweepL', e: '#4ab8f0', x: 'calm', o: 'robe', oc: '#2a5a9a', tc: '#e0b040', a: 'hoodUp', hoodC: '#2a5a9a', ac: '#e0b040', p: 'bow', pc: '#8fe0ff', bg: '#1c3a6a' },
+  Camille: { sk: '#ecd4c8', h: '#d4d8e0', bk: 'bob', fr: 'sweepR', e: '#7ab0d8', x: 'cold', o: 'coat', oc: '#3a4658', tc: '#8fe0ff', ic: '#e8ecf2', bg: '#2a3a4a', lip: '#b84a5a' },
+  Ezreal: { g: 'm', sk: P, h: '#e8b84a', bk: 'short', fr: 'messy', e: '#3aa0e8', x: 'smirk', o: 'jacket', oc: '#8a5a32', tc: '#e0b040', ic: '#2a6ab0', a: 'gogglesUp', p: 'orb', pc: '#5ad0ff', bg: '#2a4a8a', F: { jw: 13, cw: 5.5, bw: 1.5, es: 1 } },
+  Gragas: { g: 'm', sk: '#e6b090', h: '#a8402a', bk: 'short', fr: 'bald', e: '#5a3a26', x: 'grin', o: 'bare', oc: '#5a3a22', tc: '#c9a040', a: 'bigbeard mustache', stache: 'big', p: 'cask', bg: '#5a3a1c', F: { w: 19, jw: 18, cw: 9 } },
+  Illaoi: { sk: BRN, h: '#1c1616', bk: 'pony', fr: 'slick', e: '#3ad0b0', x: 'smirk', o: 'bare', oc: '#2a6a5a', tc: '#e0b040', a: 'undereye earring', ac: '#3ad0b0', p: 'idol', pc: '#3ad0b0', bg: '#1c4a4a', F: { jw: 13.6, cw: 5.5, bw: 1.6 }, lip: '#8a3a3a' },
+  Jax: { t: 'jax' },
+  Karthus: { t: 'skull', bone: '#dcd4c4', glow: '#5affc8', oc: '#6a2a5a', tc: '#c9a040', bg: '#2a1c4a', staff: 1 },
+  Lucian: { g: 'm', sk: DRK, h: '#16121a', bk: 'short', fr: 'crop', e: '#8a5a32', x: 'fierce', o: 'coat', oc: '#d8d0c0', tc: '#c9a040', ic: '#3a2a22', a: 'stubble', p: 'gun', pc: '#fff0b0', bg: '#3a3a4a' },
+  Lulu: { g: 'y', sk: '#d0b8f0', h: '#8a3ac8', bk: 'long', fr: 'bangs', e: '#3fc86a', x: 'joy', o: 'robe', oc: '#b8323a', tc: '#ffd94a', ears: 'yordle', a: 'hat', hat: 'witch', hatC: '#b8323a', ac: '#3fa85a', p: 'staff', pc: '#ff9af0', bg: '#4a2a7a', lip: '#b84a9a' },
+  Lux: { sk: P, h: '#f2cc5a', bk: 'long', fr: 'sweepL', e: '#3aa0e8', x: 'smile', o: 'armor', oc: '#dfe6f2', tc: '#e0b040', a: 'headband', ac: '#2a5ab0', p: 'staff', pc: '#fff0a0', bg: '#2a4a9a' },
+  Nasus: { t: 'jackal' },
+  Qiyana: { sk: BRN, h: '#f0f0f4', bk: 'bob', fr: 'bangs', e: '#e0a03a', x: 'smirk', o: 'dress', oc: '#2a7a6a', tc: '#e0b040', a: 'crown earring', ac: '#3ad0a0', p: 'chakram', pc: '#3ad0a0', bg: '#1c5a3a', lip: '#a03a4a' },
+  'Renata Glasc': { sk: '#dccfd4', h: '#1a1620', h2: '#c8c0d0', bk: 'bob', fr: 'slick', e: '#e84a9a', x: 'cold', mouth: 'smirk', o: 'coat', oc: '#4a2a6a', tc: '#e84a9a', ic: '#1c1424', a: 'earring', p: 'orb', pc: '#e84a9a', bg: '#3a1c4a', lip: '#a02a5a' },
+  Renekton: { t: 'croc' },
+  Samira: { sk: BRN, h: '#1c1418', bk: 'pony', fr: 'sweepL', e: '#d88a3a', x: 'smirk', o: 'coat', oc: '#3a2a2a', tc: '#c62f3a', a: 'patch', ac: '#c62f3a', p: 'gun', pc: '#c9a040', bg: '#5a2a22', lip: '#a02a3a' },
+  Seraphine: { sk: P, h: '#f58ac8', h2: '#8ac8ff', bk: 'wavy', fr: 'sweepR', e: '#3ab0e8', x: 'smile', o: 'dress', oc: '#e86ab0', tc: '#fff0a0', a: 'headset cheekmark', ac: '#8ae0ff', p: 'stars', pc: '#fff0a0', bg: '#5a3a9a' },
+  Tristana: { g: 'y', sk: '#c8d8f4', h: '#f4f4fa', bk: 'short', fr: 'messy', e: '#e84a8a', x: 'grin', o: 'jacket', oc: '#6a4a8a', tc: '#e0b040', ears: 'yordle', a: 'gogglesUp', lensC: '#ffb03a', p: 'rocket', pc: '#5a6274', bg: '#3a4a8a', lip: '#a05a9a' },
+  Amumu: { t: 'mummy' }, Bard: { t: 'bard' },
+  Braum: { g: 'm', sk: '#e6bfa2', h: '#5a3b22', bk: 'none', fr: 'bald', e: '#3aa0e8', x: 'joy', o: 'bare', oc: '#3a6ab0', tc: '#8fe0ff', a: 'mustache', stache: 'big', p: 'door', pc: '#3a6ab0', bg: '#2a5a8a', F: { w: 18, jw: 16.5, cw: 8.5 } },
+  Briar: { sk: '#dcd0d4', h: '#ece2e8', h2: '#c62f4a', bk: 'twin', fr: 'messy', e: '#e83a4a', x: 'joy', o: 'ninja', oc: '#5a1a2a', tc: '#c9c0b0', a: 'fangs', bg: '#4a1422', lip: '#a02a3a' },
+  Draven: { g: 'm', sk: '#dcae8e', h: '#1c1618', bk: 'pony', fr: 'slick', e: '#5a3a26', x: 'grin', o: 'fur', oc: '#5a2a22', tc: '#d8ccb8', a: 'mustache lines', stache: 'big', ac: '#3a6a8a', p: 'chakram', pc: '#c62f3a', bg: '#5a2a1c' },
+  Ekko: { g: 'm', sk: DRK, h: '#f2f2f6', bk: 'none', fr: 'mohawk', e: '#8a5a32', x: 'smirk', o: 'hood', oc: '#3a5a4a', tc: '#5affc8', a: 'facepaint', ac: '#f4f4f4', p: 'orb', pc: '#5affc8', bg: '#1c4a4a', F: { jw: 13, cw: 5.5, bw: 1.5, es: 1.02 } },
+  Evelynn: { sk: '#b8a4e0', h: '#f0eef6', bk: 'long', fr: 'slick', e: '#ffd94a', glow: '#ffd94a', x: 'smirk', o: 'dress', oc: '#2a1438', tc: '#e84a9a', a: 'lashers', ac: '#e84a9a', bg: '#3a1450', lip: '#a02a7a' },
+  Galio: { t: 'colossus' },
+  "K'Sante": { g: 'm', sk: DRK, h: '#14101a', bk: 'short', fr: 'crop', e: '#c98a3a', x: 'smile', o: 'armor', oc: '#2a8a8a', tc: '#e0b040', a: 'stubble earring', p: 'shield', pc: '#2a8a8a', bg: '#1c4a5a' },
+  "Kai'Sa": { sk: P, h: '#2a1c3a', h2: '#7a3ac8', bk: 'long', fr: 'sweepL', e: '#b06aff', x: 'calm', o: 'armor', oc: '#4a2a7a', tc: '#e86aff', a: 'dots pods', ac: '#e86aff', bg: '#2a1c5a' },
+  Malzahar: { t: 'prophet' },
+  Senna: { sk: DRK, h: '#241c1c', bk: 'locs', fr: 'part', e: '#8a5a32', x: 'calm', o: 'hood', oc: '#3a4a4a', tc: '#bfe8e0', p: 'rifle', pc: '#bfe8e0', bg: '#1c3a3a', lip: '#8a3a3a' },
+  Swain: { g: 'm', sk: '#e0c4b0', h: '#e4e4ea', bk: 'short', fr: 'slick', e: '#d8263a', x: 'cold', o: 'coat', oc: '#2a2a30', tc: '#c62f3a', ic: '#5a1a22', a: 'stubble', beardC: '#b8b8c0', p: 'raven', pc: '#ff3a2a', bg: '#4a1a1c' },
+  Syndra: { sk: '#f0d8d8', h: '#f4f2fa', bk: 'pony', fr: 'part', e: '#b06aff', glow: '#c98aff', x: 'cold', o: 'dress', oc: '#2a1c4a', tc: '#b06aff', a: 'crown', crownC: '#2a1c4a', ac: '#c98aff', p: 'orbs', pc: '#b06aff', bg: '#2a1450' },
+  Tibbers: { t: 'fur', fur: '#6e4428', patch: '#a8744a', ears: 'round', earIn: '#3a2014', glow: '#ff9a2a', x: 'mad', fang: 1, es: 1.25, sz: 1.14, oc: '#5a3820', bg: '#6a2a14', tib: 1 },
+  Viego: { g: 'm', sk: '#dfd8dc', h: '#eef6f4', bk: 'short', fr: 'sweepL', e: '#5affc8', glow: '#5affc8', x: 'sad', o: 'bare', oc: '#1c2a2a', tc: '#5affc8', a: 'crown', crownC: '#2a3a3a', ac: '#5affc8', p: 'greatsword', pc: '#5affc8', bg: '#143a3a', F: { jw: 13, cw: 5.5 } },
+  Ahri: { sk: P, h: '#1c161e', bk: 'long', fr: 'sweepL', e: '#f0c03a', x: 'smirk', o: 'dress', oc: '#c62f3a', tc: '#f4ece0', ears: 'fox', earIn: '#f4ece0', a: 'whiskers', ac: '#c88a8a', p: 'orb', pc: '#5ac8ff', bg: '#5a1c3a' },
+  Alistar: { t: 'bull' },
+  Alune: { sk: '#f0e2e4', h: '#e8ecf8', bk: 'long', fr: 'part', e: '#8ab0f0', x: 'calm', o: 'robe', oc: '#3a4a8a', tc: '#dfe6ff', a: 'moon', ac: '#bcd0ff', p: 'orb', pc: '#dfe6ff', bg: '#1c2a6a' },
+  Aurora: { g: 'k', sk: P, h: '#e0582a', bk: 'wavy', fr: 'bangs', e: '#3fa0a8', x: 'smile', o: 'coat', oc: '#2a6a6a', tc: '#e0b040', ic: '#5a3a2a', ears: 'bunny', earC: '#e0582a', a: 'glasses freckles', p: 'orb', pc: '#8ae8ff', bg: '#2a4a6a', F: { sy: 80 } },
+  Garen: { g: 'm', sk: '#e6c0a2', h: '#5a3a22', bk: 'short', fr: 'crop', e: '#3a8ad8', x: 'fierce', o: 'armor', oc: '#c8d0de', tc: '#e0b040', p: 'greatsword', pc: '#e0b040', bg: '#283a7a' },
+  Graves: { g: 'm', sk: '#d8a888', h: '#1c1618', bk: 'short', fr: 'slick', e: '#5a3a26', x: 'fierce', o: 'coat', oc: '#5a3a2a', tc: '#c62f3a', ic: '#2a2428', a: 'beard mustache', p: 'rifle', pc: '#8a6a4a', bg: '#4a2a22', F: { w: 18, jw: 16 } },
+  Jhin: { t: 'jhin' },
+  Jinx: { sk: '#f2dcd8', h: '#3aa8f0', bk: 'twin', fr: 'sweepL', e: '#f04a9a', x: 'joy', o: 'bare', oc: '#3a2a3a', tc: '#f04a9a', p: 'rocket', pc: '#f04a9a', bg: '#3a2a6a', lip: '#c03a6a' },
+  Kayle: { sk: P, h: '#f2d06a', bk: 'long', fr: 'part', e: '#f0c03a', glow: '#ffe680', x: 'fierce', o: 'armor', oc: '#e0b040', tc: '#fff0b0', a: 'wings tiara', ac: '#ffd94a', p: 'sword', pc: '#ffb03a', bg: '#6a4a1c' },
+  Leona: { sk: '#e8c0a0', h: '#8a4a26', bk: 'wavy', fr: 'part', e: '#c98a3a', x: 'calm', o: 'armor', oc: '#c9902a', tc: '#c62f3a', a: 'sun', ac: '#c62f3a', p: 'shield', pc: '#c9902a', bg: '#6a3a14' },
+  Locke: { g: 'm', sk: '#e0bfa6', h: '#3a3a44', h2: '#c62f3a', bk: 'short', fr: 'messy', e: '#7a9ab0', x: 'smirk', o: 'jacket', oc: '#2a2a32', tc: '#c62f3a', a: 'stubble earring', p: 'daggers', bg: '#3a2a3a' },
+  Mel: { sk: BRN, h: '#2a1c16', bk: 'bun', fr: 'slick', e: '#f0c03a', x: 'calm', o: 'dress', oc: '#f0ece0', tc: '#e0b040', a: 'tiara earring lines', ac: '#e0b040', p: 'orb', pc: '#ffd94a', bg: '#5a3a1c', lip: '#9a3a3a' },
+  Shyvana: { sk: '#b0a0d8', h: '#8a2a2a', bk: 'pony', fr: 'part', e: '#ffb03a', glow: '#ffb03a', x: 'fierce', o: 'armor', oc: '#a8322a', tc: '#e0b040', a: 'hornsBig', hornC: '#c9a040', p: 'flame', pc: '#ff7a2a', bg: '#5a1c14', lip: '#7a3a6a' },
+  Thresh: { t: 'skull', bone: '#cfe8d8', glow: '#5aff9a', oc: '#1c3a34', tc: '#5aff9a', bg: '#12362c', flame: 1, hood: 1, lantern: 1 },
+  Vayne: { sk: '#f0dcd4', h: '#1a141c', bk: 'pony', fr: 'sweepL', e: '#5a3a26', x: 'cold', o: 'coat', oc: '#2a2430', tc: '#c62f3a', ic: '#5a1a22', a: 'shades', ac: '#c62f3a', p: 'xbow', pc: '#dfe6f2', bg: '#3a1c2a', lip: '#a02a3a' },
+  Wukong: { t: 'fur', fur: '#a86a32', patch: '#e8c49a', mask: 'monkey', ears: 'monkey', e: '#e0a03a', x: 'grin', es: 1.2, p: 'staff', pc: '#e0b040', tc: '#e0b040', oc: '#a8322a', bg: '#6a3a14', wu: 1 },
+  Xayah: { sk: P, h: '#b02a50', bk: 'long', fr: 'sweepL', e: '#f0c03a', x: 'smirk', o: 'robe', oc: '#4a2a6a', tc: '#e0b040', ears: 'feather', earC: '#5a2a7a', a: 'cheekmark feathers', ac: '#e86aa8', p: 'daggers', bg: '#3a1c4a', lip: '#a02a5a' },
+  Yasuo: { g: 'm', sk: '#e0b898', h: '#241c20', bk: 'pony', fr: 'messy', e: '#5a4a3a', x: 'fierce', o: 'bare', oc: '#3a5a8a', tc: '#8a92a4', a: 'scarNose stubble', p: 'katana', pc: '#3a5a8a', bg: '#2a4a6a' },
+  Yone: { g: 'm', sk: '#e0c8bc', h: '#241c20', bk: 'pony', fr: 'part', e: '#d8263a', x: 'fierce', o: 'bare', oc: '#3a2a3a', tc: '#c62f3a', a: 'maskLow', mc: '#a8262a', ac: '#f0c03a', p: 'katana', pc: '#c62f3a', bg: '#4a1c2a' },
+  Yorick: { g: 'm', sk: '#c8d4c8', h: '#5a5a5a', bk: 'none', fr: 'bald', e: '#5affc8', glow: '#7affd8', x: 'fierce', o: 'fur', oc: '#3a4a44', tc: '#5a6a5a', a: 'beard hoodUp', beardC: '#8a8f8a', hoodC: '#3a4a44', ac: '#7affd8', p: 'shovel', bg: '#1c3a34' },
+  Yuumi: { t: 'fur', fur: '#e8e2dc', patch: '#fbf6ee', ears: 'cat', earIn: '#f0b0c0', e: '#3ab0e8', x: 'smile', es: 1.6, whisk: 1, blush: 1, p: 'book', pc: '#6a3ab0', tc: '#e0b040', oc: '#cfc6bc', collar: '#6a3ab0', bg: '#4a3a8a' },
+  Zac: { t: 'blob' },
+  'Akali (K/DA)': { sk: P, h: '#3a1c4a', h2: '#e84a9a', bk: 'pony', fr: 'sweepL', e: '#5ac8ff', x: 'cold', o: 'jacket', oc: '#1c1a24', tc: '#e84a9a', a: 'maskLow hat', hat: 'cap', hatC: '#1c1a24', mc: '#1c1a24', ac: '#e84a9a', p: 'kama', pc: '#e84a9a', bg: '#4a1c5a' },
+  'Akali (True Damage)': { sk: P, h: '#e8e4dc', h2: '#3ae08a', bk: 'pony', fr: 'sweepR', e: '#3ae08a', x: 'fierce', o: 'jacket', oc: '#f0ece4', tc: '#3ae08a', ic: '#1c1a24', a: 'maskLow', mc: '#2a2a34', ac: '#3ae08a', p: 'kama', pc: '#3ae08a', bg: '#1c4a3a' },
+  Aphelios: { g: 'm', sk: '#eadcd4', h: '#1c1822', bk: 'short', fr: 'sweepL', e: '#b06aff', x: 'sad', mouth: 'calm', o: 'ninja', oc: '#1c3a44', tc: '#8ae8d8', a: 'undereye', ac: '#b06aff', p: 'rifle', pc: '#8ae8d8', bg: '#1c2a5a', F: { jw: 12.6, cw: 5, bw: 1.4, es: 1.02 } },
+  'Dr. Mundo': { g: 'm', sk: '#a87ad0', h: '#1c1420', bk: 'none', fr: 'mohawk', e: '#ffd94a', x: 'mad', mouth: 'grin', o: 'bare', oc: '#3a2a4a', tc: '#8a92a4', a: 'tongue', p: 'cleaver', bg: '#3a5a2a', F: { w: 19, jw: 18, cw: 9.5 } },
+  Gwen: { sk: '#f6e6e2', h: '#6ab0f0', bk: 'drill', fr: 'bangs', e: '#3a8ae8', x: 'smile', o: 'dress', oc: '#1c2a4a', tc: '#8ad0ff', a: 'bigbow', ac: '#1c2a4a', p: 'scissors', pc: '#8ad0ff', tcx: 1, bg: '#1c4a6a' },
+  Janna: { sk: P, h: '#eef6ff', bk: 'wavy', fr: 'sweepR', e: '#5ac8ff', x: 'calm', o: 'dress', oc: '#eef2fa', tc: '#e0b040', ears: 'elf', a: 'tiara', ac: '#5ac8ff', p: 'staff', pc: '#aef0ff', bg: '#2a6a9a' },
+  'Lee Sin': { g: 'm', sk: '#dcae8e', h: '#1c1618', bk: 'pony', fr: 'bald', e: '#5a3a26', x: 'fierce', o: 'bare', oc: '#a8322a', tc: '#e0b040', a: 'blindfold stubble', ac: '#c62f3a', p: 'fist', pc: '#dcae8e', bg: '#5a2a14' },
+  'Miss Fortune': { sk: P, h: '#c8342a', bk: 'wavy', fr: 'sweepL', e: '#3fa85a', x: 'smirk', o: 'coat', oc: '#3a2a2a', tc: '#e0b040', ic: '#f0ece4', a: 'hat', hat: 'pirate', hatC: '#3a2422', ac: '#e0b040', p: 'gun', pc: '#e0b040', bg: '#1c4a5a' },
+  Mordekaiser: { t: 'helm' },
+  Nidalee: { sk: TAN, h: '#2a1a12', bk: 'pony', fr: 'sweepL', e: '#3fc86a', x: 'smirk', o: 'fur', oc: '#6a4a2a', tc: '#d8b888', a: 'lines earring', ac: '#f0e4d0', p: 'spear', bg: '#1c4a2a', lip: '#a84a4a' },
+  'Nunu & Willump': { t: 'fur', fur: '#eef2f8', patch: '#8aa8d0', ears: 'none', horns: '#4a6aa8', e: '#1c2a4a', x: 'joy', es: 1.2, sz: 1.12, hy: 48, oc: '#dfe6f2', p: 'snowball', bg: '#2a5a9a', nunu: 1 },
+  Pyke: { g: 'm', sk: '#6a8a8a', h: '#1c2a2a', bk: 'none', fr: 'bald', e: '#5affd8', glow: '#5affd8', x: 'fierce', o: 'ninja', oc: '#1c3a3a', tc: '#c62f3a', a: 'maskLow headband', mc: '#a8262a', ac: '#1c4a4a', p: 'harpoon', pc: '#5affd8', bg: '#123a3a' },
+  Rell: { sk: BRN, h: '#f0d88a', bk: 'short', fr: 'sweepR', e: '#e0a03a', x: 'fierce', o: 'armor', oc: '#2a2a32', tc: '#e0b040', a: 'crown', crownC: '#2a2a32', ac: '#ff9a2a', p: 'lance', bg: '#5a3a14', lip: '#9a3a3a' },
+  Taliyah: { sk: TAN, h: '#2a1a14', bk: 'pony', fr: 'part', e: '#8a5a32', x: 'smile', o: 'hood', oc: '#a8323a', tc: '#e0b040', a: 'headband', ac: '#6a3a8a', p: 'stones', bg: '#6a4a2a', F: { bw: 1.7 } },
+  Teemo: { t: 'fur', fur: '#c98a4a', patch: '#f6e6cc', ears: 'yordle', earIn: '#f0c0a8', e: '#3a2a20', x: 'smile', es: 1.6, blush: 1, oc: '#4a7a3a', bg: '#2a5a2a', teemo: 1 },
+  'Twisted Fate': { g: 'm', sk: '#d8a888', h: '#3a2418', bk: 'long', fr: 'part', e: '#5a3a26', x: 'smirk', o: 'coat', oc: '#3a2a4a', tc: '#e0b040', ic: '#f0ece4', a: 'hat beard', hat: 'wide', hatC: '#2a1c2a', ac: '#e0b040', p: 'cards', bg: '#3a1c4a' },
+  Vi: { sk: P, h: '#f0509a', bk: 'short', fr: 'sweepL', e: '#3aa0e8', x: 'smirk', o: 'jacket', oc: '#5a3a3a', tc: '#e0b040', ic: '#2a2a32', a: 'tattoo gogglesUp', ac: '#c62f6a', lensC: '#ffb03a', p: 'fist', pc: '#8a5a3a', bg: '#4a2a4a', F: { jw: 12.8 } },
+  Vladimir: { g: 'm', sk: '#eee2e0', h: '#f0eeee', bk: 'long', fr: 'slick', e: '#d8263a', x: 'smirk', o: 'coat', oc: '#8a1c26', tc: '#e0b040', ic: '#1c1418', p: 'orb', pc: '#d8263a', bg: '#4a1418', F: { jw: 12.8, cw: 5.5, bw: 1.5 } },
+  Zeri: { sk: TAN, h: '#5ae07a', bk: 'pony', fr: 'messy', e: '#5ae07a', x: 'grin', o: 'jacket', oc: '#e8c83a', tc: '#1c1a24', ic: '#1c1a24', p: 'gun', pc: '#5ae07a', bg: '#1c5a3a' }
+};
+
+/* 털북숭이 챔피언마다 덧그리는 것 */
+function furExtras(o) {
+  if (o.ninja) { o.over = `<path d="M24 50C22 30 34 20 50 20C66 20 78 30 76 50L72 40Q50 30 28 40Z" fill="#4a2f78" stroke="#2a1848" stroke-width=".8"/><path d="M27 56Q50 50 73 56C72 66 64 76 50 76C36 76 28 66 27 56Z" fill="#4a2f78" stroke="#2a1848" stroke-width=".8"/><path d="M30 57Q50 52 70 57" stroke="#b08aff" stroke-width="1" fill="none"/><path d="M36 26Q46 20 58 23" stroke="#fff" stroke-width="2" fill="none" opacity=".3" stroke-linecap="round"/><path d="M72 36l10 -6l-2 8l8 2" stroke="#4a2f78" stroke-width="3" fill="none" stroke-linejoin="round"/>`; }
+  if (o.ziggs) o.over = `<path d="M32 34L28 14L38 24L42 8L48 22L54 6L58 22L66 10L66 28L74 22L68 36Q50 26 32 36Z" fill="#4a3018" stroke="#22140a" stroke-width=".7" stroke-linejoin="round"/><path d="M26 44Q50 36 74 44" stroke="#4a3526" stroke-width="3" fill="none"/>` + both(`<circle cx="40.5" cy="42" r="7.4" fill="#ffb03a" opacity=".3" stroke="#c9a14a" stroke-width="2"/>`);
+  if (o.tib) o.over = `<path d="M38 28L42 40M62 28L58 40" stroke="#2a140a" stroke-width="1"/><path d="M39 31l3 -1M40 35l3 -1M61 31l-3 -1M60 35l-3 -1M50 26V36M48 29h4M48 33h4" stroke="#e8d8b8" stroke-width=".9"/>`;
+  if (o.wu) { o.back = `<path d="M40 22C30 12 30 4 36 0C38 8 44 14 48 20ZM60 22C70 12 70 4 64 0C62 8 56 14 52 20Z" fill="#c62f3a" stroke="#6a1420" stroke-width=".6"/>`; o.over = `<path d="M28 40Q50 28 72 40L71 34Q50 22 29 34Z" fill="url(#g§)" stroke="#7a5210" stroke-width=".6"/><path d="M46 31l4 -7l4 7l-4 4Z" fill="#c62f3a" stroke="#fff" stroke-width=".4"/>`; }
+  if (o.teemo) o.over = `<path d="M24 46C20 26 32 14 50 14C68 14 80 26 76 46Q50 34 24 46Z" fill="#4a8a3a" stroke="#22481c" stroke-width=".8"/><path d="M24 46Q50 34 76 46" stroke="#e0b040" stroke-width="2.6" fill="none"/><path d="M50 14V38" stroke="#22481c" stroke-width=".7"/><path d="M34 24Q44 16 56 19" stroke="#fff" stroke-width="2" fill="none" opacity=".3" stroke-linecap="round"/>` + both(`<circle cx="40" cy="31" r="5.4" fill="#8fe0ff" stroke="#6a4a2a" stroke-width="1.8"/><path d="M37.4 29.6l2.6 -1.8" stroke="#fff" stroke-width="1" stroke-linecap="round"/>`);
+  if (o.nunu) o.front = `<g transform="translate(74 76)"><path d="M-13 24C-13 8 -8 0 0 -2C8 0 13 8 13 24Z" fill="#3a6ab0" stroke="#1c3a6a" stroke-width=".7"/><circle cy="-8" r="9.4" fill="#f4d7c6" stroke="#b8846a" stroke-width=".6"/><path d="M-10.4 -8C-11 -18 -5 -21 0 -21C5 -21 11 -18 10.4 -8Q0 -14 -10.4 -8Z" fill="#3a6ab0" stroke="#1c3a6a" stroke-width=".6"/><path d="M-10.4 -8Q0 -14 10.4 -8" stroke="#f4f4fa" stroke-width="2.2" fill="none"/><circle cx="-3.4" cy="-7" r="1.3" fill="#1c1418"/><circle cx="3.4" cy="-7" r="1.3" fill="#1c1418"/><path d="M-3 -3.4Q0 -.6 3 -3.4" stroke="#8a2a3a" stroke-width="1" fill="none" stroke-linecap="round"/><ellipse cx="-5.6" cy="-4" rx="1.8" ry="1.1" fill="#f0607c" opacity=".4"/><ellipse cx="5.6" cy="-4" rx="1.8" ry="1.1" fill="#f0607c" opacity=".4"/></g>`;
+  return o;
+}
+function skullExtras(o) {
+  if (o.staff) o.pb = prop('staff', o.glow, o.tc)[0];
+  if (o.lantern) { o.pf = prop('lantern', o.glow, o.tc)[1]; o.pb = prop('scythe', o.glow, o.tc)[0]; }
+  return o;
+}
+
+/* 예전 방식 값([종족, 머리색, 머리모양, 소품, 피부])이나 이름만으로 기본 얼굴 만들기 */
+function fallback(c) {
+  const h = hash(c.id), lk = Array.isArray(c.look) ? c.look : null;
+  const hair = lk ? lk[1] : ['#1c161e', '#5a3a22', '#b3202c', '#f2cc5a', '#8a3ac8', '#3aa8f0', '#e8e4dc'][h % 7];
+  const st = lk ? lk[2] : ['short', 'long', 'ponytail', 'spiky', 'bob'][(h >>> 4) % 5];
+  const male = (h >>> 9) % 2 === 0;
+  const sp = { g: lk && lk[0] === 'y' ? 'y' : male ? 'm' : 'f', sk: (lk && lk[4]) || [P, '#e8c09e', TAN, BRN, DRK][(h >>> 12) % 5], h: hair,
+    bk: st === 'long' ? 'long' : st === 'ponytail' ? 'pony' : st === 'bob' ? 'bob' : st === 'bald' || st === 'none' ? 'none' : 'short',
+    fr: st === 'spiky' ? 'spiky' : st === 'bald' || st === 'none' ? 'bald' : st === 'bob' ? 'bangs' : male ? 'crop' : ['sweepL', 'part', 'sweepR'][(h >>> 6) % 3],
+    e: ['#5a3a26', '#3aa0e8', '#3fa85a', '#b06aff'][(h >>> 15) % 4], x: ['calm', 'smirk', 'smile', 'fierce'][(h >>> 18) % 4],
+    o: ['jacket', 'robe', 'armor', 'coat', 'hood'][(h >>> 21) % 5], oc: `#${((h >>> 3) & 0x7f7f7f | 0x202020).toString(16).padStart(6, '0')}`, tc: '#e0b040' };
+  if (lk) { const a = lk[3]; if (lk[0] === 'y') sp.ears = 'yordle'; if (lk[0] === 'f') sp.ears = 'fox'; if (a === 'ears') sp.ears = 'beast';
+    sp.a = ({ crown: 'crown', beard: 'beard', mustache: 'mustache', glasses: 'glasses', goggles: 'gogglesUp', horns: 'horns', hood: 'hoodUp', helmet: 'helmet', hat: 'hat', mask: 'maskLow', blindfold: 'blindfold', antlers: 'antlers' })[a] || ''; if (a === 'bunny') sp.ears = 'bunny'; }
+  return sp;
+}
+
+const cache = {}; let serial = 0;
+function build(c) {
+  let sp = (c.look && !Array.isArray(c.look) ? c.look : null) || (Array.isArray(c.look) ? null : SPEC[c.id]) || fallback(c);
+  sp = Object.assign({}, sp);
+  let svg;
+  if (sp.t === 'fur') svg = fur(furExtras(sp), c.id);
+  else if (sp.t === 'skull') svg = CUSTOM.skull(skullExtras(sp));
+  else if (sp.t && CUSTOM[sp.t]) svg = CUSTOM[sp.t](sp);
+  else svg = human(sp, c.id);
+  return svg.replace(/-?\d+\.\d{3,}/g, m => String(Math.round(+m * 100) / 100));
+}
+function portrait(c) {
+  let t = cache[c.id];
+  if (!t) { try { t = build(c); } catch (e) { t = build({ id: c.id, look: ['h', '#5a3a22', 'short', 'none'] }); } cache[c.id] = t; }
+  return t.replace(/§/g, 'p' + (++serial)); // 같은 화면에 여러 장 있어도 색 정의 이름이 겹치지 않게
+}
+root.Portraits = { portrait, names: Object.keys(SPEC) };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+const D={"champs":[{"id":"Elise","name":"엘리스","cost":1,"tr":["Ionic Spark","Frontman"],"locked":false},{"id":"Gnar","name":"나르","cost":1,"tr":["Pentakill","Trickshot"],"locked":false},{"id":"Katarina","name":"카타리나","cost":1,"tr":["Classical","Slayer"],"locked":false},{"id":"Kayn","name":"케인","cost":1,"tr":["Heartsteel","Slayer"],"locked":false},{"id":"Kennen","name":"케넨","cost":1,"tr":["True Damage","Bodyguard"],"locked":false},{"id":"Kobuko","name":"코부코","cost":1,"tr":["Hyperpop","Frontman"],"locked":true},{"id":"Lillia","name":"릴리아","cost":1,"tr":["K/DA","Bodyguard"],"locked":false},{"id":"Neeko","name":"니코","cost":1,"tr":["K/DA","Encore","Prodigy"],"locked":false},{"id":"Olaf","name":"올라프","cost":1,"tr":["Pentakill","Rock","Juggernaut"],"locked":false},{"id":"Sett","name":"세트","cost":1,"tr":["Heartsteel","Frontman"],"locked":false},{"id":"Taric","name":"타릭","cost":1,"tr":["Beach Pop","Juggernaut"],"locked":false},{"id":"Varus","name":"바루스","cost":1,"tr":["Rock","Encore"],"locked":false},{"id":"Yunara","name":"유나라","cost":1,"tr":["Ionic Spark","Swiftstriker"],"locked":false},{"id":"Ziggs","name":"직스","cost":1,"tr":["Hyperpop","Arcanist","Swiftstriker"],"locked":false},{"id":"Zoe","name":"조이","cost":1,"tr":["Beach Pop","Arcanist"],"locked":false},{"id":"Annie","name":"애니","cost":2,"tr":["Ionic Spark","Arcanist","Juggernaut"],"locked":false},{"id":"Ashe","name":"애쉬","cost":2,"tr":["Beach Pop","Swiftstriker"],"locked":true},{"id":"Camille","name":"카밀","cost":2,"tr":["Rock","Slayer"],"locked":false},{"id":"Ezreal","name":"이즈리얼","cost":2,"tr":["Heartsteel","Encore"],"locked":false},{"id":"Gragas","name":"그라가스","cost":2,"tr":["K/DA","Juggernaut"],"locked":false},{"id":"Illaoi","name":"일라오이","cost":2,"tr":["Illbeats","Frontman"],"locked":false},{"id":"Jax","name":"잭스","cost":2,"tr":["EDM","Bodyguard","Swiftstriker"],"locked":false},{"id":"Karthus","name":"카서스","cost":2,"tr":["Pentakill","Arcanist"],"locked":false},{"id":"Lucian","name":"루시안","cost":2,"tr":["Jazz","Hitmaker","Encore"],"locked":false},{"id":"Lulu","name":"룰루","cost":2,"tr":["Hyperpop","Choreographer"],"locked":true},{"id":"Lux","name":"럭스","cost":2,"tr":["Ionic Spark","Prodigy"],"locked":false},{"id":"Nasus","name":"나서스","cost":2,"tr":["Classical","Bodyguard"],"locked":false},{"id":"Qiyana","name":"키아나","cost":2,"tr":["True Damage","Renegade"],"locked":false},{"id":"Renata Glasc","name":"레나타 글라스크","cost":2,"tr":["Classical","Choreographer"],"locked":false},{"id":"Renekton","name":"레넥톤","cost":2,"tr":["Beach Pop","Frontman"],"locked":false},{"id":"Samira","name":"사미라","cost":2,"tr":["Classical","Renegade","Trickshot"],"locked":true},{"id":"Seraphine","name":"세라핀","cost":2,"tr":["Indie"],"locked":true},{"id":"Tristana","name":"트리스타나","cost":2,"tr":["Hyperpop","Hitmaker"],"locked":true},{"id":"Amumu","name":"아무무","cost":3,"tr":["Emo"],"locked":false},{"id":"Bard","name":"바드","cost":3,"tr":["Jazz","Swiftstriker"],"locked":false},{"id":"Braum","name":"브라움","cost":3,"tr":["Illbeats","Juggernaut"],"locked":false},{"id":"Briar","name":"브라이어","cost":3,"tr":["Ionic Spark","Slayer"],"locked":false},{"id":"Draven","name":"드레이븐","cost":3,"tr":["Illbeats","Trickshot"],"locked":false},{"id":"Ekko","name":"에코","cost":3,"tr":["True Damage","Juggernaut","Prodigy"],"locked":false},{"id":"Evelynn","name":"이블린","cost":3,"tr":["K/DA","Renegade"],"locked":true},{"id":"Galio","name":"갈리오","cost":3,"tr":["Jazz","Frontman"],"locked":false},{"id":"K'Sante","name":"크산테","cost":3,"tr":["Heartsteel","Bodyguard"],"locked":false},{"id":"Kai'Sa","name":"카이사","cost":3,"tr":["K/DA","Trickshot"],"locked":false},{"id":"Malzahar","name":"말자하","cost":3,"tr":["Composer","Prodigy"],"locked":false},{"id":"Senna","name":"세나","cost":3,"tr":["True Damage","Hitmaker"],"locked":false},{"id":"Swain","name":"스웨인","cost":3,"tr":["Rock","Arcanist","Frontman"],"locked":false},{"id":"Syndra","name":"신드라","cost":3,"tr":["Beach Pop","Choreographer"],"locked":false},{"id":"Tibbers","name":"티버","cost":3,"tr":["Ionic Spark","Bodyguard"],"locked":true},{"id":"Viego","name":"비에고","cost":3,"tr":["Pentakill","Choreographer","Slayer"],"locked":false},{"id":"Ahri","name":"아리","cost":4,"tr":["K/DA","Choreographer"],"locked":false},{"id":"Alistar","name":"알리스타","cost":4,"tr":["Country"],"locked":true},{"id":"Alune","name":"알룬","cost":4,"tr":["Heartsteel","Manager","Prodigy"],"locked":true},{"id":"Aurora","name":"오로라","cost":4,"tr":["Ionic Spark","Renegade"],"locked":false},{"id":"Garen","name":"가렌","cost":4,"tr":["Synthwave","Choreographer"],"locked":false},{"id":"Graves","name":"그레이브즈","cost":4,"tr":["Beach Pop","Renegade"],"locked":false},{"id":"Jhin","name":"진","cost":4,"tr":["Classical","Encore"],"locked":false},{"id":"Jinx","name":"징크스","cost":4,"tr":["Ionic Spark","Hitmaker"],"locked":true},{"id":"Kayle","name":"케일","cost":4,"tr":["Pentakill","Swiftstriker"],"locked":true},{"id":"Leona","name":"레오나","cost":4,"tr":["K/DA","Bodyguard","Manager"],"locked":false},{"id":"Locke","name":"로크","cost":4,"tr":["Rock","Swiftstriker"],"locked":false},{"id":"Mel","name":"멜","cost":4,"tr":["R&B","Arcanist"],"locked":false},{"id":"Shyvana","name":"쉬바나","cost":4,"tr":["Ionic Spark","Frontman"],"locked":false},{"id":"Thresh","name":"쓰레쉬","cost":4,"tr":["Classical","Frontman"],"locked":true},{"id":"Vayne","name":"베인","cost":4,"tr":["Rock","Trickshot"],"locked":true},{"id":"Wukong","name":"오공","cost":4,"tr":["Gu Feng"],"locked":true},{"id":"Xayah","name":"자야","cost":4,"tr":["Gu Feng","Hitmaker"],"locked":false},{"id":"Yasuo","name":"야스오","cost":4,"tr":["True Damage","Slayer"],"locked":true},{"id":"Yone","name":"요네","cost":4,"tr":["Heartsteel","Slayer"],"locked":false},{"id":"Yorick","name":"요릭","cost":4,"tr":["Pentakill","Juggernaut"],"locked":false},{"id":"Yuumi","name":"유미","cost":4,"tr":["Illbeats","Encore"],"locked":false},{"id":"Zac","name":"자크","cost":4,"tr":["Beach Pop","Juggernaut"],"locked":true},{"id":"Akali (K/DA)","name":"아칼리(K/DA)","cost":5,"tr":["K/DA"],"locked":true},{"id":"Akali (True Damage)","name":"아칼리(True Damage)","cost":5,"tr":["True Damage","Freestyle"],"locked":true},{"id":"Aphelios","name":"아펠리오스","cost":5,"tr":["Heartsteel"],"locked":true},{"id":"Dr. Mundo","name":"문도 박사","cost":5,"tr":["Record Mogul","Manager"],"locked":false},{"id":"Gwen","name":"그웬","cost":5,"tr":["Ionic Spark","Melodic Heart"],"locked":true},{"id":"Janna","name":"잔나","cost":5,"tr":["Windblessed","Gu Feng","Prodigy"],"locked":true},{"id":"Lee Sin","name":"리 신","cost":5,"tr":["Gu Feng"],"locked":true},{"id":"Miss Fortune","name":"미스 포츈","cost":5,"tr":["8-Bit","Hitmaker"],"locked":false},{"id":"Mordekaiser","name":"모데카이저","cost":5,"tr":["Pentakill"],"locked":true},{"id":"Nidalee","name":"니달리","cost":5,"tr":["Mariachi","Choreographer"],"locked":false},{"id":"Nunu & Willump","name":"누누와 윌럼프","cost":5,"tr":["Disco","Frontman"],"locked":false},{"id":"Pyke","name":"파이크","cost":5,"tr":["Rock","Renegade"],"locked":true},{"id":"Rell","name":"렐","cost":5,"tr":["R&B","Beat Master"],"locked":false},{"id":"Taliyah","name":"탈리야","cost":5,"tr":["Beach Pop","Encore"],"locked":true},{"id":"Teemo","name":"티모","cost":5,"tr":["Hyperpop","Hype Man"],"locked":true},{"id":"Twisted Fate","name":"트위스티드 페이트","cost":5,"tr":["Tango","Trickshot"],"locked":false},{"id":"Vi","name":"바이","cost":5,"tr":["EDM","Juggernaut"],"locked":false},{"id":"Vladimir","name":"블라디미르","cost":5,"tr":["Classical","Arcanist"],"locked":true},{"id":"Zeri","name":"제리","cost":5,"tr":["Goth","Swiftstriker"],"locked":false}],"traits":{"8-Bit":{"name":"8비트","b0":1,"uniq":true},"Arcanist":{"name":"비전 마법사","b0":2,"uniq":false},"Beach Pop":{"name":"비치 팝","b0":3,"uniq":false},"Beat Master":{"name":"비트의 대가","b0":1,"uniq":true},"Bodyguard":{"name":"경호대","b0":2,"uniq":false},"Choreographer":{"name":"안무가","b0":2,"uniq":false},"Classical":{"name":"클래식","b0":2,"uniq":false},"Composer":{"name":"작곡가","b0":1,"uniq":true},"Country":{"name":"컨트리","b0":1,"uniq":true},"Disco":{"name":"디스코","b0":1,"uniq":true},"EDM":{"name":"EDM","b0":2,"uniq":false},"Emo":{"name":"이모코어","b0":1,"uniq":true},"Encore":{"name":"앙코르","b0":2,"uniq":false},"Freestyle":{"name":"프리스타일","b0":1,"uniq":true},"Frontman":{"name":"프론트맨","b0":2,"uniq":false},"Goth":{"name":"고스족","b0":1,"uniq":true},"Gu Feng":{"name":"고풍","b0":2,"uniq":false},"Heartsteel":{"name":"HEARTSTEEL","b0":1,"uniq":false},"Hitmaker":{"name":"스타 제조기","b0":2,"uniq":false},"Hype Man":{"name":"바람잡이","b0":1,"uniq":true},"Hyperpop":{"name":"하이퍼팝","b0":2,"uniq":false},"Illbeats":{"name":"일류 비트","b0":2,"uniq":false},"Indie":{"name":"인디","b0":1,"uniq":true},"Ionic Spark":{"name":"Ionic Spark","b0":3,"uniq":false},"Jazz":{"name":"재즈","b0":2,"uniq":false},"Juggernaut":{"name":"전쟁기계","b0":2,"uniq":false},"K/DA":{"name":"K/DA","b0":3,"uniq":false},"Manager":{"name":"매니저","b0":2,"uniq":false},"Mariachi":{"name":"마리아치","b0":1,"uniq":true},"Melodic Heart":{"name":"선율의 심장","b0":1,"uniq":true},"Pentakill":{"name":"펜타킬","b0":3,"uniq":false},"Prodigy":{"name":"신동","b0":2,"uniq":false},"R&B":{"name":"R&B","b0":1,"uniq":false},"Record Mogul":{"name":"음반계 거물","b0":1,"uniq":true},"Renegade":{"name":"무법자","b0":2,"uniq":false},"Rock":{"name":"락","b0":3,"uniq":false},"Slayer":{"name":"학살자","b0":2,"uniq":false},"Swiftstriker":{"name":"신속타격대","b0":2,"uniq":false},"Synthwave":{"name":"신스웨이브","b0":1,"uniq":true},"Tango":{"name":"탱고","b0":1,"uniq":true},"Trickshot":{"name":"재주꾼","b0":2,"uniq":false},"True Damage":{"name":"True Damage","b0":3,"uniq":false},"Windblessed":{"name":"바람의 축복","b0":1,"uniq":true},"Collab":{"name":"콜라보","b0":3,"uniq":false}},"groups":[["K'Sante","Ahri","Qiyana","Elise","Karthus"],["Ahri","Malzahar","Illaoi","Taric","Gnar"],["Vayne","Taric","Varus","Miss Fortune","Qiyana","Briar"],["K'Sante","Rell","Lux","Renekton","Evelynn","Katarina"],["Galio","Dr. Mundo","Kennen","Lux","Evelynn","Zoe"],["K'Sante","Illaoi","Jhin","Zoe","Yunara"],["Gragas","Kennen","Aurora","Amumu","Gnar"],["Galio","Garen","Lillia","Ezreal","Yunara"],["K'Sante","Mel","Gragas","Renekton","Gnar"],["Bard","Kennen","Twisted Fate","Sett","Evelynn","Karthus"],["Garen","Malzahar","Gragas","Zoe","Katarina"],["Nasus","Nunu & Willump","Senna","Kayn","Evelynn","Yunara"],["Lillia","Vi","Sett","Renata Glasc","Draven","Jinx"]],"items":{"Elise":["Bloodthirster","Striker's Flail","Warmog's Armor"],"Gnar":["Red Buff","Giant Slayer","Kraken's Fury"],"Katarina":["Nashor's Tooth","Edge of Night","Hextech Gunblade"],"Kayn":["Titan's Resolve","Infinity Edge","Edge of Night"],"Kennen":["Warmog's Armor","Sterak's Gage","Thief's Gloves"],"Kobuko":["Warmog's Armor","Titan's Resolve","Sterak's Gage"],"Lillia":["Titan's Resolve","Warmog's Armor","Thief's Gloves"],"Neeko":["Giant Slayer","Striker's Flail","Spear of Shojin"],"Olaf":["Infinity Edge","Guinsoo's Rageblade","Kraken's Fury"],"Sett":["Infinity Edge","Striker's Flail","Sterak's Gage"],"Taric":["Warmog's Armor","Thief's Gloves"],"Varus":["Infinity Edge","Spear of Shojin","Last Whisper"],"Yunara":["Hextech Gunblade","Kraken's Fury","Guinsoo's Rageblade"],"Ziggs":["Red Buff","Hextech Gunblade","Rabadon's Deathcap"],"Zoe":["Rabadon's Deathcap","Spear of Shojin","Striker's Flail"],"Annie":["Titan's Resolve","Warmog's Armor","Thief's Gloves"],"Ashe":["Infinity Edge","Last Whisper","Kraken's Fury"],"Camille":["Infinity Edge","Edge of Night","Giant Slayer"],"Ezreal":["Infinity Edge","Spear of Shojin","Striker's Flail"],"Gragas":["Warmog's Armor"],"Illaoi":["Warmog's Armor","Thief's Gloves"],"Jax":["Spear of Shojin","Titan's Resolve","Bloodthirster"],"Karthus":["Striker's Flail","Spear of Shojin","Rabadon's Deathcap"],"Lucian":["Spear of Shojin","Infinity Edge","Giant Slayer"],"Lulu":["Spear of Shojin","Rabadon's Deathcap","Nashor's Tooth"],"Lux":["Hextech Gunblade","Giant Slayer","Rabadon's Deathcap"],"Nasus":["Titan's Resolve","Warmog's Armor"],"Qiyana":["Edge of Night","Infinity Edge","Striker's Flail"],"Renata Glasc":["Hextech Gunblade","Spear of Shojin","Void Staff"],"Renekton":["Infinity Edge","Sterak's Gage","Bloodthirster"],"Samira":["Striker's Flail","Hextech Gunblade","Spear of Shojin"],"Seraphine":["Void Staff","Spear of Shojin","Rabadon's Deathcap"],"Tristana":["Striker's Flail","Spear of Shojin","Giant Slayer"],"Amumu":["Warmog's Armor","Titan's Resolve"],"Bard":["Striker's Flail","Void Staff","Red Buff"],"Braum":["Warmog's Armor","Thief's Gloves"],"Briar":["Titan's Resolve","Sterak's Gage","Infinity Edge"],"Draven":["Striker's Flail","Spear of Shojin","Infinity Edge"],"Ekko":["Warmog's Armor","Thief's Gloves"],"Evelynn":["Spear of Shojin","Striker's Flail","Nashor's Tooth"],"Galio":["Warmog's Armor","Sterak's Gage","Thief's Gloves"],"K'Sante":["Warmog's Armor","Sterak's Gage","Thief's Gloves"],"Kai'Sa":["Giant Slayer","Kraken's Fury","Red Buff"],"Malzahar":["Striker's Flail","Rabadon's Deathcap","Hextech Gunblade"],"Senna":["Spear of Shojin","Infinity Edge","Giant Slayer"],"Swain":["Warmog's Armor","Thief's Gloves"],"Syndra":["Last Whisper","Hextech Gunblade","Giant Slayer"],"Tibbers":["Warmog's Armor","Sterak's Gage","Thief's Gloves"],"Viego":["Infinity Edge","Striker's Flail","Edge of Night"],"Ahri":["Spear of Shojin","Striker's Flail","Hextech Gunblade"],"Alistar":["Warmog's Armor","Sterak's Gage"],"Alune":["Red Buff","Void Staff","Hextech Gunblade"],"Aurora":["Spear of Shojin","Nashor's Tooth","Striker's Flail"],"Garen":["Sterak's Gage","Warmog's Armor","Titan's Resolve"],"Graves":["Striker's Flail","Titan's Resolve","Giant Slayer"],"Jhin":["Infinity Edge","Last Whisper","Striker's Flail"],"Jinx":["Guinsoo's Rageblade","Last Whisper","Infinity Edge"],"Kayle":["Striker's Flail","Rabadon's Deathcap","Giant Slayer"],"Leona":["Warmog's Armor","Thief's Gloves"],"Locke":["Rabadon's Deathcap","Edge of Night","Bloodthirster"],"Mel":["Void Staff","Red Buff","Spear of Shojin"],"Shyvana":["Warmog's Armor","Sterak's Gage"],"Thresh":["Warmog's Armor","Titan's Resolve"],"Vayne":["Kraken's Fury","Last Whisper","Giant Slayer"],"Wukong":["Warmog's Armor","Sterak's Gage"],"Xayah":["Last Whisper","Striker's Flail","Infinity Edge"],"Yasuo":["Giant Slayer","Red Buff","Sterak's Gage"],"Yone":["Giant Slayer","Red Buff","Titan's Resolve"],"Yorick":["Warmog's Armor","Thief's Gloves"],"Yuumi":["Void Staff","Spear of Shojin","Giant Slayer"],"Zac":["Warmog's Armor","Sterak's Gage"],"Akali (K/DA)":["Spear of Shojin","Bloodthirster","Sterak's Gage"],"Akali (True Damage)":["Giant Slayer","Void Staff","Red Buff"],"Aphelios":["Red Buff","Giant Slayer","Kraken's Fury"],"Dr. Mundo":["Warmog's Armor","Sterak's Gage","Thief's Gloves"],"Gwen":["Hextech Gunblade","Rabadon's Deathcap","Spear of Shojin"],"Janna":["Red Buff","Void Staff","Spear of Shojin"],"Lee Sin":["Sterak's Gage","Edge of Night","Bloodthirster"],"Miss Fortune":["Giant Slayer","Last Whisper","Red Buff"],"Mordekaiser":["Guinsoo's Rageblade","Edge of Night","Bloodthirster"],"Nidalee":["Hextech Gunblade","Giant Slayer","Rabadon's Deathcap"],"Nunu & Willump":["Void Staff","Bloodthirster","Rabadon's Deathcap"],"Pyke":["Striker's Flail","Giant Slayer","Sterak's Gage"],"Rell":["Warmog's Armor","Thief's Gloves"],"Taliyah":["Striker's Flail","Rabadon's Deathcap","Red Buff"],"Teemo":["Rabadon's Deathcap","Striker's Flail","Spear of Shojin"],"Twisted Fate":["Last Whisper","Giant Slayer","Hextech Gunblade"],"Vi":["Giant Slayer","Sterak's Gage","Edge of Night"],"Vladimir":["Spear of Shojin","Void Staff","Rabadon's Deathcap"],"Zeri":["Thief's Gloves","Red Buff","Striker's Flail"],"Smeech":["Giant Slayer","Sterak's Gage","Edge of Night"]},"rec":{"Deathblade":{"ko":"죽음의 검","from":["B.F. 대검","B.F. 대검"]},"Giant Slayer":{"ko":"거인 학살자","from":["B.F. 대검","곡궁"]},"Hextech Gunblade":{"ko":"마법공학 총검","from":["B.F. 대검","쓸데없이 큰 지팡이"]},"Spear of Shojin":{"ko":"쇼진의 창","from":["B.F. 대검","여신의 눈물"]},"Edge of Night":{"ko":"밤의 끝자락","from":["B.F. 대검","쇠사슬 조끼"]},"Bloodthirster":{"ko":"피바라기","from":["B.F. 대검","음전자 망토"]},"Sterak's Gage":{"ko":"스테락의 도전","from":["B.F. 대검","거인의 허리띠"]},"Infinity Edge":{"ko":"무한의 대검","from":["B.F. 대검","연습용 장갑"]},"Red Buff":{"ko":"붉은 덩굴정령","from":["곡궁","곡궁"]},"Guinsoo's Rageblade":{"ko":"구인수의 격노검","from":["곡궁","쓸데없이 큰 지팡이"]},"Void Staff":{"ko":"공허의 지팡이","from":["곡궁","여신의 눈물"]},"Titan's Resolve":{"ko":"거인의 결의","from":["곡궁","쇠사슬 조끼"]},"Kraken's Fury":{"ko":"크라켄의 분노","from":["곡궁","음전자 망토"]},"Nashor's Tooth":{"ko":"내셔의 이빨","from":["곡궁","거인의 허리띠"]},"Last Whisper":{"ko":"최후의 속삭임","from":["곡궁","연습용 장갑"]},"Rabadon's Deathcap":{"ko":"라바돈의 죽음모자","from":["쓸데없이 큰 지팡이","쓸데없이 큰 지팡이"]},"Archangel's Staff":{"ko":"대천사의 지팡이","from":["쓸데없이 큰 지팡이","여신의 눈물"]},"Crownguard":{"ko":"크라운가드","from":["쓸데없이 큰 지팡이","쇠사슬 조끼"]},"Ionic Spark":{"ko":"이온 충격기","from":["쓸데없이 큰 지팡이","음전자 망토"]},"Morellonomicon":{"ko":"모렐로노미콘","from":["쓸데없이 큰 지팡이","거인의 허리띠"]},"Jeweled Gauntlet":{"ko":"보석 건틀릿","from":["쓸데없이 큰 지팡이","연습용 장갑"]},"Blue Buff":{"ko":"푸른 파수꾼","from":["여신의 눈물","여신의 눈물"]},"Protector's Vow":{"ko":"수호자의 맹세","from":["여신의 눈물","쇠사슬 조끼"]},"Adaptive Helm":{"ko":"적응형 투구","from":["여신의 눈물","음전자 망토"]},"Spirit Visage":{"ko":"정령의 형상","from":["여신의 눈물","거인의 허리띠"]},"Hand of Justice":{"ko":"정의의 손길","from":["여신의 눈물","연습용 장갑"]},"Bramble Vest":{"ko":"덤불 조끼","from":["쇠사슬 조끼","쇠사슬 조끼"]},"Gargoyle Stoneplate":{"ko":"가고일 돌갑옷","from":["쇠사슬 조끼","음전자 망토"]},"Sunfire Cape":{"ko":"태양불꽃 망토","from":["쇠사슬 조끼","거인의 허리띠"]},"Steadfast Heart":{"ko":"굳건한 심장","from":["쇠사슬 조끼","연습용 장갑"]},"Dragon's Claw":{"ko":"용의 발톱","from":["음전자 망토","음전자 망토"]},"Evenshroud":{"ko":"저녁갑주","from":["음전자 망토","거인의 허리띠"]},"Quicksilver":{"ko":"수은","from":["음전자 망토","연습용 장갑"]},"Warmog's Armor":{"ko":"워모그의 갑옷","from":["거인의 허리띠","거인의 허리띠"]},"Striker's Flail":{"ko":"타격대의 철퇴","from":["거인의 허리띠","연습용 장갑"]},"Thief's Gloves":{"ko":"도적의 장갑","from":["연습용 장갑","연습용 장갑"]}},"emblems":[["Pentakill","뒤집개 + B.F. 대검"],["Heartsteel","뒤집개 + 쇠사슬 조끼"],["Illbeats","뒤집개 + 거인의 허리띠"],["K/DA","뒤집개 + 쓸데없이 큰 지팡이"],["Ionic Spark","뒤집개 + 음전자 망토"],["Classical","뒤집개 + 곡궁"],["Rock","뒤집개 + 연습용 장갑"],["Beach Pop","뒤집개 + 여신의 눈물"],["Hitmaker","프라이팬 + B.F. 대검"],["Bodyguard","프라이팬 + 쇠사슬 조끼"],["Frontman","프라이팬 + 거인의 허리띠"],["Arcanist","프라이팬 + 쓸데없이 큰 지팡이"],["Slayer","프라이팬 + 음전자 망토"],["Swiftstriker","프라이팬 + 곡궁"],["Renegade","프라이팬 + 연습용 장갑"],["Prodigy","프라이팬 + 여신의 눈물"]],"core":["Nasus","Galio","Lucian","K'Sante","Senna","Jhin","Mel"],"bonus":{"Ashe":1.8,"Annie":1.8,"Lulu":1.8,"Taric":1.8,"Jhin":1.48,"Thresh":1.48,"Vladimir":1.48,"Mel":1.48,"Kayle":1.4,"Yorick":1.4,"Locke":1.4,"Ziggs":1.24,"Kobuko":1.24,"Seraphine":1.24,"Teemo":1.24,"Viego":0.96,"Briar":0.96,"Amumu":0.96,"Yasuo":0.96,"Qiyana":0.8,"Gragas":0.8,"Evelynn":0.8,"Vayne":0.8,"Graves":0.8,"Zac":0.8,"Jax":0.72,"Nasus":0.72,"Mordekaiser":0.72,"Jinx":0.68,"Shyvana":0.68,"Draven":0.64,"Kai'Sa":0.64,"Braum":0.64,"Ahri":0.56,"Garen":0.56,"Alune":0.56}};
+const $=id=>document.getElementById(id);
+const BC={1:'var(--c1)',2:'var(--c2)',3:'var(--c3)',4:'var(--c4)',5:'var(--c5)',7:'#ff5a5a'};
+const CH={};D.champs.forEach(c=>CH[c.id]=c);CH.Sona={id:'Sona',name:'소나',cost:7,tr:[],look:['h','#7ec8e3','long','none'],sona:true};CH.Smeech={id:'Smeech',name:'스미치',cost:7,tr:['Jazz','Slayer'],look:['h','#3a2a4a','short','none'],smeech:true};
+const pic=c=>{try{return Portraits.portrait({id:c.id,look:c.look})}catch(e){return ''}};
+let rpList=null,rpIdx=0,mode='collab',emb=[],owned=new Set(),curPool=[],col=new Set(), picks=[], cur=0;
+function unit(c,cls,tag,tcls,extra){const isC=col.has(c.id)||c.id==='Sona';
+  const tip=`<span class="tip"><b>${c.name} · ${c.cost}코스트</b>${c.sona?'프로듀서 · 콜라보':c.smeech?'재즈 · 학살자':c.tr.map(t=>D.traits[t].name).join(' · ')}${isC?' · <span style="color:var(--col)">콜라보</span>':''}${c.locked?'<br><span style="color:var(--pink)">해금 필요</span>':''}</span>`;
+  const own=!extra&&owned.has(c.id);if(!extra)extra=`data-own="${c.id}"`;
+  return `<div class="u ${cls||''}${own?' own':''}" tabindex="0" ${extra}>${tip}<div class="pic" style="border-color:${BC[c.cost]}">${pic(c)}</div>${c.name}${tag?`<span class="tag ${tcls}">${tag}</span>`:''}</div>`;}
+/* 특성 세기: 콜라보는 3/5 일반 특성 */
+function active(ids){const cnt={};if(ids.length)for(const t of emb)cnt[t]=(cnt[t]||0)+1;for(const id of ids){for(const t of CH[id].tr)cnt[t]=(cnt[t]||0)+1;if(col.has(id)||id==='Sona')cnt.Collab=(cnt.Collab||0)+1;}
+  const a=[];for(const t in cnt){const tr=D.traits[t];if(!tr.uniq&&cnt[t]>=tr.b0)a.push({t,n:cnt[t]});}return a;}
+const nAct=ids=>active(ids).length;
+/* 오공은 자야를 올려 두면 해금(아군 피해 25,000)이라, 자야와 같이 있을 때만 후보로 씀 */
+const gfPool=pool=>pool.includes('Xayah')&&!pool.includes('Wukong')&&CH.Wukong?pool.concat(['Wukong']):pool;
+const gfOk=x=>!x.ids.includes('Wukong')||x.ids.includes('Xayah');
+const costOf=ids=>ids.reduce((s,i)=>s+CH[i].cost,0);
+/* picker */
+function drawPicker(){let h='';for(const k of [1,2,3,4,5]){h+=`<div class="costh">${k}코스트</div>`;
+  for(const c of D.champs.filter(c=>c.cost===k).sort((a,b)=>a.name.localeCompare(b.name,'ko'))){const on=mode==='mine'?owned.has(c.id):col.has(c.id);const tag=mode==='mine'?(owned.has(c.id)?'보유':''):(col.has(c.id)?'콜라보':c.locked?'해금':'');h+=unit(c,(on?'sel':'')+(c.locked?' dim':''),tag,col.has(c.id)?'co':'lk',`data-id="${c.id}"`);}}
+  $('picker').innerHTML=h;$('selN').textContent=`(${col.size}명 선택 · 보통 5~6명)`;}
+$('picker').onclick=e=>{const u=e.target.closest('.u');if(!u)return;const id=u.dataset.id;if(mode==='mine'){owned.has(id)?owned.delete(id):owned.add(id);localStorage.setItem('smeechOwned',JSON.stringify([...owned]));}else{col.has(id)?col.delete(id):col.add(id);}drawPicker();};
+D.groups.forEach((g,i)=>$('preset').insertAdjacentHTML('beforeend',`<option value="${i}">${g.map(id=>CH[id].name).join(' · ')}</option>`));
+$('preset').onchange=()=>{const v=$('preset').value;if(v==='')return;col=new Set(D.groups[+v]);drawPicker();};
+$('clr').onclick=()=>{col.clear();drawPicker();};
+/* 조합 찾기: 무작위 시작 + 한 명씩 바꿔 보기, 특성 수 → 싼 비용 순 */
+function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;}}
+/* 힘 점수: 메타 성적(op.gg 덱 평균 등수) 가산 + 코스트 조금 + 빌드업 가능한 코스트 분포 */
+const BONUS=D.bonus;const curve=ids=>{const n=k=>ids.filter(i=>CH[i].cost===k).length,lo=ids.filter(i=>CH[i].cost<=2).length,hi=n(4)+n(5);
+  return -50*Math.max(0,n(4)-2)-4*Math.max(0,1-n(4))-6*Math.max(0,hi-4)-8*Math.max(0,n(5)-1)-4*Math.max(0,3-lo)-3*Math.max(0,2-n(3))-3*Math.max(0,n(3)-2);};
+const power=ids=>{const cn=ids.filter(i=>col.has(i)).length;return ids.reduce((s,i)=>s+0.6*CH[i].cost+(BONUS[i]||0),0)+curve(ids)+(cn>=3?1.5*cn:0)+(cn>=5?3:0);};
+const val=ids=>Math.min(nAct(ids),9)*100+Math.min(ids.filter(i=>col.has(i)).length,3)*15+power(ids);
+function search(size,pool,R,fixed){fixed=fixed||[];const out=new Map();
+  for(let rep=0;rep<600;rep++){let b=fixed.slice();const colIn=pool.filter(id=>col.has(id)).sort(()=>R()-.5);
+    if(rep%3===0)for(const x of colIn.slice(0,3))if(!b.includes(x))b.push(x);
+    if(rep%3===1)for(const x of D.core)if(pool.includes(x)&&b.length<size&&!b.includes(x))b.push(x);
+    while(b.length<size){const x=pool[R()*pool.length|0];if(!b.includes(x))b.push(x);}
+    let v=val(b);
+    for(let it=0;it<600;it++){const i=fixed.length+(R()*(size-fixed.length)|0),x=pool[R()*pool.length|0];if(b.includes(x))continue;const nb=b.slice();nb[i]=x;const nv=val(nb);if(nv>=v){b=nb;v=nv;}}
+    if(nAct(b)>=9){const k=b.slice().sort().join(',');if(!out.has(k))out.set(k,{ids:b.slice(),c:costOf(b),p:power(b),colN:b.filter(x=>col.has(x)).length});}}
+  return [...out.values()].sort((a,b)=>b.p-a.p||a.c-b.c);}
+/* 대안 고르기: 1위와 점수 차가 margin 안이면, 이미 고른 덱과 겹치는 유닛이 가장 적은 덱부터 */
+function pickDiverse(list,n,key,margin){if(!list.length)return [];key=key||'p';margin=margin==null?4:margin;const res=[list[0]];const top=list[0][key];
+  const pool=list.filter(x=>x[key]>=top-margin);const ov=(a,b)=>a.ids.filter(i=>b.ids.includes(i)).length;
+  while(res.length<n){let best=null,bo=1e9;for(const x of pool){if(res.includes(x))continue;const o=Math.max(...res.map(r=>ov(r,x)));if(o>=x.ids.length-1)continue;if(o<bo||(o===bo&&x[key]>best[key])){best=x;bo=o;}}
+    if(!best){for(const x of list){if(res.length>=n)break;if(!res.includes(x)&&res.every(r=>ov(r,x)<x.ids.length-1))res.push(x);}break;}res.push(best);}
+  return res;}
+$('go').onclick=()=>{rpList=null;if(mode==='mine'){$('status').textContent='찾는 중…';setTimeout(()=>{deckFind();$('status').textContent='';},20);return;}$('status').textContent='찾는 중…';owned.clear();localStorage.removeItem('smeechOwned');$('replanMsg').textContent='';$('ownNote').textContent='';setTimeout(()=>{
+  const pool=D.champs.filter(c=>(c.cost<=4||$('five').checked)&&(!c.locked||$('lock').checked)).map(c=>c.id);
+  if(col.size<3){$('status').textContent='콜라보 챔피언을 3명 이상 골라 주세요. 콜라보는 3명부터 켜져야 소나 해금이 쌓여요.';return;}
+  const found=search(9,pool,rng(12345)).filter(x=>x.colN>=3);
+  picks=pickDiverse(found.sort((a,b)=>b.p-a.p).map(x=>Object.assign(x,{q:x.p})),4,'q',6);
+  const n4=ids=>ids.filter(i=>CH[i].cost===4).length;
+  if(!picks.some(p=>n4(p.ids)===1)){const o=found.find(x=>n4(x.ids)===1&&!picks.includes(x));if(o){if(picks.length>=4)picks[picks.length-1]=o;else picks.push(o);}}
+  const fx=['Annie','Malzahar'].filter(i=>pool.includes(i));const noI=pickDiverse(search(9,pool,rng(4242),fx).filter(x=>x.colN>=3&&!picks.some(p=>p.ids.slice().sort().join()===x.ids.slice().sort().join())).sort((a,b)=>b.p-a.p).map(x=>Object.assign(x,{q:x.p,noItem:true})),2,'q',6);picks=picks.concat(noI);curPool=pool;
+  const gpool=gfPool(pool);const gf=gpool.includes('Wukong')?pickDiverse(search(9,gpool,rng(777),['Xayah','Wukong']).filter(x=>x.colN>=3&&nAct(x.ids)>=9&&x.ids.filter(i=>CH[i].cost===4).length<=2).sort((a,b)=>b.p-a.p).map(x=>Object.assign(x,{q:x.p,gf:true})),2,'q',6):[];picks=picks.concat(gf);
+  if(!picks.length){$('status').textContent='콜라보 3명 이상으로 9개를 켜는 조합을 못 찾았어요. 5코스트·해금 유닛을 켜 보세요.';$('out').style.display='none';return;}
+  picks.forEach(p=>{p.colOn=active(p.ids).some(x=>x.t==='Collab');});
+  $('status').textContent=`조합 ${picks.length}개를 찾았어요. 콜라보 3명 이상(켜짐)을 유지하면서 9개를 켜는 가장 센 조합이에요.`+(emb.length?` 상징 반영: ${emb.map(t=>D.traits[t].name).join(', ')}.`:'');
+  cur=0;$('out').style.display='';drawOpts();drawSteps();drawFinal(pool);},20);};
+function drawOpts(){$('opts').innerHTML=picks.map((p,i)=>{const gsep=p.gf&&(i===0||!picks[i-1].gf)?'<div class="note" style="grid-column:1/-1;margin-top:6px"><b style="color:var(--acc)">자야가 일찍 나왔을 때 (고풍 2)</b>: 자야를 보드에 올려 두면 오공이 해금돼요(아군 피해 25,000, SeeMeta·hexandroll). 자야+오공으로 고풍 2를 켜는 덱이에요.</div>':'';const sep=p.noItem&&(i===0||!picks[i-1].noItem)?'<div class="note" style="grid-column:1/-1;margin-top:6px"><b style="color:var(--acc)">치감·방깎 템이 안 나올 때</b>: 스킬로 치유 감소를 거는 <b>애니</b>와 마법 저항 깎기를 거는 <b>말자하</b>를 넣은 덱이에요(tactics.tools). 방어력 깎기를 스킬로 거는 유닛은 없어서, 방어력 깎기는 템(최후의 속삭임·저녁갑주)으로만 돼요.</div>':'';const ids=p.ids.slice().sort((a,b)=>CH[a].cost-CH[b].cost||CH[a].name.localeCompare(CH[b].name,'ko'));
+  return gsep+sep+(`<div class="card opt ${i===cur?'cur':''}" data-i="${i}"><b>${p.gf?'자야 일찍 '+(i-picks.findIndex(x=>x.gf)+1):p.noItem?'치감·방깎 템 없을 때 '+(i-picks.findIndex(x=>x.noItem)+1):i===0?'추천':'대안 '+i}</b> <span class="note">· 힘 점수 ${p.p.toFixed(1)} · ${p.c}골드 · 콜라보 ${p.colN}명${p.colOn?' (콜라보 특성 켜짐)':''}</span>
+  <div class="mini">${ids.map(id=>`<span class="${col.has(id)?'c':''}">${CH[id].name}</span>`).join('')}</div></div>`);}).join('');}
+$('opts').onclick=e=>{const o=e.target.closest('.opt');if(!o)return;cur=+o.dataset.i;drawOpts();drawSteps();};
+/* 빌드업: 최종 조합에서 한 명씩 빼며 특성이 가장 많이 남는 부분집합 (비싼 유닛을 나중으로) */
+function bestSub(ids,k){let best=null;const n=ids.length;
+  const rec=(st,ch)=>{if(ch.length===k){const cn=ch.filter(i=>col.has(i)).length;const s=nAct(ch)+(cn>=3?4:0)-(k<=5?2*ch.filter(i=>CH[i].cost>=4).length:0)-(k===7?1.5*Math.max(0,ch.filter(i=>CH[i].cost>=4).length-2):0),c=costOf(ch);if(!best||s>best.s||(s===best.s&&c<best.c))best={ids:ch.slice(),s,c};return;}
+    for(let i=st;i<n;i++){ch.push(ids[i]);rec(i+1,ch);ch.pop();}};rec(0,[]);return best;}
+function drawSteps(){const p=picks[cur],F=p.ids;
+  const s8=F.length===9?bestSub(F,8):{ids:F,s:nAct(F)};const s7=bestSub(s8.ids,7),s5=bestSub(s7.ids,5);
+  const plan=[{w:'2~3단계',s:'4~6레벨, 골드 모으기',ids:s5.ids,t:'콜라보 3명을 최대한 빨리 올려 콜라보를 켜요. 콜라보가 켜진 채로 싸울 때마다 소나 해금(콜라보 챔피언 영감 20번)이 쌓여요. 이자도 챙겨요.'},
+    {w:'4-1',s:'7레벨',ids:s7.ids,t:'7명으로 늘려요. 콜라보는 계속 켜 둬요.'},
+    {w:'5-1',s:'8레벨',ids:s8.ids,t:'8명으로 늘려요. 남은 1명은 보이면 사서 대기석에 들고 있어요.'}];
+  plan.push({w:'9레벨',s:'PvE 라운드 추천',ids:F,subs:true,t:'9명이 되면 9개가 켜져 스미치가 해금돼요. 8명만 있어도 괜찮으면 8명으로 가도 돼요. 다른 유닛을 골라서 9명을 채울 수도 있어요. 다음 상점에 스미치가 나오니 7골드 이상 남겨 두세요. 소나도 이때쯤 열려 있으면 좋아요.'});
+  const out=F.filter(i=>!col.has(i)&&!(p.noItem&&(i==='Annie'||i==='Malzahar'))).sort((a,b)=>(CH[a].cost+(BONUS[a]||0))-(CH[b].cost+(BONUS[b]||0)))[0]||F[0];
+  plan.push({w:'10레벨',s:'마무리',ids:F.filter(i=>i!==out).concat(['Smeech','Sona']),t:`10레벨을 찍고 ${CH[out].name} 자리에 스미치와 소나를 넣어요(10명). 소나도 콜라보라 콜라보가 한 명 더 늘어요. 소나가 아직 안 열렸으면 ${CH[out].name} 자리를 그대로 두세요.`,done:true});
+  let prev=[];$('steps').innerHTML=plan.filter(s=>s.w==='9레벨').map((st,k)=>{const nxt=plan[k+1];const hold=nxt?nxt.ids.filter(i=>!st.ids.includes(i)&&i!=='Smeech'&&i!=='Sona'):[];
+    const srt=a=>a.slice().sort((x,y)=>CH[x].cost-CH[y].cost||CH[x].name.localeCompare(CH[y].name,'ko'));
+    const us=srt(st.ids).map(id=>unit(CH[id],prev.includes(id)?'':'new',(col.has(id)||id==='Sona')?'콜라보':CH[id].locked?'해금':'',(col.has(id)||id==='Sona')?'co':'lk')).join('')
+      +(k>=1?srt(hold).map(id=>unit(CH[id],'hold','대기','hd')).join(''):'');
+    const a=active(st.ids).sort((x,y)=>y.n-x.n),n=a.length;prev=st.ids;const need=st.ids.concat(k>=1?hold:[]).filter(i=>i!=='Smeech'&&i!=='Sona'),have=need.filter(i=>owned.has(i)).length;
+    return `<div class="card step"><div class="when">${st.w}<small>${st.s}</small><small class="ownc">보유 ${have} / ${need.length}</small></div><div><div class="units">${us}</div><div class="note">${st.t}</div>
+    ${st.done?'<span class="cnt full">스미치 해금 완료 · 10명</span>':`<div class="meter">${Array.from({length:9},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><span class="cnt ${n>=9?'full':''}">일반 특성 ${n} / 9</span>`}
+    <div class="tr">${st.done?'':a.map(x=>`<span class="${x.t==='Collab'?'co':''}">${D.traits[x.t].name}<em>${x.n}</em></span>`).join('')}</div>${st.done?'':stepSubs(st.ids)}${st.subs?itemHtml(F):''}${st.done?itemHtml(st.ids):''}</div></div>`;}).join('');}
+/* 못 구한 유닛 대신 넣어도 9개(콜라보 3명 이상)가 유지되는 유닛 */
+/* 이 단계에서 아직 없는 유닛마다, 대신 넣어도 이 단계의 특성 수와 콜라보 수가 유지되는 유닛 */
+function stepSubs(ids){const base=ids.filter(i=>i!=='Smeech'&&i!=='Sona');const miss=base.filter(i=>!owned.has(i));
+  if(!miss.length)return `<div class="note" style="color:var(--ok);margin-top:6px">✓ 이 단계 유닛을 다 갖췄어요</div>`;
+  const tgt=nAct(ids),need=Math.min(3,ids.filter(i=>col.has(i)||i==='Sona').length);
+  const rows=miss.map(u=>{const rest=ids.filter(i=>i!==u);const subs=curPool.filter(x=>!ids.includes(x)).map(x=>({x,b:rest.concat([x])})).filter(o=>nAct(o.b)>=tgt&&o.b.filter(i=>col.has(i)||i==='Sona').length>=need).sort((p,q)=>power(q.b)-power(p.b)).slice(0,4).map(o=>CH[o.x].name);
+    return `<tr><td>${CH[u].name}</td><td>${subs.length?subs.join(' · '):'<span style="color:var(--pink)">대신할 유닛 없음 (꼭 구해야 함)</span>'}</td></tr>`;}).join('');
+  return `<details open style="margin-top:8px"><summary class="note" style="cursor:pointer;color:var(--acc)">아직 없는 ${miss.length}명 · 못 구하면 대신 쓸 유닛 (특성 ${tgt}개 유지)</summary><table class="subs">${rows}</table></details>`;}
+function subsHtml(F){const rows=F.slice().sort((a,b)=>CH[a].cost-CH[b].cost).map(u=>{const rest=F.filter(i=>i!==u);
+  const subs=curPool.filter(x=>!F.includes(x)).map(x=>({x,b:rest.concat([x])})).filter(o=>nAct(o.b)>=9&&o.b.filter(i=>col.has(i)).length>=3).sort((p,q)=>power(q.b)-power(p.b)).slice(0,4).map(o=>CH[o.x].name);
+  return `<tr><td>${CH[u].name}</td><td>${subs.length?subs.join(' · '):'<span style="color:var(--pink)">대신할 유닛 없음 (꼭 구해야 함)</span>'}</td></tr>`;}).join('');
+  return `<details open style="margin-top:10px"><summary class="note" style="cursor:pointer;color:var(--acc)">못 구한 유닛이 있으면? 대신 넣어도 9개가 유지되는 유닛</summary><table class="subs">${rows}</table></details>`;}
+drawPicker();
+document.querySelectorAll('.emb').forEach(sel=>{sel.innerHTML='<option value="">상징 없음</option>'+D.emblems.map(([t,r])=>`<option value="${t}">${D.traits[t].name} 상징 (${r})</option>`).join('');
+  sel.onchange=()=>{emb=[...document.querySelectorAll('.emb')].map(x=>x.value).filter(Boolean);};});
+function toggleOwn(e){const u=e.target.closest('[data-own]');if(!u)return;const id=u.dataset.own;if(id==='Smeech'||id==='Sona')return;rpList=null;owned.has(id)?owned.delete(id):owned.add(id);
+  localStorage.setItem('smeechOwned',JSON.stringify([...owned]));if(picks.length)drawSteps();clearTimeout(window.__ct);window.__ct=setTimeout(countOwnDecks,400);document.querySelectorAll('#finA [data-own],#finB [data-own]').forEach(x=>x.classList.toggle('own',owned.has(x.dataset.own)));}
+$('steps').addEventListener('click',toggleOwn);$('finA').addEventListener('click',toggleOwn);$('finB').addEventListener('click',toggleOwn);
+/* 지금 체크한 유닛을 고정했을 때, 스미치 해금(일반 특성 9개 + 콜라보 3명 이상)이 되는 후보 덱이 몇 개인지 */
+function countOwnDecks(){if(!curPool.length)return;const fixed=[...owned].filter(i=>curPool.includes(i)&&i!=='Smeech'&&i!=='Sona').slice(0,8);
+  const n=search(9,owned.has('Xayah')?gfPool(curPool):curPool,rng(31337),fixed).filter(x=>x.colN>=3&&nAct(x.ids)>=9&&gfOk(x)).length;
+  $('replanMsg').textContent=fixed.length?`가진 유닛 ${fixed.length}명 기준 해금 가능한 후보 덱 ${n}개를 찾았어요.`:'가진 유닛을 체크하면 해금 가능한 후보 덱 수가 떠요.';}
+/* 1번 항목 "내 덱" 모드: 고른 유닛을 보유로 보고, 콜라보를 세지 않고 9특성이 되는 덱을 찾는다 */
+$('modeBtn').onclick = () => {
+  mode = mode === 'collab' ? 'mine' : 'collab';
+  if (mode === 'mine') { owned.clear(); localStorage.removeItem('smeechOwned'); }
+  $('modeBtn').textContent = mode === 'collab' ? '콜라보 없이: 꺼짐' : '콜라보 없이: 켜짐';
+  $('modeBtn').classList.toggle('main', mode === 'mine');
+  $('pickHint').textContent = mode === 'collab' ? '' : '지금 가진 유닛을 고르고 조합 찾기를 누르세요.';
+  $('deckNote').textContent = '';
+  drawPicker();
+};
+function deckFind() {
+  const note = t => { $('deckNote').innerHTML = t; };
+  const pool = D.champs.filter(c => (c.cost <= 4 || $('five').checked) && (!c.locked || $('lock').checked)).map(c => c.id);
+  const fixed = [...owned].filter(i => pool.includes(i)).slice(0, 8);
+  if (!fixed.length) { note('위 초상화에서 지금 가진 유닛을 먼저 골라 주세요.'); return; }
+  const saved = col; let found;
+  try { col = new Set(); found = search(9, owned.has('Xayah') ? gfPool(pool) : pool, rng(31337), fixed).filter(x => nAct(x.ids) >= 9 && gfOk(x)); } finally { col = saved; }
+  if (!found.length) { note('가진 유닛 기준으로 콜라보 없이 9특성이 되는 덱을 못 찾았어요.'); return; }
+  const rows = found.map(x => ({ ids: x.ids, miss: x.ids.filter(i => !owned.has(i)), p: x.p }))
+    .sort((p, q) => p.miss.length - q.miss.length || q.p - p.p).slice(0, 3);
+  note('가진 유닛 ' + fixed.length + '명 기준으로 콜라보 없이 9특성이 되는 덱 ' + found.length + '개를 찾았어요. 새로 구할 유닛이 적은 순서예요.<br>' +
+    rows.map((r, k) => (k + 1) + '. 새로 구할 ' + r.miss.length + '명: ' + (r.miss.map(i => CH[i].name).join(', ') || '없음') + ' (덱: ' + r.ids.map(i => CH[i].name).join(', ') + ')').join('<br>'));
+}
+/* 가진 유닛으로 다시 짜기: 후보 덱 목록(체크 수 옆 'N개'와 같은 목록)을 한 번 만들고, 누를 때마다 다음 4개, 끝나면 처음으로 돌아감 */
+$('replan').onclick=()=>{clearTimeout(window.__ct);const msg=t=>{$('replanMsg').textContent=t;};
+  if(!curPool.length){msg('먼저 위에서 "조합 찾기"를 눌러 주세요.');return;}
+  const fixed=[...owned].filter(i=>gfPool(curPool).includes(i)&&i!=='Smeech'&&i!=='Sona').slice(0,8);
+  if(!fixed.length){msg('보유 체크된 유닛이 없어요. 아래 빌드업에서 가진 유닛 초상화를 먼저 눌러 ✓ 보유로 표시하세요.');return;}
+  if(!rpList){const hi=ids=>ids.filter(i=>!owned.has(i)&&CH[i].cost>=4).length;
+    rpList=search(9,owned.has('Xayah')?gfPool(curPool):curPool,rng(31337),fixed).filter(x=>x.colN>=3&&nAct(x.ids)>=9&&gfOk(x));
+    rpList.forEach(x=>{x.q=x.p-0.5*hi(x.ids);});rpList.sort((p,q)=>q.q-p.q);rpIdx=0;}
+  if(!rpList.length){msg('가진 유닛만으로는 9개를 켜는 조합을 못 찾았어요. 못 구한 유닛 중 "꼭 구해야 함"으로 뜬 것을 먼저 노리세요.');return;}
+  const n=rpList.length,k=Math.min(4,n),start=rpIdx%n;
+  picks=Array.from({length:k},(_,j)=>rpList[(start+j)%n]);rpIdx=(start+k)%n;
+  picks.forEach(p=>{p.colOn=active(p.ids).some(x=>x.t==='Collab');});
+  cur=0;drawOpts();drawSteps();
+  const nums=Array.from({length:k},(_,j)=>(start+j)%n+1).join(', ');
+  const t=`가진 유닛 ${fixed.length}명(${fixed.map(i=>CH[i].name).join(', ')})을 고정한 후보 덱 ${n}개 중 ${nums}번째예요. 다시 누르면 다음 덱, 끝까지 가면 처음부터 다시 돌아요.`;
+  msg(t);$('ownNote').textContent=t;
+  $('ownNote').scrollIntoView({behavior:'smooth',block:'center'});};
+$('ownClr').onclick=()=>{owned.clear();localStorage.removeItem('smeechOwned');if(picks.length)drawSteps();document.querySelectorAll('#finA .own,#finB .own').forEach(x=>x.classList.remove('own'));};
+/* 최종 덱: 고정 유닛 + 나머지를 힘 점수 + 특성 수 + 콜라보 유지로 고름 */
+function finSearch(size,fixed,pool,R){const out=new Map();const fv=ids=>{const all=fixed.concat(ids);const cn=all.filter(i=>col.has(i)||i==='Sona').length;
+    return ids.reduce((t,i)=>t+CH[i].cost+(BONUS[i]||0),0)+6*nAct(all);};const k=size-fixed.length;
+  for(let rep=0;rep<400;rep++){let b=[];const ci=pool.filter(i=>col.has(i)).sort(()=>R()-.5);for(const x of ci.slice(0,rep%2?3:5))if(b.length<k)b.push(x);
+    while(b.length<k){const x=pool[R()*pool.length|0];if(!b.includes(x))b.push(x);}let v=fv(b);
+    for(let it=0;it<500;it++){const i=R()*k|0,x=pool[R()*pool.length|0];if(b.includes(x))continue;const nb=b.slice();nb[i]=x;const nv=fv(nb);if(nv>=v){b=nb;v=nv;}}
+    const key=b.slice().sort().join(',');if(!out.has(key))out.set(key,{ids:fixed.concat(b),v});}
+  return pickDiverse([...out.values()].sort((a,b)=>b.v-a.v),3,'v',6);}
+function finCard(f,i){const ids=f.ids.slice().sort((a,b)=>CH[a].cost-CH[b].cost||CH[a].name.localeCompare(CH[b].name,'ko'));const a=active(f.ids).sort((x,y)=>y.n-x.n);
+  return `<div class="card"><b>${i===0?'가장 센 덱':'대안 '+i}</b> <span class="note">· 특성 ${a.length}개</span><div class="units" style="margin-top:8px">${ids.map(id=>unit(CH[id],'',(col.has(id)||id==='Sona')?'콜라보':'',(col.has(id)||id==='Sona')?'co':'lk')).join('')}</div>
+  <div class="tr">${a.map(x=>`<span class="${x.t==='Collab'?'co':''}">${D.traits[x.t].name}<em>${x.n}</em></span>`).join('')}</div>${itemHtml(f.ids)}</div>`;}
+function drawFinal(pool0){const R=rng(999);const pool=D.champs.filter(c=>c.cost>=4&&(!c.locked||$('lock').checked)).map(c=>c.id);$('finA').innerHTML=finSearch(10,['Smeech'],pool,R).map(finCard).join('');$('finB').innerHTML=finSearch(10,['Smeech','Sona'],pool,R).map(finCard).join('');}
+/* 템 순서: 메인 딜러 템 2개 → 탱커 1개 → 딜러 3번째 → 탱커 2번째 → 서브 딜러 1개 */
+const IT=D.items,RC=D.rec;const isTank=i=>(IT[i]||[]).slice(0,2).includes("Warmog's Armor");
+const WOUND={items:['Red Buff','Morellonomicon','Sunfire Cape'],units:['Annie','Twisted Fate']},SHRED={items:['Void Staff','Ionic Spark'],units:['Malzahar']},SUNDER={items:['Last Whisper','Evenshroud'],units:[]};
+function itemPlan(ids){const u=ids.filter(i=>IT[i]&&i!=='Sona');const key=i=>CH[i].cost*2+(BONUS[i]||0);
+  const car=u.filter(i=>!isTank(i)).sort((a,b)=>key(b)-key(a)),tan=u.filter(isTank).sort((a,b)=>key(b)-key(a));
+  const c1=car[0],c2=car[1],t1=tan[0];const seq=[];const add=(who,k)=>{if(who&&IT[who][k])seq.push({who,it:IT[who][k]});};
+  add(c1,0);add(c1,1);add(t1,0);add(c1,2);add(t1,1);add(c2,0);return {c1,c2,t1,seq};}
+function cover(ids,seq,E){const its=seq.map(x=>x.it);const u=E.units.find(i=>ids.includes(i));const it=E.items.find(x=>its.includes(x));return u?CH[u].name+' 스킬':it?RC[it].ko:'';}
+function itemHtml(ids){const P=itemPlan(ids);if(!P.seq.length)return '';const tally={};P.seq.forEach(x=>RC[x.it].from.forEach(c=>tally[c]=(tally[c]||0)+1));
+  const cv=[['치유 감소',WOUND,'탱커 태양불꽃 망토 / 딜러 붉은 덩굴정령·모렐로노미콘'],['마법 저항 깎기',SHRED,'탱커 이온 충격기 / 딜러 공허의 지팡이'],['방어력 깎기',SUNDER,'탱커 저녁갑주 / 딜러 최후의 속삭임']].map(([n,E,alt])=>{const c=cover(ids,P.seq,E);return `<span class="pill" style="${c?'border-color:var(--ok)':'border-color:var(--pink)'}">${n} ${c?'✓ '+c:'✗ → '+alt}</span>`;}).join('');
+  return `<details open style="margin-top:10px"><summary class="note" style="cursor:pointer;color:var(--acc)">템 순서 (메인 딜러 ${P.c1?CH[P.c1].name:'-'}${P.t1?' · 탱커 '+CH[P.t1].name:''})</summary>
+  <ol class="itl">${P.seq.map(x=>`<li><b>${RC[x.it].ko}</b> → ${CH[x.who].name} <span class="note">(${RC[x.it].from.join(' + ')})</span></li>`).join('')}</ol>
+  <div class="note" style="margin:4px 0">필요한 재료: ${Object.entries(tally).sort((a,b)=>b[1]-a[1]).map(([c,n])=>c+' '+n+'개').join(' · ')}</div><div>${cv}</div></details>`;}
+window.__t={item:itemHtml,plan:itemPlan,fin:()=>[...document.querySelectorAll('#finA .card,#finB .card')].map(c=>[...c.querySelectorAll('.u')].map(u=>u.textContent.replace(/콜라보|해금/g,'').trim().split(/(?=[가-힣])/)[0])),active,nAct,CH,setCol:a=>{col=new Set(a)},picks:()=>picks};
+</script></body></html>

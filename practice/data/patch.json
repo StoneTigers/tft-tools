@@ -1,0 +1,4699 @@
+{
+ "meta": {
+  "set": "세트 19 프리즘 투어 (Prismatic Tour)",
+  "patch": "19.2",
+  "updated": "2026-12-17",
+  "nextPatch": "19.3 (2027년, 날짜 미정)",
+  "sources": [
+   "https://seemeta.com/en/tft/set-19/patch-notes",
+   "https://tft.ninja/sets/19/units",
+   "https://op.gg/tft/meta-trends/comps",
+   "https://www.pivottft.com/set-19/",
+   "https://esports.gg/news/teamfight-tactics/teamfight-tactics-set-19-patch-notes-now-live-tft-patch-19-1-details/",
+   "https://www.esportstales.com/teamfight-tactics/champion-pool-size-and-draw-chances",
+   "https://op.gg/tft/set/19",
+   "https://www.metasrc.com/ar/tft/traits",
+   "https://www.pivottft.com/set-19/items/ (39 recipes)",
+   "https://www.metasrc.com/tft/items (component stats, effects)",
+   "https://seemeta.com/ko/tft/set-19/items (Korean names)",
+   "https://seemeta.com/en/tft/set-19/augments",
+   "https://www.metasrc.com/news/article-tft-set-19-prismatic-tour-preview",
+   "https://metabot.gg/en/TFT/guides/tft-augments-explained-silver-gold-prismatic",
+   "https://mobalytics.gg/tft/set19/augments?tier=3",
+   "https://esports.gg/news/teamfight-tactics/tft-patch-19-2-notes-last-major-patch-in-2026/",
+   "https://tftanalytics.com/en/patch-notes"
+  ],
+  "unsure": [
+   "레벨별 상점 확률",
+   "챔피언 1종당 장수",
+   "레벨업 경험치(7→8 제외)",
+   "연승·연패 골드",
+   "체력 피해 공식",
+   "특성 단계 일부(단일 특성, K/DA)",
+   "근접/원거리 구분(직업 기준 추정)",
+   "아이템 효과(역할별 점수로 단순화)",
+   "아이템 드롭 개수",
+   "증강 등급 출현 규칙과 효과 수치(단순화)",
+   "앞/뒷줄은 seemeta.com 세트19 사거리로 확인. 사거리 2인 그레이브즈·블라디미르·그웬은 사용자 결정으로 3번째 줄(C줄)에 둠(mid). 일부 사거리는 요약본에서 읽음.",
+   "19.2 덱 평균 등수: 공개 자료가 아직 19.1 표본 위주이고 출처끼리 숫자가 달라(예: 잭스 4.12/4.22/4.34) 덱 목표 등수는 19.1 값 유지",
+   "19.2 챔피언·특성·아이템 수치 변경(예: 애쉬·그레이브즈 적중 효과 하향, 아케인 상향)은 연습기 전투 계산에 개별 반영 안 됨"
+  ],
+  "note": "덱 목록과 평균 등수는 op.gg 플래티넘 이상 기준. 확인 못 한 수치는 기존 규칙으로 채웠어요.",
+  "gamesSource": "op.gg meta-trends/comps 판 수(Games), 19.1c 플래티넘 이상, 2026-12-11 확인. 상황 추천기에서 상대 덱을 뽑는 비율(픽률)로 씀"
+ },
+ "shopOdds": {
+  "2": [
+   100,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3": [
+   75,
+   25,
+   0,
+   0,
+   0
+  ],
+  "4": [
+   55,
+   30,
+   15,
+   0,
+   0
+  ],
+  "5": [
+   45,
+   33,
+   20,
+   2,
+   0
+  ],
+  "6": [
+   30,
+   40,
+   25,
+   5,
+   0
+  ],
+  "7": [
+   16,
+   30,
+   43,
+   10,
+   1
+  ],
+  "8": [
+   15,
+   20,
+   32,
+   30,
+   3
+  ],
+  "9": [
+   10,
+   17,
+   25,
+   33,
+   15
+  ],
+  "10": [
+   5,
+   10,
+   20,
+   40,
+   25
+  ]
+ },
+ "poolSize": {
+  "1": 30,
+  "2": 25,
+  "3": 18,
+  "4": 10,
+  "5": 9
+ },
+ "xpToLevel": {
+  "3": 6,
+  "4": 10,
+  "5": 20,
+  "6": 36,
+  "7": 60,
+  "8": 80,
+  "9": 100
+ },
+ "economy": {
+  "baseIncome": 5,
+  "interestPer": 10,
+  "interestMax": 5,
+  "streakGold": [
+   [
+    2,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    6,
+    3
+   ]
+  ],
+  "pvpWinGold": 1,
+  "rerollCost": 2,
+  "xpCost": 4,
+  "xpPerBuy": 4,
+  "passiveXp": 2,
+  "benchSize": 9,
+  "maxLevel": 10,
+  "shopSlots": 5
+ },
+ "rounds": {
+  "stages": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "pattern": [
+   "pvp",
+   "pvp",
+   "pvp",
+   "carousel",
+   "pvp",
+   "pvp",
+   "pve"
+  ]
+ },
+ "damage": {
+  "stage": {
+   "2": 2,
+   "3": 5,
+   "4": 8,
+   "5": 10,
+   "6": 12,
+   "7": 17
+  },
+  "perUnit": 1.5
+ },
+ "pveGold": {
+  "2": 3,
+  "3": 4,
+  "4": 5,
+  "5": 6,
+  "6": 6,
+  "7": 6
+ },
+ "carousel": {
+  "2": [
+   1,
+   3
+  ],
+  "3": [
+   2,
+   4
+  ],
+  "4": [
+   3,
+   4
+  ],
+  "5": [
+   3,
+   5
+  ],
+  "6": [
+   4,
+   5
+  ],
+  "7": [
+   4,
+   5
+  ]
+ },
+ "start": {
+  "level": 3,
+  "xp": 2,
+  "gold": 6,
+  "hp": 100,
+  "unitCosts": [
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ "balance": {
+  "costPower": {
+   "1": 1,
+   "2": 1.6,
+   "3": 2.4,
+   "4": 3.4,
+   "5": 4.6
+  },
+  "starMult": {
+   "1": [
+    1,
+    1.8,
+    5
+   ],
+   "2": [
+    1,
+    1.8,
+    3.8
+   ],
+   "3": [
+    1,
+    1.8,
+    2.9
+   ],
+   "4": [
+    1,
+    2,
+    5.5
+   ],
+   "5": [
+    1,
+    2,
+    7
+   ]
+  },
+  "synergyMax": 0.2,
+  "coreBias": 2,
+  "combatSpread": 0.18,
+  "survivorScale": 2.5,
+  "traitStep": 0.1,
+  "badSpot": {
+   "backInFront": 0.7,
+   "frontInBack": 0.8
+  },
+  "item": {
+   "component": 0.08,
+   "match": 0.35,
+   "other": 0.18,
+   "utility": 0.22
+  },
+  "cornerCarry": 1.06
+ },
+ "styles": {
+  "reroll1": {
+   "name": "1코 리롤",
+   "levels": [
+    [
+     "2-1",
+     4
+    ],
+    [
+     "2-5",
+     5
+    ],
+    [
+     "4-2",
+     7
+    ],
+    [
+     "4-5",
+     8
+    ],
+    [
+     "5-5",
+     9
+    ]
+   ],
+   "rollDowns": [
+    [
+     "3-1",
+     20
+    ]
+   ],
+   "slowRoll": {
+    "level": 5,
+    "from": "3-1",
+    "above": 50,
+    "maxCost": 1
+   },
+   "panicHp": 35
+  },
+  "reroll2": {
+   "name": "2코 리롤",
+   "levels": [
+    [
+     "2-1",
+     4
+    ],
+    [
+     "2-5",
+     5
+    ],
+    [
+     "3-2",
+     6
+    ],
+    [
+     "4-3",
+     8
+    ],
+    [
+     "5-5",
+     9
+    ]
+   ],
+   "rollDowns": [
+    [
+     "3-2",
+     20
+    ]
+   ],
+   "slowRoll": {
+    "level": 6,
+    "from": "3-2",
+    "above": 50,
+    "maxCost": 2
+   },
+   "panicHp": 35
+  },
+  "reroll3": {
+   "name": "3코 리롤",
+   "levels": [
+    [
+     "2-1",
+     4
+    ],
+    [
+     "2-5",
+     5
+    ],
+    [
+     "3-2",
+     6
+    ],
+    [
+     "3-5",
+     7
+    ],
+    [
+     "5-1",
+     8
+    ],
+    [
+     "6-1",
+     9
+    ]
+   ],
+   "rollDowns": [
+    [
+     "3-5",
+     20
+    ]
+   ],
+   "slowRoll": {
+    "level": 7,
+    "from": "3-5",
+    "above": 50,
+    "maxCost": 3
+   },
+   "panicHp": 35
+  },
+  "fast8": {
+   "name": "8레벨 운영",
+   "levels": [
+    [
+     "2-1",
+     4
+    ],
+    [
+     "2-5",
+     5
+    ],
+    [
+     "3-2",
+     6
+    ],
+    [
+     "4-1",
+     7
+    ],
+    [
+     "4-2",
+     8
+    ],
+    [
+     "5-1",
+     9
+    ]
+   ],
+   "rollDowns": [
+    [
+     "4-2",
+     10
+    ],
+    [
+     "5-1",
+     10
+    ]
+   ],
+   "slowRoll": null,
+   "panicHp": 30
+  },
+  "fast9": {
+   "name": "빠른 9레벨",
+   "levels": [
+    [
+     "2-1",
+     4
+    ],
+    [
+     "2-5",
+     5
+    ],
+    [
+     "3-2",
+     6
+    ],
+    [
+     "3-5",
+     7
+    ],
+    [
+     "4-1",
+     8
+    ],
+    [
+     "4-5",
+     9
+    ]
+   ],
+   "rollDowns": [
+    [
+     "4-5",
+     0
+    ]
+   ],
+   "slowRoll": null,
+   "panicHp": 30
+  }
+ },
+ "champions": [
+  {
+   "id": "Elise",
+   "name": "엘리스",
+   "cost": 1,
+   "traits": [
+    "Ionic Spark",
+    "Frontman"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Gnar",
+   "name": "나르",
+   "cost": 1,
+   "traits": [
+    "Pentakill",
+    "Trickshot"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Katarina",
+   "name": "카타리나",
+   "cost": 1,
+   "traits": [
+    "Classical",
+    "Slayer"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Kayn",
+   "name": "케인",
+   "cost": 1,
+   "traits": [
+    "Heartsteel",
+    "Slayer"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Kennen",
+   "name": "케넨",
+   "cost": 1,
+   "traits": [
+    "True Damage",
+    "Bodyguard"
+   ],
+   "role": "front",
+   "range": 1
+  },
+  {
+   "id": "Kobuko",
+   "name": "코부코",
+   "cost": 1,
+   "traits": [
+    "Hyperpop",
+    "Frontman"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Lillia",
+   "name": "릴리아",
+   "cost": 1,
+   "traits": [
+    "K/DA",
+    "Bodyguard"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Neeko",
+   "name": "니코",
+   "cost": 1,
+   "traits": [
+    "K/DA",
+    "Encore",
+    "Prodigy"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Olaf",
+   "name": "올라프",
+   "cost": 1,
+   "traits": [
+    "Pentakill",
+    "Rock",
+    "Juggernaut"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Sett",
+   "name": "세트",
+   "cost": 1,
+   "traits": [
+    "Heartsteel",
+    "Frontman"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Taric",
+   "name": "타릭",
+   "cost": 1,
+   "traits": [
+    "Beach Pop",
+    "Juggernaut"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Varus",
+   "name": "바루스",
+   "cost": 1,
+   "traits": [
+    "Rock",
+    "Encore"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Yunara",
+   "name": "유나라",
+   "cost": 1,
+   "traits": [
+    "Ionic Spark",
+    "Swiftstriker"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Ziggs",
+   "name": "직스",
+   "cost": 1,
+   "traits": [
+    "Hyperpop",
+    "Arcanist",
+    "Swiftstriker"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Zoe",
+   "name": "조이",
+   "cost": 1,
+   "traits": [
+    "Beach Pop",
+    "Arcanist"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Annie",
+   "name": "애니",
+   "cost": 2,
+   "traits": [
+    "Ionic Spark",
+    "Arcanist",
+    "Juggernaut"
+   ],
+   "role": "front",
+   "range": 1
+  },
+  {
+   "id": "Ashe",
+   "name": "애쉬",
+   "cost": 2,
+   "traits": [
+    "Beach Pop",
+    "Swiftstriker"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Camille",
+   "name": "카밀",
+   "cost": 2,
+   "traits": [
+    "Rock",
+    "Slayer"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Ezreal",
+   "name": "이즈리얼",
+   "cost": 2,
+   "traits": [
+    "Heartsteel",
+    "Encore"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Gragas",
+   "name": "그라가스",
+   "cost": 2,
+   "traits": [
+    "K/DA",
+    "Juggernaut"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Illaoi",
+   "name": "일라오이",
+   "cost": 2,
+   "traits": [
+    "Illbeats",
+    "Frontman"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Jax",
+   "name": "잭스",
+   "cost": 2,
+   "traits": [
+    "EDM",
+    "Bodyguard",
+    "Swiftstriker"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Karthus",
+   "name": "카서스",
+   "cost": 2,
+   "traits": [
+    "Pentakill",
+    "Arcanist"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Lucian",
+   "name": "루시안",
+   "cost": 2,
+   "traits": [
+    "Jazz",
+    "Hitmaker",
+    "Encore"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Lulu",
+   "name": "룰루",
+   "cost": 2,
+   "traits": [
+    "Hyperpop",
+    "Choreographer"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Lux",
+   "name": "럭스",
+   "cost": 2,
+   "traits": [
+    "Ionic Spark",
+    "Prodigy"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Nasus",
+   "name": "나서스",
+   "cost": 2,
+   "traits": [
+    "Classical",
+    "Bodyguard"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Qiyana",
+   "name": "키아나",
+   "cost": 2,
+   "traits": [
+    "True Damage",
+    "Renegade"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Renata Glasc",
+   "name": "레나타 글라스크",
+   "cost": 2,
+   "traits": [
+    "Classical",
+    "Choreographer"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Renekton",
+   "name": "레넥톤",
+   "cost": 2,
+   "traits": [
+    "Beach Pop",
+    "Frontman"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Samira",
+   "name": "사미라",
+   "cost": 2,
+   "traits": [
+    "Classical",
+    "Renegade",
+    "Trickshot"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Seraphine",
+   "name": "세라핀",
+   "cost": 2,
+   "traits": [
+    "Indie"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Tristana",
+   "name": "트리스타나",
+   "cost": 2,
+   "traits": [
+    "Hyperpop",
+    "Hitmaker"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Amumu",
+   "name": "아무무",
+   "cost": 3,
+   "traits": [
+    "Emo"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Bard",
+   "name": "바드",
+   "cost": 3,
+   "traits": [
+    "Jazz",
+    "Swiftstriker"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Braum",
+   "name": "브라움",
+   "cost": 3,
+   "traits": [
+    "Illbeats",
+    "Juggernaut"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Briar",
+   "name": "브라이어",
+   "cost": 3,
+   "traits": [
+    "Ionic Spark",
+    "Slayer"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Draven",
+   "name": "드레이븐",
+   "cost": 3,
+   "traits": [
+    "Illbeats",
+    "Trickshot"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Ekko",
+   "name": "에코",
+   "cost": 3,
+   "traits": [
+    "True Damage",
+    "Juggernaut",
+    "Prodigy"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Evelynn",
+   "name": "이블린",
+   "cost": 3,
+   "traits": [
+    "K/DA",
+    "Renegade"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Galio",
+   "name": "갈리오",
+   "cost": 3,
+   "traits": [
+    "Jazz",
+    "Frontman"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "K'Sante",
+   "name": "크산테",
+   "cost": 3,
+   "traits": [
+    "Heartsteel",
+    "Bodyguard"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Kai'Sa",
+   "name": "카이사",
+   "cost": 3,
+   "traits": [
+    "K/DA",
+    "Trickshot"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Malzahar",
+   "name": "말자하",
+   "cost": 3,
+   "traits": [
+    "Composer",
+    "Prodigy"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Senna",
+   "name": "세나",
+   "cost": 3,
+   "traits": [
+    "True Damage",
+    "Hitmaker"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Swain",
+   "name": "스웨인",
+   "cost": 3,
+   "traits": [
+    "Rock",
+    "Arcanist",
+    "Frontman"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Syndra",
+   "name": "신드라",
+   "cost": 3,
+   "traits": [
+    "Beach Pop",
+    "Choreographer"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Tibbers",
+   "name": "티버",
+   "cost": 3,
+   "traits": [
+    "Ionic Spark",
+    "Bodyguard"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Viego",
+   "name": "비에고",
+   "cost": 3,
+   "traits": [
+    "Pentakill",
+    "Choreographer",
+    "Slayer"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Ahri",
+   "name": "아리",
+   "cost": 4,
+   "traits": [
+    "K/DA",
+    "Choreographer"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Alistar",
+   "name": "알리스타",
+   "cost": 4,
+   "traits": [
+    "Country"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Alune",
+   "name": "알룬",
+   "cost": 4,
+   "traits": [
+    "Heartsteel",
+    "Manager",
+    "Prodigy"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Aurora",
+   "name": "오로라",
+   "cost": 4,
+   "traits": [
+    "Ionic Spark",
+    "Renegade"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Garen",
+   "name": "가렌",
+   "cost": 4,
+   "traits": [
+    "Synthwave",
+    "Choreographer"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Graves",
+   "name": "그레이브즈",
+   "cost": 4,
+   "traits": [
+    "Beach Pop",
+    "Renegade"
+   ],
+   "role": "mid",
+   "range": 2
+  },
+  {
+   "id": "Jhin",
+   "name": "진",
+   "cost": 4,
+   "traits": [
+    "Classical",
+    "Encore"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Jinx",
+   "name": "징크스",
+   "cost": 4,
+   "traits": [
+    "Ionic Spark",
+    "Hitmaker"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Kayle",
+   "name": "케일",
+   "cost": 4,
+   "traits": [
+    "Pentakill",
+    "Swiftstriker"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Leona",
+   "name": "레오나",
+   "cost": 4,
+   "traits": [
+    "K/DA",
+    "Bodyguard",
+    "Manager"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Locke",
+   "name": "로크",
+   "cost": 4,
+   "traits": [
+    "Rock",
+    "Swiftstriker"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Mel",
+   "name": "멜",
+   "cost": 4,
+   "traits": [
+    "R&B",
+    "Arcanist"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Shyvana",
+   "name": "쉬바나",
+   "cost": 4,
+   "traits": [
+    "Ionic Spark",
+    "Frontman"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Thresh",
+   "name": "쓰레쉬",
+   "cost": 4,
+   "traits": [
+    "Classical",
+    "Frontman"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Vayne",
+   "name": "베인",
+   "cost": 4,
+   "traits": [
+    "Rock",
+    "Trickshot"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Wukong",
+   "name": "오공",
+   "cost": 4,
+   "traits": [
+    "Gu Feng"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Xayah",
+   "name": "자야",
+   "cost": 4,
+   "traits": [
+    "Gu Feng",
+    "Hitmaker"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Yasuo",
+   "name": "야스오",
+   "cost": 4,
+   "traits": [
+    "True Damage",
+    "Slayer"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Yone",
+   "name": "요네",
+   "cost": 4,
+   "traits": [
+    "Heartsteel",
+    "Slayer"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Yorick",
+   "name": "요릭",
+   "cost": 4,
+   "traits": [
+    "Pentakill",
+    "Juggernaut"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Yuumi",
+   "name": "유미",
+   "cost": 4,
+   "traits": [
+    "Illbeats",
+    "Encore"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Zac",
+   "name": "자크",
+   "cost": 4,
+   "traits": [
+    "Beach Pop",
+    "Juggernaut"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Akali (K/DA)",
+   "name": "아칼리(K/DA)",
+   "cost": 5,
+   "traits": [
+    "K/DA"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Akali (True Damage)",
+   "name": "아칼리(True Damage)",
+   "cost": 5,
+   "traits": [
+    "True Damage",
+    "Freestyle"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Aphelios",
+   "name": "아펠리오스",
+   "cost": 5,
+   "traits": [
+    "Heartsteel"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Dr. Mundo",
+   "name": "문도 박사",
+   "cost": 5,
+   "traits": [
+    "Record Mogul",
+    "Manager"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Gwen",
+   "name": "그웬",
+   "cost": 5,
+   "traits": [
+    "Ionic Spark",
+    "Melodic Heart"
+   ],
+   "role": "mid",
+   "range": 2
+  },
+  {
+   "id": "Janna",
+   "name": "잔나",
+   "cost": 5,
+   "traits": [
+    "Windblessed",
+    "Gu Feng",
+    "Prodigy"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Lee Sin",
+   "name": "리 신",
+   "cost": 5,
+   "traits": [
+    "Gu Feng"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Miss Fortune",
+   "name": "미스 포츈",
+   "cost": 5,
+   "traits": [
+    "8-Bit",
+    "Hitmaker"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Mordekaiser",
+   "name": "모데카이저",
+   "cost": 5,
+   "traits": [
+    "Pentakill"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Nidalee",
+   "name": "니달리",
+   "cost": 5,
+   "traits": [
+    "Mariachi",
+    "Choreographer"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Nunu & Willump",
+   "name": "누누와 윌럼프",
+   "cost": 5,
+   "traits": [
+    "Disco",
+    "Frontman"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Pyke",
+   "name": "파이크",
+   "cost": 5,
+   "traits": [
+    "Rock",
+    "Renegade"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Rell",
+   "name": "렐",
+   "cost": 5,
+   "traits": [
+    "R&B",
+    "Beat Master"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Taliyah",
+   "name": "탈리야",
+   "cost": 5,
+   "traits": [
+    "Beach Pop",
+    "Encore"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Teemo",
+   "name": "티모",
+   "cost": 5,
+   "traits": [
+    "Hyperpop",
+    "Hype Man"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Twisted Fate",
+   "name": "트위스티드 페이트",
+   "cost": 5,
+   "traits": [
+    "Tango",
+    "Trickshot"
+   ],
+   "role": "back"
+  },
+  {
+   "id": "Vi",
+   "name": "바이",
+   "cost": 5,
+   "traits": [
+    "EDM",
+    "Juggernaut"
+   ],
+   "role": "front"
+  },
+  {
+   "id": "Vladimir",
+   "name": "블라디미르",
+   "cost": 5,
+   "traits": [
+    "Classical",
+    "Arcanist"
+   ],
+   "role": "mid",
+   "range": 2
+  },
+  {
+   "id": "Zeri",
+   "name": "제리",
+   "cost": 5,
+   "traits": [
+    "Goth",
+    "Swiftstriker"
+   ],
+   "role": "back"
+  }
+ ],
+ "comps": [
+  {
+   "id": "c1",
+   "name": "Juggernaut 애쉬",
+   "style": "reroll2",
+   "core": [
+    "Ashe",
+    "Annie",
+    "Lulu",
+    "Taric"
+   ],
+   "tier": "S",
+   "avgPlace": 4.15,
+   "games": 55818
+  },
+  {
+   "id": "c2",
+   "name": "Classical 진",
+   "style": "fast8",
+   "core": [
+    "Jhin",
+    "Thresh",
+    "Vladimir",
+    "Mel"
+   ],
+   "tier": "S",
+   "avgPlace": 4.23,
+   "games": 263988
+  },
+  {
+   "id": "c3",
+   "name": "Swiftstriker 케일",
+   "style": "fast8",
+   "core": [
+    "Kayle",
+    "Yorick",
+    "Mel",
+    "Locke"
+   ],
+   "tier": "S",
+   "avgPlace": 4.25,
+   "games": 147162
+  },
+  {
+   "id": "c4",
+   "name": "Hyperpop 직스",
+   "style": "reroll1",
+   "core": [
+    "Ziggs",
+    "Kobuko",
+    "Seraphine",
+    "Teemo"
+   ],
+   "tier": "S",
+   "avgPlace": 4.29,
+   "games": 117800
+  },
+  {
+   "id": "c5",
+   "name": "Slayer 비에고",
+   "style": "reroll3",
+   "core": [
+    "Viego",
+    "Briar",
+    "Amumu",
+    "Yasuo"
+   ],
+   "tier": "A",
+   "avgPlace": 4.36,
+   "games": 45757
+  },
+  {
+   "id": "c6",
+   "name": "Renegade 키아나",
+   "style": "reroll2",
+   "core": [
+    "Qiyana",
+    "Gragas",
+    "Evelynn"
+   ],
+   "tier": "A",
+   "avgPlace": 4.4,
+   "games": 92232
+  },
+  {
+   "id": "c7",
+   "name": "Juggernaut 베인",
+   "style": "fast8",
+   "core": [
+    "Vayne",
+    "Graves",
+    "Zac"
+   ],
+   "tier": "A",
+   "avgPlace": 4.4,
+   "games": 231527
+  },
+  {
+   "id": "c8",
+   "name": "Bodyguard 잭스",
+   "style": "reroll2",
+   "core": [
+    "Jax",
+    "Seraphine",
+    "Nasus"
+   ],
+   "tier": "A",
+   "avgPlace": 4.42,
+   "games": 124719
+  },
+  {
+   "id": "c9",
+   "name": "Pentakill 케일",
+   "style": "fast8",
+   "core": [
+    "Kayle",
+    "Yorick",
+    "Mordekaiser"
+   ],
+   "tier": "A",
+   "avgPlace": 4.42,
+   "games": 66167
+  },
+  {
+   "id": "c10",
+   "name": "Jazz 징크스",
+   "style": "fast8",
+   "core": [
+    "Jinx",
+    "Shyvana",
+    "Mel"
+   ],
+   "tier": "A",
+   "avgPlace": 4.43,
+   "games": 78191
+  },
+  {
+   "id": "c11",
+   "name": "Juggernaut 드레이븐",
+   "style": "reroll3",
+   "core": [
+    "Draven",
+    "Kai'Sa",
+    "Braum"
+   ],
+   "tier": "A",
+   "avgPlace": 4.44,
+   "games": 13295
+  },
+  {
+   "id": "c12",
+   "name": "Choreographer 아리",
+   "style": "fast8",
+   "core": [
+    "Ahri",
+    "Garen",
+    "Alune"
+   ],
+   "tier": "A",
+   "avgPlace": 4.46,
+   "games": 217266
+  }
+ ],
+ "calib": {
+  "c1": 1.481,
+  "c2": 1.301,
+  "c3": 1.372,
+  "c4": 1.446,
+  "c5": 1.292,
+  "c6": 1.285,
+  "c7": 1.42,
+  "c8": 1.368,
+  "c9": 1.396,
+  "c10": 1.292,
+  "c11": 1.215,
+  "c12": 1.306
+ },
+ "traits": {
+  "8-Bit": {
+   "name": "8비트",
+   "breaks": [
+    1
+   ],
+   "en": "8-Bit"
+  },
+  "Arcanist": {
+   "name": "비전 마법사",
+   "breaks": [
+    2,
+    4,
+    6
+   ],
+   "en": "Arcanist"
+  },
+  "Beach Pop": {
+   "name": "비치 팝",
+   "breaks": [
+    3,
+    5,
+    7
+   ],
+   "en": "Beach Pop"
+  },
+  "Beat Master": {
+   "name": "비트의 대가",
+   "breaks": [
+    1
+   ],
+   "en": "Beat Master"
+  },
+  "Bodyguard": {
+   "name": "경호대",
+   "breaks": [
+    2,
+    4,
+    6
+   ],
+   "en": "Bodyguard"
+  },
+  "Choreographer": {
+   "name": "안무가",
+   "breaks": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "en": "Choreographer"
+  },
+  "Classical": {
+   "name": "클래식",
+   "breaks": [
+    2,
+    4,
+    6
+   ],
+   "en": "Classical"
+  },
+  "Composer": {
+   "name": "작곡가",
+   "breaks": [
+    1
+   ],
+   "en": "Composer"
+  },
+  "Country": {
+   "name": "컨트리",
+   "breaks": [
+    1
+   ],
+   "en": "Country"
+  },
+  "Disco": {
+   "name": "디스코",
+   "breaks": [
+    1
+   ],
+   "en": "Disco"
+  },
+  "EDM": {
+   "name": "EDM",
+   "breaks": [
+    2
+   ],
+   "en": "EDM"
+  },
+  "Emo": {
+   "name": "이모코어",
+   "breaks": [
+    1
+   ],
+   "en": "Emo"
+  },
+  "Encore": {
+   "name": "앙코르",
+   "breaks": [
+    2,
+    4
+   ],
+   "en": "Encore"
+  },
+  "Freestyle": {
+   "name": "프리스타일",
+   "breaks": [
+    1
+   ],
+   "en": "Freestyle"
+  },
+  "Frontman": {
+   "name": "프론트맨",
+   "breaks": [
+    2,
+    4,
+    6
+   ],
+   "en": "Frontman"
+  },
+  "Goth": {
+   "name": "고스족",
+   "breaks": [
+    1
+   ],
+   "en": "Goth"
+  },
+  "Gu Feng": {
+   "name": "고풍",
+   "breaks": [
+    2,
+    3,
+    4
+   ],
+   "en": "Gu Feng"
+  },
+  "Heartsteel": {
+   "name": "HEARTSTEEL",
+   "breaks": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "en": "Heartsteel"
+  },
+  "Hitmaker": {
+   "name": "스타 제조기",
+   "breaks": [
+    2,
+    4
+   ],
+   "en": "Hitmaker"
+  },
+  "Hype Man": {
+   "name": "바람잡이",
+   "breaks": [
+    1
+   ],
+   "en": "Hype Man"
+  },
+  "Hyperpop": {
+   "name": "하이퍼팝",
+   "breaks": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "en": "Hyperpop"
+  },
+  "Illbeats": {
+   "name": "일류 비트",
+   "breaks": [
+    2,
+    3,
+    4
+   ],
+   "en": "Illbeats"
+  },
+  "Indie": {
+   "name": "인디",
+   "breaks": [
+    1
+   ],
+   "en": "Indie"
+  },
+  "Ionic Spark": {
+   "name": "Ionic Spark",
+   "breaks": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "en": "Ionic Spark"
+  },
+  "Jazz": {
+   "name": "재즈",
+   "breaks": [
+    2,
+    3,
+    4
+   ],
+   "en": "Jazz"
+  },
+  "Juggernaut": {
+   "name": "전쟁기계",
+   "breaks": [
+    2,
+    4,
+    6
+   ],
+   "en": "Juggernaut"
+  },
+  "K/DA": {
+   "name": "K/DA",
+   "breaks": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "en": "K/DA"
+  },
+  "Manager": {
+   "name": "매니저",
+   "breaks": [
+    2,
+    3,
+    4
+   ],
+   "en": "Manager"
+  },
+  "Mariachi": {
+   "name": "마리아치",
+   "breaks": [
+    1
+   ],
+   "en": "Mariachi"
+  },
+  "Melodic Heart": {
+   "name": "선율의 심장",
+   "breaks": [
+    1
+   ],
+   "en": "Melodic Heart"
+  },
+  "Pentakill": {
+   "name": "펜타킬",
+   "breaks": [
+    3,
+    5,
+    7
+   ],
+   "en": "Pentakill"
+  },
+  "Prodigy": {
+   "name": "신동",
+   "breaks": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "en": "Prodigy"
+  },
+  "R&B": {
+   "name": "R&B",
+   "breaks": [
+    1,
+    2
+   ],
+   "en": "R&B"
+  },
+  "Record Mogul": {
+   "name": "음반계 거물",
+   "breaks": [
+    1
+   ],
+   "en": "Record Mogul"
+  },
+  "Renegade": {
+   "name": "무법자",
+   "breaks": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "en": "Renegade"
+  },
+  "Rock": {
+   "name": "락",
+   "breaks": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "en": "Rock"
+  },
+  "Slayer": {
+   "name": "학살자",
+   "breaks": [
+    2,
+    4,
+    6
+   ],
+   "en": "Slayer"
+  },
+  "Swiftstriker": {
+   "name": "신속타격대",
+   "breaks": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "en": "Swiftstriker"
+  },
+  "Synthwave": {
+   "name": "신스웨이브",
+   "breaks": [
+    1
+   ],
+   "en": "Synthwave"
+  },
+  "Tango": {
+   "name": "탱고",
+   "breaks": [
+    1
+   ],
+   "en": "Tango"
+  },
+  "Trickshot": {
+   "name": "재주꾼",
+   "breaks": [
+    2,
+    3,
+    4
+   ],
+   "en": "Trickshot"
+  },
+  "True Damage": {
+   "name": "True Damage",
+   "breaks": [
+    3,
+    5
+   ],
+   "en": "True Damage"
+  },
+  "Windblessed": {
+   "name": "바람의 축복",
+   "breaks": [
+    1
+   ],
+   "en": "Windblessed"
+  }
+ },
+ "items": {
+  "components": [
+   {
+    "id": "bf",
+    "name": "B.F. 대검",
+    "en": "B.F. Sword",
+    "stat": "공격력 +10%"
+   },
+   {
+    "id": "bow",
+    "name": "곡궁",
+    "en": "Recurve Bow",
+    "stat": "공격 속도 +10%"
+   },
+   {
+    "id": "rod",
+    "name": "쓸데없이 큰 지팡이",
+    "en": "Needlessly Large Rod",
+    "stat": "주문력 +10%"
+   },
+   {
+    "id": "tear",
+    "name": "여신의 눈물",
+    "en": "Tear of the Goddess",
+    "stat": "마나 재생 +1"
+   },
+   {
+    "id": "vest",
+    "name": "쇠사슬 조끼",
+    "en": "Chain Vest",
+    "stat": "방어력 +20"
+   },
+   {
+    "id": "cloak",
+    "name": "음전자 망토",
+    "en": "Negatron Cloak",
+    "stat": "마법 저항력 +20"
+   },
+   {
+    "id": "belt",
+    "name": "거인의 허리띠",
+    "en": "Giant's Belt",
+    "stat": "체력 +150"
+   },
+   {
+    "id": "gloves",
+    "name": "연습용 장갑",
+    "en": "Sparring Gloves",
+    "stat": "치명타 확률 +20%"
+   }
+  ],
+  "recipes": [
+   {
+    "id": "deathblade",
+    "name": "죽음의 검",
+    "en": "Deathblade",
+    "from": [
+     "bf",
+     "bf"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "giantslayer",
+    "name": "거인 학살자",
+    "en": "Giant Slayer",
+    "from": [
+     "bf",
+     "bow"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "hextechgunblade",
+    "name": "마법공학 총검",
+    "en": "Hextech Gunblade",
+    "from": [
+     "bf",
+     "rod"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "spearofshojin",
+    "name": "쇼진의 창",
+    "en": "Spear of Shojin",
+    "from": [
+     "bf",
+     "tear"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "edgeofnight",
+    "name": "밤의 끝자락",
+    "en": "Edge of Night",
+    "from": [
+     "bf",
+     "vest"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "bloodthirster",
+    "name": "피바라기",
+    "en": "Bloodthirster",
+    "from": [
+     "bf",
+     "cloak"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "steraksgage",
+    "name": "스테락의 도전",
+    "en": "Sterak's Gage",
+    "from": [
+     "bf",
+     "belt"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "infinityedge",
+    "name": "무한의 대검",
+    "en": "Infinity Edge",
+    "from": [
+     "bf",
+     "gloves"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "redbuff",
+    "name": "붉은 덩굴정령",
+    "en": "Red Buff",
+    "from": [
+     "bow",
+     "bow"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "guinsoosrageblade",
+    "name": "구인수의 격노검",
+    "en": "Guinsoo's Rageblade",
+    "from": [
+     "bow",
+     "rod"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "voidstaff",
+    "name": "공허의 지팡이",
+    "en": "Void Staff",
+    "from": [
+     "bow",
+     "tear"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "titansresolve",
+    "name": "거인의 결의",
+    "en": "Titan's Resolve",
+    "from": [
+     "bow",
+     "vest"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "krakensfury",
+    "name": "크라켄의 분노",
+    "en": "Kraken's Fury",
+    "from": [
+     "bow",
+     "cloak"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "nashorstooth",
+    "name": "내셔의 이빨",
+    "en": "Nashor's Tooth",
+    "from": [
+     "bow",
+     "belt"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "lastwhisper",
+    "name": "최후의 속삭임",
+    "en": "Last Whisper",
+    "from": [
+     "bow",
+     "gloves"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "rabadonsdeathcap",
+    "name": "라바돈의 죽음모자",
+    "en": "Rabadon's Deathcap",
+    "from": [
+     "rod",
+     "rod"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "archangelsstaff",
+    "name": "대천사의 지팡이",
+    "en": "Archangel's Staff",
+    "from": [
+     "rod",
+     "tear"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "crownguard",
+    "name": "크라운가드",
+    "en": "Crownguard",
+    "from": [
+     "rod",
+     "vest"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "ionicspark",
+    "name": "이온 충격기",
+    "en": "Ionic Spark",
+    "from": [
+     "rod",
+     "cloak"
+    ],
+    "role": "utility"
+   },
+   {
+    "id": "morellonomicon",
+    "name": "모렐로노미콘",
+    "en": "Morellonomicon",
+    "from": [
+     "rod",
+     "belt"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "jeweledgauntlet",
+    "name": "보석 건틀릿",
+    "en": "Jeweled Gauntlet",
+    "from": [
+     "rod",
+     "gloves"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "bluebuff",
+    "name": "푸른 파수꾼",
+    "en": "Blue Buff",
+    "from": [
+     "tear",
+     "tear"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "protectorsvow",
+    "name": "수호자의 맹세",
+    "en": "Protector's Vow",
+    "from": [
+     "tear",
+     "vest"
+    ],
+    "role": "tank"
+   },
+   {
+    "id": "adaptivehelm",
+    "name": "적응형 투구",
+    "en": "Adaptive Helm",
+    "from": [
+     "tear",
+     "cloak"
+    ],
+    "role": "utility"
+   },
+   {
+    "id": "spiritvisage",
+    "name": "정령의 형상",
+    "en": "Spirit Visage",
+    "from": [
+     "tear",
+     "belt"
+    ],
+    "role": "tank"
+   },
+   {
+    "id": "handofjustice",
+    "name": "정의의 손길",
+    "en": "Hand of Justice",
+    "from": [
+     "tear",
+     "gloves"
+    ],
+    "role": "carry"
+   },
+   {
+    "id": "bramblevest",
+    "name": "덤불 조끼",
+    "en": "Bramble Vest",
+    "from": [
+     "vest",
+     "vest"
+    ],
+    "role": "tank"
+   },
+   {
+    "id": "gargoylestoneplate",
+    "name": "가고일 돌갑옷",
+    "en": "Gargoyle Stoneplate",
+    "from": [
+     "vest",
+     "cloak"
+    ],
+    "role": "tank"
+   },
+   {
+    "id": "sunfirecape",
+    "name": "태양불꽃 망토",
+    "en": "Sunfire Cape",
+    "from": [
+     "vest",
+     "belt"
+    ],
+    "role": "tank"
+   },
+   {
+    "id": "steadfastheart",
+    "name": "굳건한 심장",
+    "en": "Steadfast Heart",
+    "from": [
+     "vest",
+     "gloves"
+    ],
+    "role": "tank"
+   },
+   {
+    "id": "dragonsclaw",
+    "name": "용의 발톱",
+    "en": "Dragon's Claw",
+    "from": [
+     "cloak",
+     "cloak"
+    ],
+    "role": "tank"
+   },
+   {
+    "id": "evenshroud",
+    "name": "저녁갑주",
+    "en": "Evenshroud",
+    "from": [
+     "cloak",
+     "belt"
+    ],
+    "role": "utility"
+   },
+   {
+    "id": "quicksilver",
+    "name": "수은",
+    "en": "Quicksilver",
+    "from": [
+     "cloak",
+     "gloves"
+    ],
+    "role": "utility"
+   },
+   {
+    "id": "warmogsarmor",
+    "name": "워모그의 갑옷",
+    "en": "Warmog's Armor",
+    "from": [
+     "belt",
+     "belt"
+    ],
+    "role": "tank"
+   },
+   {
+    "id": "strikersflail",
+    "name": "타격대의 철퇴",
+    "en": "Striker's Flail",
+    "from": [
+     "belt",
+     "gloves"
+    ],
+    "role": "utility"
+   },
+   {
+    "id": "thiefsgloves",
+    "name": "도적의 장갑",
+    "en": "Thief's Gloves",
+    "from": [
+     "gloves",
+     "gloves"
+    ],
+    "role": "carry"
+   }
+  ],
+  "drops": {
+   "start": 2,
+   "pve": {
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 1,
+    "6": 1,
+    "7": 1
+   },
+   "carousel": 1
+  }
+ },
+ "learned": {
+  "reroll2": {
+   "name": "2코 리롤",
+   "levels": [
+    [
+     "2-1",
+     4
+    ],
+    [
+     "2-6",
+     5
+    ],
+    [
+     "3-1",
+     6
+    ],
+    [
+     "4-1",
+     8
+    ],
+    [
+     "6-3",
+     9
+    ]
+   ],
+   "rollDowns": [
+    [
+     "3-3",
+     20
+    ],
+    [
+     "7-5",
+     20
+    ],
+    [
+     "7-1",
+     10
+    ]
+   ],
+   "slowRoll": {
+    "level": 6,
+    "from": "3-5",
+    "above": 50,
+    "maxCost": 2
+   },
+   "panicHp": 40,
+   "trainedOn": "19.1c",
+   "before": 4.492,
+   "after": 4.341
+  },
+  "fast8": {
+   "name": "8레벨 운영",
+   "levels": [
+    [
+     "2-2",
+     4
+    ],
+    [
+     "3-1",
+     5
+    ],
+    [
+     "3-2",
+     6
+    ],
+    [
+     "3-3",
+     7
+    ],
+    [
+     "4-1",
+     8
+    ],
+    [
+     "6-2",
+     9
+    ]
+   ],
+   "rollDowns": [
+    [
+     "4-3",
+     10
+    ],
+    [
+     "4-1",
+     20
+    ],
+    [
+     "5-1",
+     0
+    ]
+   ],
+   "slowRoll": null,
+   "panicHp": 10,
+   "trainedOn": "19.1c",
+   "before": 4.442,
+   "after": 3.672
+  },
+  "reroll1": {
+   "name": "1코 리롤",
+   "levels": [
+    [
+     "2-1",
+     4
+    ],
+    [
+     "2-5",
+     5
+    ],
+    [
+     "3-1",
+     7
+    ],
+    [
+     "4-3",
+     8
+    ],
+    [
+     "6-2",
+     9
+    ]
+   ],
+   "rollDowns": [
+    [
+     "2-6",
+     20
+    ],
+    [
+     "4-6",
+     0
+    ]
+   ],
+   "slowRoll": {
+    "level": 5,
+    "from": "2-6",
+    "above": 70,
+    "maxCost": 1
+   },
+   "panicHp": 55,
+   "trainedOn": "19.1c",
+   "before": 4.396,
+   "after": 3.906
+  },
+  "reroll3": {
+   "name": "3코 리롤",
+   "levels": [
+    [
+     "2-3",
+     4
+    ],
+    [
+     "2-5",
+     5
+    ],
+    [
+     "3-1",
+     6
+    ],
+    [
+     "4-1",
+     7
+    ],
+    [
+     "5-1",
+     8
+    ],
+    [
+     "6-5",
+     9
+    ]
+   ],
+   "rollDowns": [
+    [
+     "3-1",
+     10
+    ],
+    [
+     "4-2",
+     10
+    ],
+    [
+     "4-5",
+     30
+    ]
+   ],
+   "slowRoll": {
+    "level": 7,
+    "from": "3-5",
+    "above": 40,
+    "maxCost": 3
+   },
+   "panicHp": 25,
+   "trainedOn": "19.1c",
+   "before": 4.536,
+   "after": 4.251
+  }
+ },
+ "augments": {
+  "rounds": [
+   "2-1",
+   "3-2",
+   "4-2"
+  ],
+  "tierOdds": {
+   "2-1": {
+    "silver": 40,
+    "gold": 45,
+    "prismatic": 15
+   },
+   "3-2": {
+    "silver": 25,
+    "gold": 55,
+    "prismatic": 20
+   },
+   "4-2": {
+    "silver": 20,
+    "gold": 50,
+    "prismatic": 30
+   }
+  },
+  "note": "등급은 tftanalytics 19.1 목록으로 확인(tierChecked). 효과는 8가지로 단순화, 수치 일부 추정. 프리즘 = 한국 서버 최상위(플래티넘) 등급. 등급 확률은 추정.",
+  "list": [
+   {
+    "id": "rollingfordays",
+    "name": "Rolling For Days",
+    "tier": "silver",
+    "type": "reroll",
+    "value": 10,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain 10 free rerolls",
+    "estimated": false,
+    "tierChecked": true,
+    "ko": "무료 상점 새로고침 10번을 얻습니다.",
+    "nameKo": "새로고침의 날",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "branchingout",
+    "name": "Branching Out",
+    "tier": "silver",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain a random Emblem (counted as ~2 items)",
+    "estimated": true,
+    "ko": "무작위 상징 1개를 얻습니다.",
+    "nameKo": "가지 뻗기",
+    "sim": "연습기: 상징 대신 아이템 재료로 계산",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "branchingout2",
+    "name": "Branching Out+",
+    "tier": "silver",
+    "type": "items",
+    "value": 3,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain a random Emblem and a Reforger",
+    "estimated": true,
+    "ko": "무작위 상징 1개와 재조합기 1개를 얻습니다.",
+    "nameKo": "가지 뻗기+",
+    "sim": "연습기: 상징 대신 아이템 재료로 계산, 재조합기는 빠짐",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "twinguardians",
+    "name": "Twin Guardians",
+    "tier": "silver",
+    "type": "combat",
+    "value": 8,
+    "cost": 0,
+    "trait": "",
+    "desc": "If exactly 2 allies in front row, they gain 100 HP, 35 Armor/MR",
+    "estimated": true,
+    "ko": "앞줄 아군이 정확히 2명이면 그 둘이 체력 100, 방어력·마법 저항력 35를 얻습니다.",
+    "nameKo": "쌍둥이 수호자",
+    "sim": "연습기: 전투 효과는 대략 계산(실제 통계에 맞춰 보정)",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "thedrop",
+    "name": "The Drop",
+    "tier": "silver",
+    "type": "hp",
+    "value": 12,
+    "cost": 0,
+    "trait": "",
+    "desc": "After 12s combat team heals 12% max HP, enemies take 8% true damage",
+    "estimated": true,
+    "ko": "전투 12초 뒤 아군이 최대 체력의 12%를 회복하고, 적은 8% 고정 피해를 입습니다.",
+    "nameKo": "절정",
+    "sim": "연습기: 전투 효과는 대략 계산(실제 통계에 맞춰 보정)",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "componentbuffet",
+    "name": "Component Buffet",
+    "tier": "silver",
+    "type": "items",
+    "value": 3,
+    "cost": 0,
+    "trait": "",
+    "desc": "Components become component anvils (4 choices); gain a random component",
+    "estimated": true,
+    "ko": "아이템 재료가 재료 모루(4개 중 선택)로 바뀝니다. 무작위 재료 1개를 얻습니다.",
+    "nameKo": "입맛대로 고르는 부품",
+    "sim": "연습기: 모루 대신 재료를 바로 받음",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "itemgrabbagi",
+    "name": "Item Grab Bag",
+    "tier": "silver",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain 1 random completed item",
+    "estimated": false,
+    "ko": "무작위 완성 아이템 1개를 얻습니다.",
+    "nameKo": "아이템 꾸러미 I",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "smallgrabbag",
+    "name": "Small Grab Bag",
+    "tier": "silver",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain 2 random components",
+    "estimated": false,
+    "ko": "무작위 아이템 재료 2개를 얻습니다.",
+    "nameKo": "작은 꾸러미",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "pandorasitemsi",
+    "name": "Pandora's Items",
+    "tier": "silver",
+    "type": "items",
+    "value": 1,
+    "cost": 0,
+    "trait": "",
+    "desc": "Bench items randomized each round; gain 1 random component",
+    "estimated": true,
+    "ko": "라운드마다 대기석 아이템이 무작위로 바뀝니다. 무작위 재료 1개를 얻습니다.",
+    "nameKo": "판도라의 아이템 I",
+    "sim": "연습기: 아이템이 바뀌는 효과는 빠짐",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "champdelivery",
+    "name": "Champ Delivery+",
+    "tier": "silver",
+    "type": "units",
+    "value": 3,
+    "cost": 3,
+    "trait": "",
+    "desc": "Gain 3 three-cost champions, 3 more after 6 rounds",
+    "estimated": false,
+    "tierChecked": true,
+    "ko": "3코스트 챔피언 3명을 얻습니다. 6라운드 뒤 3명을 더 얻습니다.",
+    "nameKo": "챔피언 배달+",
+    "fx": {
+     "later": {
+      "after": 6,
+      "cost": 3,
+      "n": 3
+     }
+    },
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "silverdestiny",
+    "name": "Silver Destiny+",
+    "tier": "silver",
+    "type": "gold",
+    "value": 4,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain a random Silver augment and 4 gold",
+    "estimated": false,
+    "ko": "무작위 실버 증강 1개와 4골드를 얻습니다.",
+    "nameKo": "은빛 운명+",
+    "fx": {
+     "destiny": "silver"
+    },
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "sliceoflife",
+    "name": "Slice of Life",
+    "tier": "silver",
+    "type": "units",
+    "value": 4,
+    "cost": 2,
+    "trait": "",
+    "desc": "Twice per stage gain a random champion, cost rises with stage",
+    "estimated": true,
+    "ko": "스테이지마다 두 번 무작위 챔피언을 얻습니다. 스테이지가 오를수록 코스트가 높아지고, 5코스트 챔피언을 1명 받으면 끝납니다.",
+    "nameKo": "일상물",
+    "fx": {
+     "slice": true,
+     "skipBase": true
+    },
+    "sim": "연습기: 각 스테이지 2·5번째 라운드에 지급, 코스트=스테이지 번호(시점·코스트는 추정)",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "knowledgedownload",
+    "name": "Knowledge Download",
+    "tier": "silver",
+    "type": "xp",
+    "value": 20,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain 20 XP",
+    "estimated": false,
+    "tierChecked": true,
+    "ko": "경험치 20을 얻습니다.",
+    "nameKo": "지식 다운로드",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "ironassets",
+    "name": "Iron Assets",
+    "tier": "silver",
+    "type": "items",
+    "value": 1,
+    "cost": 0,
+    "trait": "",
+    "desc": "Component anvil and 3 gold",
+    "estimated": true,
+    "ko": "재료 모루 1개와 3골드를 얻습니다.",
+    "nameKo": "유용한 금속",
+    "now": 3,
+    "sim": "연습기: 모루 대신 재료를 바로 받음",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "patienceisavirtue",
+    "name": "Patience Is A Virtue",
+    "tier": "silver",
+    "type": "reroll",
+    "value": 5,
+    "cost": 0,
+    "trait": "",
+    "desc": "5 rerolls now; +1 free reroll per round without buying",
+    "estimated": true,
+    "ko": "지금 새로고침 5번을 얻고, 지난 라운드에 챔피언을 사지 않았으면 라운드마다 무료 새로고침 1번을 얻습니다.",
+    "nameKo": "참는 자에게 복을",
+    "fx": {
+     "patience": true
+    },
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "kickstart",
+    "name": "Kick Start",
+    "tier": "silver",
+    "type": "units",
+    "value": 1,
+    "cost": 2,
+    "trait": "",
+    "desc": "Gain a 2-star 2-cost champion and 1 gold",
+    "estimated": false,
+    "tierChecked": true,
+    "ko": "무작위 2성 2코스트 챔피언 1명과 1골드를 얻습니다.",
+    "nameKo": "시동 걸기",
+    "fx": {
+     "copies": {
+      "cost": 2,
+      "n": 3
+     },
+     "skipBase": true
+    },
+    "now": 1,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "latentforge",
+    "name": "Latent Forge",
+    "tier": "silver",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "After 8 combats gain an Artifact anvil",
+    "estimated": true,
+    "ko": "플레이어 전투 8번 뒤 아티팩트 모루를 얻습니다.",
+    "nameKo": "신중한 제작",
+    "sim": "연습기: 아티팩트 대신 재료를 바로 받음",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "beltsmith",
+    "name": "Beltsmith",
+    "tier": "silver",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "1 random completed item from Giant's Belt",
+    "estimated": false,
+    "ko": "거인의 허리띠로 만드는 무작위 완성 아이템 1개를 얻습니다.",
+    "nameKo": "허리띠 제작자",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "swordsmith",
+    "name": "Swordsmith",
+    "tier": "silver",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "1 random completed item from B.F. Sword (Gold version gives 2)",
+    "estimated": false,
+    "ko": "B.F. 대검으로 만드는 무작위 완성 아이템 1개를 얻습니다.",
+    "nameKo": "검 제작자",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "staffsmith",
+    "name": "Staffsmith",
+    "tier": "silver",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "1 random completed item from Needlessly Large Rod (Gold version gives 2)",
+    "estimated": false,
+    "ko": "쓸데없이 큰 지팡이로 만드는 무작위 완성 아이템 1개를 얻습니다.",
+    "nameKo": "지팡이 제작자",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "boxinglessons",
+    "name": "Boxing Lessons",
+    "tier": "silver",
+    "type": "combat",
+    "value": 8,
+    "cost": 0,
+    "trait": "",
+    "desc": "Team gains 30 HP per front-row champion",
+    "estimated": true,
+    "ko": "앞줄 챔피언 1명당 아군 전체가 체력 30을 얻습니다.",
+    "nameKo": "권투 교습",
+    "sim": "연습기: 전투 효과는 대략 계산(실제 통계에 맞춰 보정)",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "tankapprentice",
+    "name": "Tank Apprentice",
+    "tier": "silver",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "Giant's Belt, then Negatron Cloak after 3 combats",
+    "estimated": false,
+    "ko": "거인의 허리띠를 얻고, 플레이어 전투 3번 뒤 음전자 망토를 얻습니다.",
+    "nameKo": "탱커 수습생",
+    "sim": "연습기: 나중 재료까지 바로 받음",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "casterapprentice",
+    "name": "Caster Apprentice",
+    "tier": "silver",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "Tear, then Needlessly Large Rod after 3 combats",
+    "estimated": false,
+    "ko": "여신의 눈물을 얻고, 플레이어 전투 3번 뒤 쓸데없이 큰 지팡이를 얻습니다.",
+    "nameKo": "마법사 수습생",
+    "sim": "연습기: 나중 재료까지 바로 받음",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "marksmanapprentice",
+    "name": "Marksman Apprentice",
+    "tier": "silver",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "Recurve Bow, then B.F. Sword after 3 combats",
+    "estimated": false,
+    "ko": "곡궁을 얻고, 플레이어 전투 3번 뒤 B.F. 대검을 얻습니다.",
+    "nameKo": "원거리 딜러 수습생",
+    "sim": "연습기: 나중 재료까지 바로 받음",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "critrune",
+    "name": "Crit Rune+",
+    "tier": "silver",
+    "type": "gold",
+    "value": 14,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain 14 gold, team +1% crit",
+    "estimated": false,
+    "tierChecked": true,
+    "ko": "14골드를 얻습니다. 아군 전체 치명타 확률이 1% 오릅니다.",
+    "nameKo": "치명타 룬+",
+    "sim": "연습기: 치명타 효과는 대략 계산",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "glasscannoni",
+    "name": "Glass Cannon",
+    "tier": "silver",
+    "type": "combat",
+    "value": 8,
+    "cost": 0,
+    "trait": "",
+    "desc": "Back-row start at 80% HP but +16% damage amp",
+    "estimated": true,
+    "ko": "뒷줄 유닛이 체력 80%로 시작하지만 피해량이 16% 늘어납니다.",
+    "nameKo": "유리 대포 I",
+    "sim": "연습기: 전투 효과는 대략 계산(실제 통계에 맞춰 보정)",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "34time",
+    "name": "3/4 Time",
+    "tier": "silver",
+    "type": "gold",
+    "value": 6,
+    "cost": 3,
+    "trait": "",
+    "desc": "3 gold, 3 HP, 3 rerolls now, plus a 3-cost champion in 4 rounds",
+    "estimated": true,
+    "ko": "지금 3골드, 체력 3, 새로고침 3번을 얻고, 4라운드 뒤 3코스트 챔피언 1명을 얻습니다.",
+    "nameKo": "3/4박자",
+    "fx": {
+     "hp": 3,
+     "rolls": 3,
+     "later": {
+      "after": 4,
+      "cost": 3,
+      "n": 1
+     },
+     "skipBase": true
+    },
+    "now": 3,
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "standunited",
+    "name": "Stand United",
+    "tier": "silver",
+    "type": "combat",
+    "value": 8,
+    "cost": 0,
+    "trait": "",
+    "desc": "+1.5% AD/AP per non-unique active trait",
+    "estimated": true,
+    "ko": "활성화된 특성(고유 특성 제외) 하나당 공격력·주문력이 1.5% 오릅니다.",
+    "nameKo": "단결된 의지",
+    "sim": "연습기: 전투 효과는 대략 계산(실제 통계에 맞춰 보정)",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "kingslayer",
+    "name": "Kingslayer",
+    "tier": "silver",
+    "type": "econ",
+    "value": 1,
+    "cost": 0,
+    "trait": "",
+    "desc": "After winning a combat gain 1 gold (6 if enemy had more HP); text garbled",
+    "estimated": true,
+    "tierChecked": true,
+    "ko": "플레이어 전투에서 이기면 1골드를 얻습니다. 상대 체력이 나보다 많았으면 대신 6골드를 얻습니다. 지금 1골드를 얻습니다.",
+    "nameKo": "국왕시해자",
+    "fx": {
+     "winGold": {
+      "base": 1,
+      "richer": 6
+     },
+     "skipBase": true
+    },
+    "now": 1,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "backupbows",
+    "name": "Backup Bows",
+    "tier": "silver",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "Recurve Bow, +2 after 1000 attacks",
+    "estimated": true,
+    "ko": "곡궁을 얻습니다. 공격 1000번 뒤 2개를 더 얻습니다.",
+    "nameKo": "예비 활",
+    "sim": "연습기: 나중 곡궁까지 바로 받음",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "calculatedloss",
+    "name": "Calculated Loss",
+    "tier": "gold",
+    "type": "reroll",
+    "value": 1,
+    "cost": 0,
+    "trait": "",
+    "desc": "After losing a combat gain 2 gold and a free reroll (tier unverified)",
+    "estimated": true,
+    "ko": "전투에서 지면 2골드와 무료 새로고침 1번을 얻습니다.",
+    "nameKo": "계산된 패배",
+    "tierChecked": true,
+    "fx": {
+     "loss": {
+      "gold": 2,
+      "rolls": 1
+     },
+     "skipBase": true
+    },
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "epicrolldown",
+    "name": "Epic Rolldown",
+    "tier": "gold",
+    "type": "reroll",
+    "value": 20,
+    "cost": 0,
+    "trait": "",
+    "desc": "At level 8 gain 20 rerolls (tier unverified)",
+    "estimated": true,
+    "tierChecked": true,
+    "atLevel": 8,
+    "ko": "8레벨이 되면 상점 새로고침 20번을 얻습니다.",
+    "nameKo": "서사적 새로고침",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "prismaticticket",
+    "name": "Prismatic Ticket",
+    "tier": "prismatic",
+    "type": "reroll",
+    "value": 5,
+    "cost": 0,
+    "trait": "",
+    "desc": "Each reroll 45% chance to be free (tier unverified; value estimated)",
+    "estimated": true,
+    "tierChecked": true,
+    "ko": "상점을 새로고침할 때마다 45% 확률로 무료 새로고침을 얻습니다.",
+    "nameKo": "프리즘 티켓",
+    "fx": {
+     "rollRefund": 0.45,
+     "skipBase": true
+    },
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "promisedprotection",
+    "name": "Promised Protection",
+    "tier": "gold",
+    "type": "combat",
+    "value": 8,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain Protector's Vow (15% mana, 175 HP)",
+    "estimated": true,
+    "ko": "수호자의 맹세(마나 15%, 체력 175)를 얻습니다.",
+    "nameKo": "약속된 보호",
+    "tierChecked": true,
+    "sim": "연습기: 전투 효과는 대략 계산(실제 통계에 맞춰 보정)",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "thetraittree",
+    "name": "The Trait Tree",
+    "tier": "prismatic",
+    "type": "items",
+    "value": 3,
+    "cost": 0,
+    "trait": "",
+    "desc": "3 random Emblems and 2 gold (tier unverified)",
+    "estimated": true,
+    "tierChecked": true,
+    "ko": "무작위 상징 3개와 2골드를 얻습니다.",
+    "nameKo": "특성 나무",
+    "sim": "연습기: 상징 대신 아이템 재료로 계산(골드는 반영 안 됨)",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "thedropii",
+    "name": "The Drop II",
+    "tier": "gold",
+    "type": "hp",
+    "value": 16,
+    "cost": 0,
+    "trait": "",
+    "desc": "After 12s heal 16% max HP, enemies take 12% true dmg (tier unverified)",
+    "estimated": true,
+    "ko": "전투 12초 뒤 아군이 최대 체력의 16%를 회복하고, 적은 12% 고정 피해를 입습니다.",
+    "nameKo": "절정 II",
+    "sim": "연습기: 전투 효과는 대략 계산(실제 통계에 맞춰 보정)",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "advancedloan",
+    "name": "Advanced Loan",
+    "tier": "gold",
+    "type": "gold",
+    "value": 24,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain 20 gold; next augment one tier lower",
+    "estimated": false,
+    "tierChecked": true,
+    "ko": "24골드를 얻습니다. 다음 증강은 한 등급 낮아집니다.",
+    "nameKo": "대출 선지급",
+    "fx": {
+     "loan": true
+    },
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)",
+    "srcConflict": "tftanalytics 24골드, seemeta 20골드로 출처끼리 다름",
+    "sim": "미확인: 출처마다 24골드/20골드로 달라요(연습기는 24골드)"
+   },
+   {
+    "id": "advancedloan2",
+    "name": "Advanced Loan+",
+    "tier": "gold",
+    "type": "gold",
+    "value": 33,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain 33 gold; next augment one tier lower",
+    "estimated": false,
+    "tierChecked": true,
+    "ko": "33골드를 얻습니다. 다음 증강은 한 등급 낮아집니다.",
+    "nameKo": "대출 선지급+",
+    "fx": {
+     "loan": true
+    },
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "invested",
+    "name": "Invested++",
+    "tier": "prismatic",
+    "type": "gold",
+    "value": 45,
+    "cost": 0,
+    "trait": "",
+    "desc": "45 gold; rerolls per 10 gold above 50 each round",
+    "estimated": false,
+    "tierChecked": true,
+    "ko": "45골드를 얻습니다. 라운드 시작마다 50골드를 넘는 10골드당 새로고침 1번을 얻습니다(최대 80골드까지).",
+    "fx": {
+     "invest": {
+      "over": 50,
+      "per": 10,
+      "cap": 80
+     }
+    },
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "invested2",
+    "name": "Invested+",
+    "tier": "prismatic",
+    "type": "gold",
+    "value": 26,
+    "cost": 0,
+    "trait": "",
+    "desc": "26 gold; same reroll effect",
+    "estimated": false,
+    "tierChecked": true,
+    "ko": "26골드를 얻습니다. 라운드 시작마다 50골드를 넘는 10골드당 새로고침 1번을 얻습니다(최대 80골드까지).",
+    "nameKo": "투자+",
+    "fx": {
+     "invest": {
+      "over": 50,
+      "per": 10,
+      "cap": 80
+     }
+    },
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "hedgefund",
+    "name": "Hedge Fund",
+    "tier": "prismatic",
+    "type": "gold",
+    "value": 22,
+    "cost": 0,
+    "trait": "",
+    "desc": "22 gold; max interest raised to 10",
+    "estimated": false,
+    "tierChecked": true,
+    "ko": "22골드를 얻습니다. 최대 이자가 10골드로 늘어납니다.",
+    "nameKo": "헤지 펀드",
+    "fx": {
+     "interestMax": 10
+    },
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "moneyhungry",
+    "name": "Money Hungry+",
+    "tier": "gold",
+    "type": "econ",
+    "value": 1,
+    "cost": 0,
+    "trait": "",
+    "desc": "13 gold now, 7 each stage",
+    "estimated": true,
+    "tierChecked": true,
+    "now": 13,
+    "ko": "지금 13골드를 얻고, 스테이지가 시작할 때마다 7골드를 얻습니다.",
+    "nameKo": "돈독+",
+    "fx": {
+     "stageGold": 7,
+     "skipBase": true
+    },
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "moneymonsoon",
+    "name": "Money Monsoon",
+    "tier": "prismatic",
+    "type": "econ",
+    "value": 7,
+    "cost": 0,
+    "trait": "",
+    "desc": "7 gold now and every round",
+    "estimated": true,
+    "tierChecked": true,
+    "now": 7,
+    "ko": "지금 7골드를 얻고, 남은 게임 동안 라운드마다 7골드를 얻습니다.",
+    "nameKo": "돈 폭풍",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "capitalgainsii",
+    "name": "Capital Gains II",
+    "tier": "gold",
+    "type": "gold",
+    "value": 15,
+    "cost": 0,
+    "trait": "",
+    "desc": "Stores interest; gain 125% of stored on 3-3",
+    "estimated": true,
+    "tierChecked": true,
+    "ko": "얻는 이자만큼 골드를 따로 모아 둡니다. 3-3에 모아 둔 골드의 125%를 받습니다. 지금 3골드를 얻습니다.",
+    "nameKo": "자본 이익 II",
+    "fx": {
+     "capital": {
+      "at": "3-3",
+      "mult": 1.25
+     },
+     "skipBase": true
+    },
+    "now": 3,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "boosterpack",
+    "name": "Booster Pack",
+    "tier": "gold",
+    "type": "units",
+    "value": 12,
+    "cost": 3,
+    "trait": "",
+    "desc": "12 gold of random champions, guaranteed 3-cost",
+    "estimated": false,
+    "tierChecked": true,
+    "budget": 12,
+    "ko": "12골드어치의 무작위 챔피언을 얻습니다. (3코스트 1명 이상 보장)",
+    "nameKo": "부스터 팩",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "boosterpack2",
+    "name": "Booster Pack+",
+    "tier": "gold",
+    "type": "units",
+    "value": 18,
+    "cost": 4,
+    "trait": "",
+    "desc": "18 gold of champions, guaranteed 4-cost",
+    "estimated": false,
+    "tierChecked": true,
+    "budget": 18,
+    "ko": "18골드어치의 무작위 챔피언을 얻습니다. (4코스트 1명 이상 보장)",
+    "nameKo": "부스터 팩+",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "boosterpack3",
+    "name": "Booster Pack++",
+    "tier": "gold",
+    "type": "units",
+    "value": 26,
+    "cost": 5,
+    "trait": "",
+    "desc": "26 gold of champions, guaranteed 5-cost",
+    "estimated": false,
+    "tierChecked": true,
+    "budget": 26,
+    "ko": "26골드어치의 무작위 챔피언을 얻습니다. (5코스트 1명 이상 보장)",
+    "nameKo": "부스터 팩++",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "worththewaitii",
+    "name": "Worth the Wait II",
+    "tier": "prismatic",
+    "type": "units",
+    "value": 4,
+    "cost": 2,
+    "trait": "",
+    "desc": "2 copies of random 2-cost, another each round",
+    "estimated": true,
+    "tierChecked": true,
+    "ko": "무작위 2코스트 챔피언 2장을 얻고, 라운드마다 1장씩 더 얻습니다.",
+    "nameKo": "기다림의 미학 II",
+    "fx": {
+     "copies": {
+      "cost": 2,
+      "n": 2,
+      "every": true
+     },
+     "skipBase": true
+    },
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "glasscannonii",
+    "name": "Glass Cannon II",
+    "tier": "gold",
+    "type": "combat",
+    "value": 12,
+    "cost": 0,
+    "trait": "",
+    "desc": "Back-row 80% HP, +25% damage amp",
+    "estimated": true,
+    "ko": "뒷줄 유닛이 체력 80%로 시작하지만 피해량이 25% 늘어납니다.",
+    "nameKo": "유리 대포 II",
+    "sim": "연습기: 전투 효과는 대략 계산(실제 통계에 맞춰 보정)",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "levelup",
+    "name": "Level Up!",
+    "tier": "prismatic",
+    "type": "xp",
+    "value": 8,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain 8 XP; buying XP gives +2 extra",
+    "estimated": false,
+    "tierChecked": true,
+    "xpBonus": 2,
+    "ko": "경험치를 살 때마다 2를 더 얻습니다. 지금 경험치 8을 얻습니다.",
+    "nameKo": "레벨 업!",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "cyberneticimplants",
+    "name": "Cybernetic Implants",
+    "tier": "gold",
+    "type": "combat",
+    "value": 10,
+    "cost": 0,
+    "trait": "",
+    "desc": "Item holders +100 HP, +15% AD; gain B.F. Sword",
+    "estimated": true,
+    "ko": "아이템을 든 챔피언이 체력 100, 공격력 15%를 얻습니다. B.F. 대검을 얻습니다.",
+    "nameKo": "사이버네틱 이식술",
+    "fx": {
+     "items": 1
+    },
+    "sim": "연습기: 전투 효과는 대략 계산(실제 통계에 맞춰 보정)",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "cyberneticuplink",
+    "name": "Cybernetic Uplink",
+    "tier": "gold",
+    "type": "combat",
+    "value": 8,
+    "cost": 0,
+    "trait": "",
+    "desc": "Item holders +100 HP, +2 mana regen; gain Tear",
+    "estimated": true,
+    "ko": "아이템을 든 챔피언이 체력 100, 초당 마나 회복 2를 얻습니다. 여신의 눈물을 얻습니다.",
+    "nameKo": "사이버네틱 통신",
+    "fx": {
+     "items": 1
+    },
+    "sim": "연습기: 전투 효과는 대략 계산(실제 통계에 맞춰 보정)",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "baronslair",
+    "name": "Baron's Lair",
+    "tier": "prismatic",
+    "type": "items",
+    "value": 2,
+    "cost": 0,
+    "trait": "",
+    "desc": "Random Tank item; team ramps 4% AD/AP per second after 8s",
+    "estimated": true,
+    "tierChecked": true,
+    "ko": "무작위 방어 아이템을 얻습니다. 전투 8초 뒤부터 아군 공격력·주문력이 초당 4%씩 오릅니다.",
+    "nameKo": "남작의 소굴",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "holdtheline",
+    "name": "Hold the Line",
+    "tier": "prismatic",
+    "type": "combat",
+    "value": 10,
+    "cost": 0,
+    "trait": "",
+    "desc": "Back row +11% AP/AD per front-row champion",
+    "estimated": true,
+    "tierChecked": true,
+    "ko": "뒤쪽 2줄의 아군이, 앞줄에서 전투를 시작하는 아군 1명당 공격력·주문력 11%를 얻습니다.",
+    "nameKo": "진형 유지",
+    "sim": "연습기: 전투 효과는 대략 계산(실제 통계에 맞춰 보정)",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "prismaticdestiny",
+    "name": "Prismatic Destiny+",
+    "tier": "prismatic",
+    "type": "gold",
+    "value": 7,
+    "cost": 0,
+    "trait": "",
+    "desc": "Random Prismatic augment and 7 gold (tier unverified)",
+    "estimated": true,
+    "tierChecked": true,
+    "ko": "무작위 프리즘 증강 1개와 7골드를 얻습니다.",
+    "nameKo": "프리즘 운명+",
+    "fx": {
+     "destiny": "prismatic"
+    },
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "golddestiny",
+    "name": "Gold Destiny+",
+    "tier": "gold",
+    "type": "gold",
+    "value": 5,
+    "cost": 0,
+    "trait": "",
+    "desc": "Random Gold augment and 5 gold",
+    "estimated": false,
+    "ko": "무작위 골드 증강 1개와 5골드를 얻습니다.",
+    "nameKo": "금빛 운명+",
+    "fx": {
+     "destiny": "gold"
+    },
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "starpower",
+    "name": "Star Power",
+    "tier": "gold",
+    "type": "units",
+    "value": 2,
+    "cost": 2,
+    "trait": "K/DA",
+    "desc": "2-starring a K/DA champion grants a free K/DA champion, Lillia and Neeko",
+    "estimated": true,
+    "ko": "K/DA 챔피언을 2성으로 만들면 K/DA 챔피언 1명을 공짜로 얻습니다. 릴리아와 니코를 얻습니다.",
+    "nameKo": "별의 힘",
+    "sim": "19.2에서 라이엇이 잠시 막아 둔 증강이라 나오지 않아요(19.3에 개편 예정)",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)",
+    "disabled": true
+   },
+   {
+    "id": "painintopassion",
+    "name": "Pain into Passion",
+    "tier": "prismatic",
+    "type": "units",
+    "value": 3,
+    "cost": 2,
+    "trait": "",
+    "desc": "Gain Kennen, Qiyana, Senna with trait bonuses",
+    "estimated": true,
+    "tierChecked": true,
+    "ko": "케넨, 키아나, 세나를 얻습니다. A면: 트루 데미지 챔피언이 블링 30개마다 공격 속도 1%와 체력 10을 얻습니다. B면: 전투에서 지면 3골드를 얻습니다.",
+    "nameKo": "고통을 열정으로",
+    "sim": "연습기: 정해진 챔피언 대신 같은 코스트 무작위 챔피언, A·B면 효과는 대략 계산",
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "lifeguardonduty",
+    "name": "Lifeguard on Duty",
+    "tier": "gold",
+    "type": "units",
+    "value": 1,
+    "cost": 2,
+    "trait": "",
+    "desc": "Gain a Renekton, upgraded into Attack Fighter (Hero augment)",
+    "estimated": true,
+    "ko": "레넥톤을 얻고, 공격형 전사로 강화됩니다(영웅 증강).",
+    "sim": "연습기: 정해진 챔피언 대신 무작위 챔피언",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "axecrescendo",
+    "name": "Axe Crescendo",
+    "tier": "silver",
+    "type": "units",
+    "value": 1,
+    "cost": 1,
+    "trait": "",
+    "desc": "Gain an Olaf; strongest Olaf becomes ranged carry",
+    "estimated": true,
+    "ko": "올라프를 얻습니다. 가장 강한 올라프가 원거리 주력으로 바뀝니다.",
+    "sim": "연습기: 정해진 챔피언 대신 무작위 챔피언",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "bitemarks",
+    "name": "Bite Marks",
+    "tier": "silver",
+    "type": "units",
+    "value": 1,
+    "cost": 1,
+    "trait": "",
+    "desc": "Gain an Elise; becomes magic assassin",
+    "estimated": true,
+    "ko": "엘리스를 얻습니다. 엘리스가 마법 암살자가 됩니다.",
+    "sim": "연습기: 정해진 챔피언 대신 무작위 챔피언",
+    "tierChecked": true,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   },
+   {
+    "id": "feelinglucky2",
+    "name": "Feeling Lucky+",
+    "tier": "silver",
+    "type": "gold",
+    "value": 21,
+    "cost": 0,
+    "trait": "",
+    "desc": "Gain 18 gold, then flip a coin. If heads, gain 6 more gold.",
+    "estimated": false,
+    "tierChecked": true,
+    "ko": "18골드를 얻은 뒤 동전을 던집니다. 앞면이면 6골드를 더 얻습니다.",
+    "nameKo": "행운의 기운",
+    "fx": {
+     "coin": 6,
+     "skipBase": true
+    },
+    "now": 18,
+    "srcChecked": "tftanalytics 19.1 + 19.2 패치 노트 (2026-12-17)"
+   }
+  ],
+  "prismaticNames": [
+   "Pain into Passion",
+   "Retribution",
+   "Golden Gamble",
+   "Golden Gamble+",
+   "Golden Gamble++",
+   "The Golden Egg",
+   "Shopping Spree",
+   "Swiftstriker Crown",
+   "Swiftstriker Circlet",
+   "Baron's Lair",
+   "Worth the Wait II",
+   "Expected Unexpectedness",
+   "Component Quest",
+   "We Stick Together",
+   "Slayer Crown",
+   "Slayer Circlet",
+   "Bronze For Life II",
+   "Comeback Story",
+   "Jazz Crown",
+   "Jazz Circlet",
+   "Upward Mobility",
+   "Giant and Mighty",
+   "Verticality III",
+   "Illbeats Crown",
+   "Illbeats Circlet",
+   "Birthday Present",
+   "Flexible",
+   "Money Monsoon",
+   "Buried Treasures III",
+   "Star of the Show",
+   "Going Long",
+   "Unearthed Treasure",
+   "Forged In Strength",
+   "Deadlier Caps",
+   "Heartsteel Prismatic Tour+",
+   "Heartsteel Prismatic Tour",
+   "Heartsteel Crown",
+   "Heartsteel Circlet",
+   "Cheat Code III",
+   "Band of Thieves II",
+   "Band of Thieves II+",
+   "Band of Thieves II++",
+   "Ionic Spark Prismatic Tour+",
+   "Ionic Spark Prismatic Tour",
+   "Ionic Spark Crown",
+   "Ionic Spark Circlet",
+   "Radiant Rascal",
+   "Radiant Relics",
+   "K/DA Prismatic Tour",
+   "K/DA Prismatic Tour+",
+   "K/DA Crown",
+   "K/DA Circlet",
+   "Mad Science",
+   "Belt Overflow",
+   "Classical Crown",
+   "Classical Circlet",
+   "Cloning",
+   "Choreographer Crown",
+   "Choreographer Circlet",
+   "Min-Max",
+   "Sword Overflow",
+   "Cursed Crown",
+   "Luxury Subscription",
+   "Jeweled Lotus II",
+   "Pandora's Items III",
+   "Pandora's Box",
+   "Shimmerscale Essence",
+   "Pentakill Prismatic Tour+",
+   "Pentakill Prismatic Tour",
+   "Pentakill Crown",
+   "Pentakill Circlet",
+   "Beach Pop Crown",
+   "Beach Pop Circlet",
+   "Prismatic Ticket",
+   "Prismatic Destiny",
+   "Prismatic Destiny+",
+   "Hitmaker Crown",
+   "Hitmaker Circlet",
+   "Rock Crown",
+   "Rock Circlet",
+   "Soul Awakening",
+   "Pyramid Scheme",
+   "Hold the Line",
+   "Celestial Blessing III",
+   "Hedge Fund",
+   "Level Up!",
+   "Arcanist Crown",
+   "Arcanist Circlet",
+   "Wand Overflow",
+   "Tactician's Kitchen",
+   "TONS of Stats!",
+   "Booster Box",
+   "Build A Bud",
+   "Sweet Treats",
+   "Royalties",
+   "Commerce Core",
+   "True Damage Prismatic Tour",
+   "True Damage Crown",
+   "True Damage Circlet",
+   "Strange Duet III",
+   "Urf's Grab Bag",
+   "Investment Strategy II",
+   "Invested+",
+   "Invested++",
+   "Living Forge",
+   "The Immortal Journey",
+   "Duplicator Deal",
+   "Deadlier Blades",
+   "The Trait Tree",
+   "The Trait Tree+",
+   "Trait Ladder",
+   "Management Track",
+   "Management Track+",
+   "Three Steps Ahead",
+   "One Buff Two Buff",
+   "Renegade Crown",
+   "Renegade Circlet",
+   "Nesting Anvils",
+   "Nesting Anvils+",
+   "Lucky Gloves",
+   "Lucky Gloves+",
+   "Call To Chaos"
+  ],
+  "source": "https://tftanalytics.com/en/augments (19.1) + https://seemeta.com/ko/tft/set-19/augments (19.1, 25개 2차 확인), 2026-12-11",
+  "namesKoSource": "https://seemeta.com/ko/tft/set-19/augments"
+ },
+ "encounters": {
+  "source": "https://esports.gg/news/teamfight-tactics/teamfight-tactics-set-19-patch-notes-now-live-tft-patch-19-1-details/ (19.1 패치 노트)",
+  "note": "조우자는 로비 전체에 걸림. 나오는 확률은 공개 자료 없음. 아이템 개수 등 \"estimated\" 표시는 추정.",
+  "list": [
+   {
+    "id": "beatdrop",
+    "name": "Beat Drop",
+    "ko": "비트 드롭",
+    "desc": "Get an orb of powerful loot at 40 player health.",
+    "effect": "체력 40 이하가 되면 아이템 재료 3개",
+    "value": 3,
+    "estimated": true
+   },
+   {
+    "id": "prismatictour",
+    "name": "Prismatic Tour",
+    "ko": "프리즘 투어",
+    "desc": "All Augments offered this game will be prismatic tier. Gain 3 1-cost Prismatic Tour members.",
+    "effect": "증강이 전부 프리즘 + 1코스트 유닛 3명",
+    "estimated": false
+   },
+   {
+    "id": "luckytreasure",
+    "name": "Lucky Treasure",
+    "ko": "행운의 보물",
+    "desc": "On 3-5, all players gain a Radiant Lucky Item Chest.",
+    "effect": "3-5에 모두 아이템 재료 3개",
+    "value": 3,
+    "estimated": true
+   },
+   {
+    "id": "starattraction",
+    "name": "Star Attraction",
+    "ko": "스타 등장",
+    "desc": "Gain a 5-cost champion holding a recommended item that cannot be fielded until Stage 4-6.",
+    "effect": "4-6에 5코스트 유닛 + 아이템 1개",
+    "estimated": false
+   },
+   {
+    "id": "superstar",
+    "name": "Superstar",
+    "ko": "슈퍼스타",
+    "desc": "Gain another copy of your starting champion every 3 combats (all combats count, 19.2).",
+    "effect": "전투 3번마다 시작 유닛 한 장 더 (19.2부터)",
+    "estimated": false,
+    "value": 3
+   },
+   {
+    "id": "crescendo",
+    "name": "Augment Crescendo",
+    "ko": "증강 크레셴도",
+    "desc": "Augments this game are Silver, Gold and Prismatic.",
+    "effect": "증강이 실버→골드→프리즘 순서",
+    "estimated": false
+   },
+   {
+    "id": "gwensgift",
+    "name": "Gwen's Gift",
+    "ko": "그웬의 선물",
+    "desc": "After the first 2 carousels, Gwen gifts players a component and a special pair of scissors.",
+    "effect": "처음 공동 선택 2번 뒤 아이템 재료 1개씩",
+    "estimated": true
+   },
+   {
+    "id": "scuttle",
+    "name": "Scuttle Party",
+    "ko": "바위게 파티",
+    "desc": "Non-player combat rounds are replaced with Scuttlecrabs that drop bonus loot.",
+    "effect": "몬스터 라운드마다 아이템 재료 1개 더",
+    "estimated": true
+   },
+   {
+    "id": "itemforge",
+    "name": "Item Forge",
+    "ko": "아이템 대장간",
+    "desc": "Now gives two random completed items and 2 reforgers on stage 3-3.",
+    "effect": "3-3에 완성 아이템 2개(재료 4개)",
+    "value": 4,
+    "estimated": false
+   }
+  ]
+ },
+ "stats": {
+  "note": "증강: 사이트 등급 글자(S+ 2.5, S 2, A 1, B 0, C -1)를 평균한 점수. 요약에서만 본 등급은 뺌. 아이템: metasrc 평균 등수(S·S+ 행만 공개)와 종합 점수. 아이템 보정은 평균 등수가 공개된 20개만 씀(종합 점수는 평균 등수와 상관 +0.59로 인기도 성격이라 안 씀).",
+  "sources": [
+   "https://tftanalytics.com/en/augments (2026-12-10)",
+   "https://www.metasrc.com/tft/tier-list/augments (2026-12-11)",
+   "https://www.metasrc.com/tft/tier-list/items (2026-12-11)"
+  ],
+  "augs": {
+   "rollingfordays": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "branchingout2": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "twinguardians": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "thedrop": {
+    "tftanalytics": "S",
+    "metasrc": null,
+    "score": 2
+   },
+   "componentbuffet": {
+    "tftanalytics": "A",
+    "metasrc": null,
+    "score": 1
+   },
+   "itemgrabbagi": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "smallgrabbag": {
+    "tftanalytics": null,
+    "metasrc": "S",
+    "score": 2
+   },
+   "pandorasitemsi": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "champdelivery": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "sliceoflife": {
+    "tftanalytics": null,
+    "metasrc": "S",
+    "score": 2
+   },
+   "knowledgedownload": {
+    "tftanalytics": "A",
+    "metasrc": "B",
+    "score": 0.5
+   },
+   "ironassets": {
+    "tftanalytics": null,
+    "metasrc": "S+",
+    "score": 2.5
+   },
+   "kickstart": {
+    "tftanalytics": null,
+    "metasrc": "S",
+    "score": 2
+   },
+   "latentforge": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "beltsmith": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "swordsmith": {
+    "tftanalytics": null,
+    "metasrc": "S+",
+    "score": 2.5
+   },
+   "staffsmith": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "tankapprentice": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "marksmanapprentice": {
+    "tftanalytics": null,
+    "metasrc": "B",
+    "score": 0
+   },
+   "glasscannoni": {
+    "tftanalytics": null,
+    "metasrc": "S",
+    "score": 2
+   },
+   "34time": {
+    "tftanalytics": "A",
+    "metasrc": null,
+    "score": 1
+   },
+   "kingslayer": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "backupbows": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   },
+   "calculatedloss": {
+    "tftanalytics": "S",
+    "metasrc": "S",
+    "score": 2
+   },
+   "epicrolldown": {
+    "tftanalytics": "S",
+    "metasrc": null,
+    "score": 2
+   },
+   "prismaticticket": {
+    "tftanalytics": "S",
+    "metasrc": "A",
+    "score": 1.5
+   },
+   "promisedprotection": {
+    "tftanalytics": "S",
+    "metasrc": null,
+    "score": 2
+   },
+   "thetraittree": {
+    "tftanalytics": "S",
+    "metasrc": null,
+    "score": 2
+   },
+   "thedropii": {
+    "tftanalytics": "S",
+    "metasrc": null,
+    "score": 2
+   },
+   "advancedloan": {
+    "tftanalytics": "A",
+    "metasrc": null,
+    "score": 1
+   },
+   "advancedloan2": {
+    "tftanalytics": "B",
+    "metasrc": "B",
+    "score": 0
+   },
+   "invested": {
+    "tftanalytics": "A",
+    "metasrc": "S",
+    "score": 1.5
+   },
+   "invested2": {
+    "tftanalytics": "B",
+    "metasrc": "A",
+    "score": 0.5
+   },
+   "hedgefund": {
+    "tftanalytics": "B",
+    "metasrc": "B",
+    "score": 0
+   },
+   "moneyhungry": {
+    "tftanalytics": "B",
+    "metasrc": "B",
+    "score": 0
+   },
+   "moneymonsoon": {
+    "tftanalytics": "B",
+    "metasrc": "S+",
+    "score": 1.25
+   },
+   "capitalgainsii": {
+    "tftanalytics": "B",
+    "metasrc": "A",
+    "score": 0.5
+   },
+   "boosterpack": {
+    "tftanalytics": "A",
+    "metasrc": null,
+    "score": 1
+   },
+   "boosterpack2": {
+    "tftanalytics": "A",
+    "metasrc": "C",
+    "score": 0
+   },
+   "boosterpack3": {
+    "tftanalytics": "A",
+    "metasrc": "A",
+    "score": 1
+   },
+   "worththewaitii": {
+    "tftanalytics": "A",
+    "metasrc": "B",
+    "score": 0.5
+   },
+   "glasscannonii": {
+    "tftanalytics": "A",
+    "metasrc": "S+",
+    "score": 1.75
+   },
+   "levelup": {
+    "tftanalytics": "B",
+    "metasrc": "S+",
+    "score": 1.25
+   },
+   "cyberneticimplants": {
+    "tftanalytics": "B",
+    "metasrc": "A",
+    "score": 0.5
+   },
+   "cyberneticuplink": {
+    "tftanalytics": "B",
+    "metasrc": "A",
+    "score": 0.5
+   },
+   "baronslair": {
+    "tftanalytics": "S",
+    "metasrc": "A",
+    "score": 1.5
+   },
+   "holdtheline": {
+    "tftanalytics": "S",
+    "metasrc": "B",
+    "score": 1
+   },
+   "prismaticdestiny": {
+    "tftanalytics": "A",
+    "metasrc": null,
+    "score": 1
+   },
+   "golddestiny": {
+    "tftanalytics": "B",
+    "metasrc": null,
+    "score": 0
+   },
+   "starpower": {
+    "tftanalytics": "S",
+    "metasrc": "S+",
+    "score": 2.25
+   },
+   "painintopassion": {
+    "tftanalytics": "S",
+    "metasrc": "S",
+    "score": 2
+   },
+   "lifeguardonduty": {
+    "tftanalytics": "B",
+    "metasrc": null,
+    "score": 0
+   },
+   "axecrescendo": {
+    "tftanalytics": "C",
+    "metasrc": "S+",
+    "score": 0.75
+   },
+   "bitemarks": {
+    "tftanalytics": null,
+    "metasrc": "S",
+    "score": 2
+   },
+   "feelinglucky2": {
+    "tftanalytics": null,
+    "metasrc": "A",
+    "score": 1
+   }
+  },
+  "items": {
+   "deathblade": {
+    "avgPlace": null,
+    "score": 59.74
+   },
+   "giantslayer": {
+    "avgPlace": 4.25,
+    "score": 64.41
+   },
+   "hextechgunblade": {
+    "avgPlace": null,
+    "score": 59.51
+   },
+   "spearofshojin": {
+    "avgPlace": 4.29,
+    "score": 75.93
+   },
+   "edgeofnight": {
+    "avgPlace": null,
+    "score": 60.65
+   },
+   "bloodthirster": {
+    "avgPlace": 4.17,
+    "score": 65.4
+   },
+   "steraksgage": {
+    "avgPlace": 4.09,
+    "score": 62.35
+   },
+   "infinityedge": {
+    "avgPlace": 4.29,
+    "score": 76.96
+   },
+   "redbuff": {
+    "avgPlace": null,
+    "score": 60.08
+   },
+   "guinsoosrageblade": {
+    "avgPlace": 4.33,
+    "score": 81.28
+   },
+   "voidstaff": {
+    "avgPlace": 4.06,
+    "score": 66.45
+   },
+   "titansresolve": {
+    "avgPlace": null,
+    "score": 61.32
+   },
+   "krakensfury": {
+    "avgPlace": null,
+    "score": 57.2
+   },
+   "nashorstooth": {
+    "avgPlace": null,
+    "score": 55.32
+   },
+   "lastwhisper": {
+    "avgPlace": 4.24,
+    "score": 66.66
+   },
+   "rabadonsdeathcap": {
+    "avgPlace": 4.1,
+    "score": 61.82
+   },
+   "archangelsstaff": {
+    "avgPlace": null,
+    "score": 58.33
+   },
+   "crownguard": {
+    "avgPlace": 4.08,
+    "score": 63.38
+   },
+   "ionicspark": {
+    "avgPlace": null,
+    "score": 55.85
+   },
+   "morellonomicon": {
+    "avgPlace": 4.01,
+    "score": 65.05
+   },
+   "jeweledgauntlet": {
+    "avgPlace": 4.25,
+    "score": 78.98
+   },
+   "bluebuff": {
+    "avgPlace": 4.14,
+    "score": 64.28
+   },
+   "protectorsvow": {
+    "avgPlace": null,
+    "score": 59.48
+   },
+   "adaptivehelm": {
+    "avgPlace": null,
+    "score": 59.51
+   },
+   "spiritvisage": {
+    "avgPlace": 4.22,
+    "score": 76.85
+   },
+   "handofjustice": {
+    "avgPlace": 4.2,
+    "score": 66.12
+   },
+   "bramblevest": {
+    "avgPlace": null,
+    "score": 55.52
+   },
+   "gargoylestoneplate": {
+    "avgPlace": 4.28,
+    "score": 96.26
+   },
+   "sunfirecape": {
+    "avgPlace": 4.23,
+    "score": 66.32
+   },
+   "steadfastheart": {
+    "avgPlace": null,
+    "score": 56.5
+   },
+   "dragonsclaw": {
+    "avgPlace": null,
+    "score": 58.41
+   },
+   "evenshroud": {
+    "avgPlace": null,
+    "score": 56.92
+   },
+   "quicksilver": {
+    "avgPlace": null,
+    "score": 51.63
+   },
+   "warmogsarmor": {
+    "avgPlace": 4.19,
+    "score": 78.4
+   },
+   "strikersflail": {
+    "avgPlace": 4.16,
+    "score": 63.07
+   },
+   "thiefsgloves": {
+    "avgPlace": 3.86,
+    "score": 65.05
+   }
+  }
+ },
+ "itemCalib": {
+  "giantslayer": 0.673,
+  "spearofshojin": 0.585,
+  "bloodthirster": 1.176,
+  "steraksgage": 1.447,
+  "infinityedge": 0.692,
+  "guinsoosrageblade": 0.3,
+  "voidstaff": 1.44,
+  "lastwhisper": 0.733,
+  "rabadonsdeathcap": 0.998,
+  "crownguard": 1.299,
+  "morellonomicon": 1.669,
+  "jeweledgauntlet": 0.662,
+  "bluebuff": 1.05,
+  "spiritvisage": 1.164,
+  "handofjustice": 1.016,
+  "gargoylestoneplate": 0.835,
+  "sunfirecape": 1.209,
+  "warmogsarmor": 1.258,
+  "strikersflail": 1.6,
+  "thiefsgloves": 2.37
+ },
+ "augCalib": {
+  "rollingfordays": 1.41,
+  "branchingout2": -0.12,
+  "twinguardians": -4.72,
+  "componentbuffet": 0.65,
+  "itemgrabbagi": -2.16,
+  "smallgrabbag": 4.53,
+  "pandorasitemsi": 4.68,
+  "champdelivery": -7.81,
+  "sliceoflife": 1.51,
+  "knowledgedownload": -6.82,
+  "ironassets": 3.17,
+  "latentforge": -0.37,
+  "beltsmith": 1.4,
+  "swordsmith": 4.83,
+  "staffsmith": 1.68,
+  "tankapprentice": 1.3,
+  "marksmanapprentice": -2.63,
+  "glasscannoni": -1.69,
+  "34time": -0.27,
+  "kingslayer": -1.85,
+  "backupbows": 3.36,
+  "epicrolldown": 3.04,
+  "promisedprotection": -2.1,
+  "thetraittree": 1.33,
+  "advancedloan": -8.23,
+  "advancedloan2": -13.48,
+  "invested": -12.88,
+  "invested2": -11.68,
+  "hedgefund": -11.68,
+  "moneyhungry": -9.11,
+  "moneymonsoon": -12.94,
+  "capitalgainsii": -1.37,
+  "boosterpack": -3.11,
+  "boosterpack2": -12.06,
+  "boosterpack3": -15,
+  "worththewaitii": -9.17,
+  "glasscannonii": -7.29,
+  "levelup": -7.28,
+  "cyberneticimplants": -10.54,
+  "cyberneticuplink": -8.43,
+  "baronslair": 1.53,
+  "holdtheline": -8.69,
+  "golddestiny": -5.16,
+  "starpower": 4.63,
+  "painintopassion": 3.17,
+  "feelinglucky2": -5.78,
+  "thedropii": 3.91
+ },
+ "traits_koSource": "data/factcheck/traits_ko.csv (seemeta 한국어 특성 목록, 2026-12-11)",
+ "unlocks": {
+  "Kobuko": {
+   "ko": "2성 직스에게 아이템 1개를 들려 전투에 내보내기",
+   "rule": {
+    "t": "star",
+    "c": [
+     "Ziggs"
+    ],
+    "s": 2,
+    "items": 1
+   },
+   "src": "A,B,C"
+  },
+  "Ashe": {
+   "ko": "비치 팝 챔피언에게 아이템 2개를 들려 전투에 내보내기",
+   "rule": {
+    "t": "traitItems",
+    "tr": [
+     "Beach Pop"
+    ],
+    "items": 2
+   },
+   "src": "A,B,C"
+  },
+  "Lulu": {
+   "ko": "하이퍼팝을 켠 상태로 하이퍼팝 챔피언이 스킬 10번 쓰기",
+   "rule": {
+    "t": "combatsWith",
+    "tr": [
+     "Hyperpop"
+    ],
+    "n": 3
+   },
+   "src": "B,C",
+   "approx": "하이퍼팝을 켜고 전투 3번으로 대신 셈"
+  },
+  "Samira": {
+   "ko": "클래식·반항아·트릭샷 챔피언에게 아이템 2개 들리기",
+   "rule": {
+    "t": "traitItems",
+    "tr": [
+     "Classical",
+     "Renegade",
+     "Trickshot"
+    ],
+    "items": 2
+   },
+   "src": "B,C"
+  },
+  "Seraphine": {
+   "ko": "스테이지 2 공동 선택 전까지 상점 새로고침 4번",
+   "rule": {
+    "t": "rerollsBefore",
+    "n": 4,
+    "before": "2-4"
+   },
+   "src": "A,B,C"
+  },
+  "Tristana": {
+   "ko": "하이퍼팝을 켠 상태로 적 5명 처치",
+   "rule": {
+    "t": "combatsWith",
+    "tr": [
+     "Hyperpop"
+    ],
+    "n": 3
+   },
+   "src": "B,C",
+   "approx": "하이퍼팝을 켜고 전투 3번으로 대신 셈"
+  },
+  "Evelynn": {
+   "ko": "K/DA 또는 반항아 챔피언 서로 다른 3명을 보드에",
+   "rule": {
+    "t": "unique",
+    "tr": [
+     "K/DA",
+     "Renegade"
+    ],
+    "n": 3
+   },
+   "src": "B,C"
+  },
+  "Tibbers": {
+   "ko": "2성 애니에게 아이템 1개 들리기",
+   "rule": {
+    "t": "star",
+    "c": [
+     "Annie"
+    ],
+    "s": 2,
+    "items": 1
+   },
+   "src": "B,C"
+  },
+  "Alistar": {
+   "ko": "캐스터나 원거리 딜러에게 쇠사슬 조끼 (7레벨 이상)",
+   "rule": {
+    "t": "itemOnBack",
+    "item": "vest"
+   },
+   "src": "B,C",
+   "lv": 7,
+   "approx": "원거리(뒷줄) 챔피언에게 쇠사슬 조끼로 대신 셈"
+  },
+  "Alune": {
+   "ko": "하트스틸 또는 신동 챔피언 서로 다른 4명 (7레벨 이상)",
+   "rule": {
+    "t": "unique",
+    "tr": [
+     "Heartsteel",
+     "Prodigy"
+    ],
+    "n": 4
+   },
+   "src": "B,C",
+   "lv": 7
+  },
+  "Jinx": {
+   "ko": "이오닉 스파크 또는 히트메이커 챔피언에게 아이템 3개 (7레벨 이상)",
+   "rule": {
+    "t": "traitItems",
+    "tr": [
+     "Ionic Spark",
+     "Hitmaker"
+    ],
+    "items": 3
+   },
+   "src": "A,B,C",
+   "lv": 7
+  },
+  "Kayle": {
+   "ko": "펜타킬 또는 스위프트스트라이커 챔피언 서로 다른 4명 (7레벨 이상)",
+   "rule": {
+    "t": "unique",
+    "tr": [
+     "Pentakill",
+     "Swiftstriker"
+    ],
+    "n": 4
+   },
+   "src": "A,B,C",
+   "lv": 7
+  },
+  "Thresh": {
+   "ko": "클래식으로 적을 275초 동안 매혹",
+   "rule": {
+    "t": "combatsWith",
+    "tr": [
+     "Classical"
+    ],
+    "n": 4
+   },
+   "src": "B,C",
+   "approx": "클래식을 켜고 전투 4번으로 대신 셈"
+  },
+  "Vayne": {
+   "ko": "록·트릭샷 챔피언 별 합계 5 (7레벨 이상)",
+   "rule": {
+    "t": "stars",
+    "tr": [
+     "Rock",
+     "Trickshot"
+    ],
+    "n": 5
+   },
+   "src": "A,B,C",
+   "lv": 7
+  },
+  "Wukong": {
+   "ko": "자야가 보드에 있을 때 아군 피해 25,000",
+   "rule": {
+    "t": "combatsWith",
+    "c": [
+     "Xayah"
+    ],
+    "n": 3
+   },
+   "src": "B,C",
+   "approx": "자야를 올리고 전투 3번으로 대신 셈"
+  },
+  "Yasuo": {
+   "ko": "트루 데미지·학살자 챔피언 별 합계 6 (7레벨 이상)",
+   "rule": {
+    "t": "stars",
+    "tr": [
+     "True Damage",
+     "Slayer"
+    ],
+    "n": 6
+   },
+   "src": "B,C",
+   "lv": 7
+  },
+  "Zac": {
+   "ko": "비치 팝 또는 저거너트 챔피언 서로 다른 5명 (7레벨 이상)",
+   "rule": {
+    "t": "unique",
+    "tr": [
+     "Beach Pop",
+     "Juggernaut"
+    ],
+    "n": 5
+   },
+   "src": "A,B,C",
+   "lv": 7
+  },
+  "Akali (K/DA)": {
+   "ko": "K/DA 챔피언 별 합계 12 (트루 데미지 아칼리를 아직 안 열었을 때)",
+   "rule": {
+    "t": "stars",
+    "tr": [
+     "K/DA"
+    ],
+    "n": 12,
+    "excl": "Akali (True Damage)"
+   },
+   "src": "A,B,C"
+  },
+  "Akali (True Damage)": {
+   "ko": "트루 데미지 블링 320개 모으기 (K/DA 아칼리를 아직 안 열었을 때)",
+   "rule": {
+    "t": "combatsWith",
+    "tr": [
+     "True Damage"
+    ],
+    "n": 6,
+    "excl": "Akali (K/DA)"
+   },
+   "src": "A,B,C",
+   "approx": "트루 데미지를 켜고 전투 6번으로 대신 셈"
+  },
+  "Aphelios": {
+   "ko": "알룬 또는 요네를 2성으로",
+   "rule": {
+    "t": "star",
+    "c": [
+     "Alune",
+     "Yone"
+    ],
+    "s": 2,
+    "items": 0
+   },
+   "src": "B,C"
+  },
+  "Gwen": {
+   "ko": "이오닉 스파크 팬 응원 250번",
+   "rule": {
+    "t": "combatsWith",
+    "tr": [
+     "Ionic Spark"
+    ],
+    "n": 5
+   },
+   "src": "B,C",
+   "approx": "이오닉 스파크를 켜고 전투 5번으로 대신 셈"
+  },
+  "Janna": {
+   "ko": "자야가 보드에 있을 때 이자 25골드 받기",
+   "rule": {
+    "t": "interestWith",
+    "c": "Xayah",
+    "n": 25
+   },
+   "src": "A,B,C"
+  },
+  "Lee Sin": {
+   "ko": "자야가 보드에 있을 때 플레이어에게 피해 40",
+   "rule": {
+    "t": "dmgWith",
+    "c": "Xayah",
+    "n": 40
+   },
+   "src": "B,C"
+  },
+  "Mordekaiser": {
+   "ko": "펜타킬 챔피언 별 합계 9",
+   "rule": {
+    "t": "stars",
+    "tr": [
+     "Pentakill"
+    ],
+    "n": 9
+   },
+   "src": "B,C"
+  },
+  "Pyke": {
+   "ko": "골드 85 이상으로 전투 끝내기 (7레벨 이상)",
+   "rule": {
+    "t": "gold",
+    "n": 85
+   },
+   "src": "A,B,C",
+   "lv": 7
+  },
+  "Taliyah": {
+   "ko": "비치 팝 칸에 코스트마다 한 명씩 두고 전투 시작",
+   "rule": {
+    "t": "costsAll",
+    "tr": "Beach Pop"
+   },
+   "src": "B,C",
+   "approx": "비치 팝을 켜고 1~5코스트를 모두 올리면 해금으로 대신 셈"
+  },
+  "Teemo": {
+   "ko": "하이퍼팝 열광 900 모으기",
+   "rule": {
+    "t": "combatsWith",
+    "tr": [
+     "Hyperpop"
+    ],
+    "n": 6
+   },
+   "src": "B,C",
+   "approx": "하이퍼팝을 켜고 전투 6번으로 대신 셈"
+  },
+  "Vladimir": {
+   "ko": "앞쪽 두 줄에 챔피언 1명만 두기 (8레벨 이상)",
+   "rule": {
+    "t": "frontRows",
+    "max": 1
+   },
+   "src": "B,C",
+   "lv": 8
+  }
+ },
+ "unlocksSource": "hexandroll(19.1 게임 파일 기준, 처음 32명 → 지금 28명)·pivottft·tftanalytics 해금 안내, 2026-12-11 확인. 해금하면 그 판 동안 내 상점에 나옴(다음 상점 맨 오른쪽). 7코스트(바론·라칸·스미치·소나)는 연습기에 없음. 2026-12-13: 나서스·레나타·갈리오·신드라는 SeeMeta 해금 목록(32명)에 없고 사용자 실제 게임(5레벨 갈리오 보유)과 어긋나 해금 목록에서 뺌."
+}
