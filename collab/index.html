@@ -17,6 +17,8 @@ button.on{border-color:var(--col);background:#163447}
 .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px;max-height:430px;overflow:auto;margin-top:8px;padding:3px}
 .grp{display:block;width:100%;text-align:left;padding:7px 9px;background:#232038}.grp:hover,.grp:focus-visible{border-color:var(--col)}.grp.on{border-color:var(--col);background:#163447;box-shadow:0 0 0 1px var(--col)}
 .grp .mem{display:flex;gap:3px}.grp .m{width:46px;font-size:10.5px;line-height:1.2;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.grp .m i{display:block;width:36px;height:36px;margin:0 auto 2px;border:2px solid;border-radius:7px;overflow:hidden;background:#0d0c16}.grp .m svg{width:100%;height:100%;display:block}.grp .m.hit{color:var(--col);font-weight:700}
+.grp .m.cut{border-left:1px dashed #6d6796}
+.gsep{grid-column:1/-1;border-top:2px dashed #6d6796;margin-top:8px;padding-top:6px;font-size:13px;font-weight:700;color:var(--acc)}.gsep:first-child{border-top:0;margin-top:0;padding-top:0}
 .grp small{display:block;color:var(--dim);font-size:11.5px;margin-top:3px}
 .costh{grid-column:1/-1;font-size:12.5px;color:var(--dim);margin-top:4px}
 .u{width:62px;text-align:center;font-size:11.5px;position:relative;cursor:pointer;outline:none}
@@ -59,7 +61,7 @@ a{color:#9fc4ff}.foot{margin-top:30px;font-size:12.5px;color:var(--dim)}
   <div id="grpBox"><div class="row"><b>이번 판 콜라보 묶음을 누르면 바로 덱을 찾아요</b><input id="grpQ" type="search" placeholder="챔피언 이름으로 좁히기 (예: 크산테 아리)" aria-label="챔피언 이름으로 콜라보 묶음 좁히기" style="flex:1;min-width:200px;max-width:340px"></div>
   <div class="note" id="grpMsg" role="status"></div>
   <div class="groups" id="groups"></div>
-  <div class="note">나올 수 있는 묶음 40개 전부예요(op.gg, 19.2b 패치). 평균 등수는 콜라보 3명을 켠 판의 성적이고, 낮을수록 좋아요.</div></div>
+  <div class="note">나올 수 있는 묶음 40개 전부예요(op.gg, 19.2b 패치). 유닛 코스트 합이 낮은 순, 같으면 가나다순이에요. 평균 등수는 콜라보 3명을 켠 판의 성적이고, 낮을수록 좋아요.</div></div>
   <div class="row"><button id="clr">모두 지우기</button>
   <label class="note"><input type="checkbox" id="five"> 5코스트도 조합에 넣기</label>
   <label class="note"><input type="checkbox" id="lock"> 해금 유닛도 넣기</label></div>
@@ -692,15 +694,15 @@ function drawPicker(){let h='';for(const k of [1,2,3,4,5]){h+=`<div class="costh
   for(const c of D.champs.filter(c=>c.cost===k).sort((a,b)=>a.name.localeCompare(b.name,'ko'))){const on=mode==='mine'?owned.has(c.id):col.has(c.id);const tag=mode==='mine'?(owned.has(c.id)?'보유':''):(col.has(c.id)?'콜라보':c.locked?'해금':'');h+=unit(c,(on?'sel':'')+(c.locked?' dim':''),tag,col.has(c.id)?'co':'lk',`data-id="${c.id}"`);}}
   $('picker').innerHTML=h;$('selN').textContent=mode==='mine'?`(내 유닛 ${owned.size}명 선택)`:`(${col.size}명 선택 · 보통 5~6명)`;$('grpBox').style.display=mode==='mine'?'none':'';if(mode!=='mine')drawGroups();}
 $('picker').onclick=e=>{const u=e.target.closest('.u');if(!u)return;const id=u.dataset.id;if(mode==='mine'){owned.has(id)?owned.delete(id):owned.add(id);localStorage.setItem('smeechOwned',JSON.stringify([...owned]));}else{col.has(id)?col.delete(id):col.add(id);}drawPicker();};
-/* 콜라보 묶음 40개: 이름순으로 보여 주고, 누르면 바로 조합 찾기까지 */
+/* 콜라보 묶음 40개: 코스트 합 낮은 순 → 가나다순(카드 안 유닛도 코스트 → 가나다순)으로 보여 주고, 누르면 바로 조합 찾기까지 */
 const ko=(a,b)=>CH[a].name.localeCompare(CH[b].name,'ko');
-const GL=D.groups.map(g=>({...g,ids:g.ids.slice().sort(ko)})).sort((p,q)=>{for(let i=0;i<Math.min(p.ids.length,q.ids.length);i++){const c=ko(p.ids[i],q.ids[i]);if(c)return c;}return p.ids.length-q.ids.length;});
+const GL=D.groups.map(g=>({...g,ids:g.ids.slice().sort((a,b)=>CH[a].cost-CH[b].cost||ko(a,b)),sum:costOf(g.ids)})).sort((p,q)=>{if(p.sum!==q.sum)return p.sum-q.sum;for(let i=0;i<Math.min(p.ids.length,q.ids.length);i++){const c=ko(p.ids[i],q.ids[i]);if(c)return c;}return p.ids.length-q.ids.length;});
 const grank=g=>1+D.groups.filter(x=>x.avg<g.avg).length;
 const isGrp=g=>g.ids.length===col.size&&g.ids.every(i=>col.has(i));
 function drawGroups(){const ws=$('grpQ').value.trim().split(/[\s,]+/).filter(Boolean),hit=i=>ws.some(w=>CH[i].name.replace(/\s/g,'').includes(w));
   const picked=GL.some(isGrp)?[]:[...col];
   const show=GL.map((g,i)=>({g,i})).filter(({g})=>ws.every(w=>g.ids.some(i=>CH[i].name.replace(/\s/g,'').includes(w)))&&picked.every(i=>g.ids.includes(i)));
-  $('groups').innerHTML=show.length?show.map(({g,i})=>`<button type="button" class="grp ${isGrp(g)?'on':''}" data-g="${i}" aria-pressed="${isGrp(g)}"><span class="mem">${g.ids.map(x=>`<span class="m ${hit(x)||picked.includes(x)?'hit':''}" title="${CH[x].name}"><i style="border-color:${BC[CH[x].cost]}">${pic(CH[x])}</i>${CH[x].name}</span>`).join('')}</span><small>평균 ${g.avg.toFixed(2)}등 · 40개 중 ${grank(g)}위</small></button>`).join(''):'<div class="note">맞는 묶음이 없어요. 이름을 지우거나 아래에서 "모두 지우기"를 눌러 주세요.</div>';
+  $('groups').innerHTML=show.length?show.map(({g,i},k)=>`${!k||show[k-1].g.sum!==g.sum?`<div class="gsep">코스트 합 ${g.sum}</div>`:''}<button type="button" class="grp ${isGrp(g)?'on':''}" data-g="${i}" aria-pressed="${isGrp(g)}"><span class="mem">${g.ids.map((x,j)=>`<span class="m ${hit(x)||picked.includes(x)?'hit':''} ${j&&CH[g.ids[j-1]].cost!==CH[x].cost?'cut':''}" title="${CH[x].name}"><i style="border-color:${BC[CH[x].cost]}">${pic(CH[x])}</i>${CH[x].name}</span>`).join('')}</span><small>평균 ${g.avg.toFixed(2)}등 · 40개 중 ${grank(g)}위</small></button>`).join(''):'<div class="note">맞는 묶음이 없어요. 이름을 지우거나 아래에서 "모두 지우기"를 눌러 주세요.</div>';
   $('grpMsg').textContent=ws.length||picked.length?`${show.length}개로 좁혔어요.`:'';}
 $('grpQ').oninput=drawGroups;
 $('groups').onclick=e=>{const b=e.target.closest('.grp');if(!b)return;const g=GL[+b.dataset.g];col=new Set(g.ids);const y=$('groups').scrollTop;drawPicker();$('groups').scrollTop=y;$('grpMsg').textContent='덱 찾는 중… (몇 초 걸려요)';
