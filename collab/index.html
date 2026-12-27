@@ -48,7 +48,7 @@ button.on{border-color:var(--col);background:#163447}
 .u.own{color:var(--ok)}[data-own]{cursor:pointer}.ownbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}.when small.ownc,.ownc{font-weight:700;color:var(--ok);font-size:13px;margin-top:4px}.itl{margin:6px 0 4px;padding-left:20px;font-size:13.5px}.itl li{margin:2px 0}.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;margin:3px 4px 0 0;border:1px solid var(--line);background:#2b2742}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .emb{max-width:100%;min-width:0}.star{position:absolute;left:0;top:-7px;z-index:3;width:24px;height:24px;border-radius:50%;border:1px solid #6d6796;background:#1a1828;color:#8f88b5;font-size:14px;line-height:20px;padding:0;cursor:pointer}.star.on{background:var(--acc);color:#1a1206;border-color:var(--acc)}
 .must{align-items:flex-start;display:flex;flex-wrap:wrap;gap:6px;max-height:300px;overflow:auto;margin:8px 0;padding:2px}.mp{width:58px;padding:3px 0;background:none;border:1px solid transparent;border-radius:9px;font-size:11px;color:var(--ink);text-align:center;cursor:pointer;line-height:1.25}.mp i{display:block;width:40px;height:40px;margin:0 auto 2px;border:2px solid;border-radius:8px;overflow:hidden}.mp i>*{width:100%;height:100%;display:block}.mp.on{border-color:var(--acc);background:#3a2c12}
-.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.mrow b{color:var(--acc)}.tg{padding:6px 12px;font-size:13px}.tg[aria-pressed=true]{background:var(--ok);color:#06281a;border-color:var(--ok);font-weight:700}
+.seg[aria-pressed=true][data-as=must]{background:var(--acc);color:#1a1206;border-color:var(--acc)}.mp.ow{border-color:var(--ok);background:#12382a}#fitBox .must{max-height:216px}.fit{margin-top:10px;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:#2b2742;font-size:15px}.fit b.v{display:block;font-size:18px}.fit.ok{border-color:var(--ok)}.fit.ok b.v{color:var(--ok)}.fit.no{border-color:var(--pink)}.fit.no b.v{color:var(--pink)}.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.mrow b{color:var(--acc)}.tg{padding:6px 12px;font-size:13px}.tg[aria-pressed=true]{background:var(--ok);color:#06281a;border-color:var(--ok);font-weight:700}
 .verdict{margin-top:12px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#2b2742}.verdict b.v{font-size:19px;display:block;margin-bottom:2px}.verdict.go{border-color:var(--ok)}.verdict.go b.v{color:var(--ok)}.verdict.wait{border-color:var(--acc)}.verdict.wait b.v{color:var(--acc)}.verdict.stay{border-color:var(--col)}.verdict.stay b.v{color:var(--col)}
 .dock{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;gap:8px}.dock button{padding:12px 16px;font-size:15px;font-weight:800;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.55)}.reset{background:#e5383b!important;color:#fff!important;border:2px solid #ff8a8c!important;font-weight:800}.dock .pop{background:var(--acc);color:#1a1206;border:2px solid #ffd79a}
 @media(max-width:600px){.dock button{padding:9px 13px;font-size:13.5px}}
@@ -82,26 +82,26 @@ a{color:#9fc4ff}.foot{margin-top:30px;font-size:12.5px;color:var(--dim)}
   <div class="row" style="margin-top:10px"><button class="main" id="go">조합 찾기</button><span class="note" id="status"></span></div>
 </div>
 
-<h2 id="popH">★ 캐리·탱커가 떴을 때 / 꼭 넣을 유닛</h2>
-<div class="card" id="popBox">
-  <div class="row"><b>뜬 유닛을 누르세요 (최대 3명)</b><input id="mustQ" type="search" placeholder="이름으로 찾기 (예: 징크스)" aria-label="꼭 넣을 유닛 이름으로 찾기" style="flex:1;min-width:180px;max-width:300px"></div>
-  <div class="note">갈아탈지 바로 알려 주고, 스미치 덱을 찾을 때도 ★ 유닛은 모든 추천 덱에 꼭 들어가요. 아래 덱 초상화의 ★을 눌러도 똑같이 표시돼요.</div>
-  <div class="must" id="mustPick"></div>
-  <div id="mustSel"></div>
-  <div id="pivot"></div>
-</div>
-
 <div id="out" style="display:none">
 <h2>2. 9레벨 조합 고르기</h2>
-<div class="note">콜라보 3명 이상을 넣어 콜라보를 켜 두면서 9레벨에 일반 특성 9개를 켜는 조합이에요. <b>힘 점수</b>가 높은 순이에요. 힘 점수는 op.gg 메타 덱 성적(그 유닛이 핵심인 덱의 평균 등수)과 코스트로 매기고, 실제로 모을 수 있게 <b>코스트 분포</b>(9레벨 기준 1~2코 3명 이상, 3코는 2명 위주, 4코는 1~2명)를 맞춰요. 실제 승률이 아니라 대략적인 지표예요. 하나를 누르면 아래 빌드업이 바뀌어요. 파란 칸이 콜라보 챔피언이에요.</div>
+<div class="note">콜라보 3명 이상을 넣어 콜라보를 켜 두면서 9레벨에 일반 특성 9개를 켜는 조합이에요. 스미치가 나오면 재즈가 바로 켜지도록 <b>루시안이나 갈리오가 꼭</b> 들어가요. 재즈는 켜진 특성 1개마다 팀 체력과 피해를 1%씩 올리고, 3명이면 1.5%씩 올려요(SeeMeta 19.2). <b>힘 점수</b>가 높은 순이에요. 힘 점수는 op.gg 메타 덱 성적(그 유닛이 핵심인 덱의 평균 등수)과 코스트로 매기고, 실제로 모을 수 있게 <b>스미치를 넣은 뒤의 재즈 효과</b>도 더하고, <b>코스트 분포</b>(9레벨 기준 1~2코 3명 이상, 3코는 2명 위주, 4코는 1~2명)를 맞춰요. 실제 승률이 아니라 대략적인 지표예요. 하나를 누르면 아래 빌드업이 바뀌어요. 파란 칸이 콜라보 챔피언이에요.</div>
 <div class="note" id="ownNote" style="color:var(--acc);font-weight:700;min-height:1em"></div>
 <div class="opts" id="opts"></div>
 <h2>3. 단계별 빌드업</h2>
-<div class="ownbar"><span class="note" style="margin:0">체크리스트처럼 쓰세요: 이미 가진 유닛의 초상화를 누르면 <b style="color:var(--ok)">✓ 보유</b> 표시가 돼요. 다시 누르면 풀려요.</span><button id="replan" class="main" style="padding:6px 12px">가진 유닛으로 다시 짜기</button><button id="ownClr">보유 표시 모두 지우기</button><span class="note" id="replanMsg" style="margin:0;color:var(--acc);font-weight:700"></span></div>
-<div class="legend note"><span style="color:var(--ok)">■</span> 새로 넣기 · <span style="color:var(--acc)">■</span> 대기석에 들고 있기 · <span style="color:var(--col)">■</span> 콜라보 · 레벨업 시점은 추천기 결과에 맞춘 추정이에요</div>
+<div class="card" id="fitBox">
+  <div class="row"><b style="font-size:16px">가진 유닛 + 뜬 캐리로 스미치 덱 완성</b><input id="mustQ" type="search" placeholder="이름으로 찾기 (예: 징크스)" aria-label="유닛 이름으로 찾기" style="flex:1;min-width:160px;max-width:260px"></div>
+  <div class="mrow"><span class="note" style="margin:0">초상화를 누르면</span><button type="button" class="tg seg" data-as="must">★ 뜬 캐리·탱커</button><button type="button" class="tg seg" data-as="own">✓ 가진 유닛</button><span class="note" style="margin:0">둘 다 여러 명 고를 수 있어요 (합쳐서 9명까지)</span></div>
+  <div class="must" id="mustPick"></div>
+  <div class="mrow" id="chosen"></div>
+  <div id="fitRes" role="status"></div>
+  <div class="mrow"><button id="replan" class="main">이 유닛들로 덱 완성하기</button><button id="ownClr">고른 유닛 모두 지우기</button><span class="note" id="replanMsg" style="margin:0;color:var(--acc);font-weight:700"></span></div>
+  <details id="pivotWrap" style="margin-top:10px"><summary class="note" style="cursor:pointer;color:var(--acc)">참고: 스미치 말고 이 캐리 덱으로 갈아타는 건?</summary><div id="mustSel"></div><div id="pivot"></div></details>
+</div>
+<div class="legend note">아래 초상화를 누르면 <b style="color:var(--ok)">✓ 가진 유닛</b>, 왼쪽 위 ★을 누르면 <b style="color:var(--acc)">뜬 캐리</b>로 표시돼요. 다시 누르면 풀려요. · <span style="color:var(--col)">■</span> 콜라보</div>
+<div class="mrow" id="tabs" style="margin-bottom:8px"></div>
 <div class="steps" id="steps"></div>
-<h2>4. 10레벨 최종 덱 (4~5코스트만)</h2>
-<div class="note">위 빌드업으로 해금을 마친 뒤 10레벨에서 갈아탈 덱이에요. 스미치·소나 말고는 <b>4~5코스트만</b> 써요. 해금하고 나면 특성 9개나 콜라보를 맞출 필요가 없어서, 유닛 힘(코스트 + op.gg 메타 덱 성적)과 켜진 특성 수로 골랐어요. 해금 유닛은 빼고 계산했고, 점수가 비슷하면 서로 다른 유닛으로 짠 대안을 보여 줘요. 실제 승률이 아니라 대략적인 지표예요.</div>
+<h2>4. 10레벨 최종 덱 (4~5코스트 + 재즈)</h2>
+<div class="note">위 빌드업으로 해금을 마친 뒤 10레벨에서 갈아탈 덱이에요. 스미치·소나 말고는 <b>4~5코스트만</b> 쓰고, 재즈를 켜 줄 <b>루시안이나 갈리오</b>만 예외로 꼭 넣어요. 해금하고 나면 특성 9개나 콜라보를 맞출 필요가 없어서, 유닛 힘(코스트 + op.gg 메타 덱 성적)과 켜진 특성 수로 골랐어요. 해금 유닛은 빼고 계산했고, 점수가 비슷하면 서로 다른 유닛으로 짠 대안을 보여 줘요. 실제 승률이 아니라 대략적인 지표예요.</div>
 <h3 style="margin:14px 0 8px">스미치 + 소나 (10레벨, 10명)</h3><div class="grid2" id="finB"></div>
 <h3 style="margin:14px 0 8px">스미치만 열렸을 때 (10레벨, 10명)</h3><div class="grid2" id="finA"></div>
 <div class="card" style="margin-top:12px"><b>통계로 확인된 스미치 덱 (참고, 해금 유닛 포함)</b><div class="note" style="color:var(--ink)">
@@ -112,7 +112,7 @@ a{color:#9fc4ff}.foot{margin-top:30px;font-size:12.5px;color:var(--dim)}
 </div>
 
 <div class="dock"><button class="pop" id="goPop">★ 캐리 떴다</button><button class="reset" data-reset>↺ 리셋</button></div><div class="undo" id="undo" role="status">전부 지웠어요 <button id="undoB">되돌리기</button></div>
-<div class="foot">출처: <a href="https://op.gg/tft/meta-trends/comps" target="_blank" rel="noopener">op.gg 메타 덱(19.2b, 12-26)</a> · <a href="https://op.gg/tft/collab" target="_blank" rel="noopener">op.gg 콜라보 묶음</a> · <a href="https://www.mobafire.com/league-of-legends/news/tft-set-19-all-traits" target="_blank" rel="noopener">MOBAFire 세트 19 특성</a> · <a href="https://mobalytics.gg/tft/guides/set-19-unlock-smeech" target="_blank" rel="noopener">Mobalytics 스미치 해금</a> · <a href="https://seemeta.com/en/tft/set-19/unlocks" target="_blank" rel="noopener">SeeMeta 해금 목록</a> (해금 2026-12-13, 콜라보 묶음 2026-12-25 확인). 특성 수는 연습기 패치 자료(19.1c)로 계산해요.</div>
+<div class="foot">출처: <a href="https://seemeta.com/en/tft/set-19/synergies/Jazz" target="_blank" rel="noopener">SeeMeta 재즈</a> · <a href="https://op.gg/tft/meta-trends/comps" target="_blank" rel="noopener">op.gg 메타 덱(19.2b, 12-26)</a> · <a href="https://op.gg/tft/collab" target="_blank" rel="noopener">op.gg 콜라보 묶음</a> · <a href="https://www.mobafire.com/league-of-legends/news/tft-set-19-all-traits" target="_blank" rel="noopener">MOBAFire 세트 19 특성</a> · <a href="https://mobalytics.gg/tft/guides/set-19-unlock-smeech" target="_blank" rel="noopener">Mobalytics 스미치 해금</a> · <a href="https://seemeta.com/en/tft/set-19/unlocks" target="_blank" rel="noopener">SeeMeta 해금 목록</a> (해금 2026-12-13, 콜라보 묶음 2026-12-25 확인). 특성 수는 연습기 패치 자료(19.1c)로 계산해요.</div>
 </div>
 <script>/* 챔피언 초상화: 게임 그림을 쓰지 않고 코드로 직접 그린 자체 그림.
    빛과 그림자, 머리카락 결, 표정, 옷, 무기까지 그린다. 바깥에서 쓰는 방법은 Portraits.portrait(챔피언) 하나뿐이다.
@@ -693,7 +693,7 @@ const $=id=>document.getElementById(id);
 const BC={1:'var(--c1)',2:'var(--c2)',3:'var(--c3)',4:'var(--c4)',5:'var(--c5)',7:'#ff5a5a'};
 const CH={};D.champs.forEach(c=>CH[c.id]=c);CH.Sona={id:'Sona',name:'소나',cost:7,tr:[],look:['h','#7ec8e3','long','none'],sona:true};CH.Smeech={id:'Smeech',name:'스미치',cost:7,tr:['Jazz','Slayer'],look:['h','#3a2a4a','short','none'],smeech:true};
 const pic=c=>{try{return Portraits.portrait({id:c.id,look:c.look})}catch(e){return ''}};
-let rpList=null,rpIdx=0,mode='collab',emb=[],owned=new Set(),must=new Set(),mOpt={},keepOwn=false,curPool=[],col=new Set(), picks=[], cur=0;
+let rpList=null,rpIdx=0,mode='collab',emb=[],owned=new Set(),must=new Set(),mOpt={},pickAs='must',fitKey='',fitN=0,noCol=false,noAsh=false,curPool=[],col=new Set(), picks=[], cur=0;
 function unit(c,cls,tag,tcls,extra){const isC=col.has(c.id)||c.id==='Sona';
   const tip=`<span class="tip"><b>${c.name} · ${c.cost}코스트</b>${c.sona?'프로듀서 · 콜라보':c.smeech?'재즈 · 학살자':c.tr.map(t=>D.traits[t].name).join(' · ')}${isC?' · <span style="color:var(--col)">콜라보</span>':''}${c.locked?'<br><span style="color:var(--pink)">해금 필요</span>':''}</span>`;
   const own=!extra&&owned.has(c.id);if(!extra)extra=`data-own="${c.id}"`;
@@ -710,6 +710,11 @@ const BP=D.champs.filter(c=>c.tr.includes('Beach Pop')&&c.cost<=3&&!c.locked).ma
 /* 가진 유닛에 자야·애쉬가 있으면 오공·애쉬도 후보에 넣음 */
 const ownPool=pool=>{const p=owned.has('Xayah')?gfPool(pool):pool;return owned.has('Ashe')&&!p.includes('Ashe')?p.concat(['Ashe']):p;};
 const gfOk=x=>must.has('Wukong')||!x.ids.includes('Wukong')||x.ids.includes('Xayah');
+/* 재즈: 스미치 덱에는 루시안·갈리오 중 1명 이상 필수(사용자 결정). 재즈 2=켜진 특성 1개당 체력·피해 1%, 3명 이상=1.5% (SeeMeta 19.2) */
+const JZ=['Lucian','Galio'],hasJz=ids=>ids.some(i=>JZ.includes(i)),jzN=ids=>ids.filter(i=>CH[i].tr.includes('Jazz')).length;
+const jzPct=ids=>{const j=jzN(ids);return j<2?0:nAct(ids)*(j>=3?1.5:1);};
+/* 9명 덱에서 한 명을 빼고 스미치를 넣을 때 가장 좋은 자리 */
+function smeechIn(ids){let best=null;for(const u of ids){if(must.has(u))continue;const b=ids.filter(i=>i!==u).concat(['Smeech']),pct=jzPct(b),k=b.filter(i=>col.has(i)).length>=3,s=pct+(k?2:0)-0.1*CH[u].cost-0.2*(BONUS[u]||0);if(!best||s>best.s)best={out:u,ids:b,n:nAct(b),j:jzN(b),pct,k,s};}return best;}
 const costOf=ids=>ids.reduce((s,i)=>s+CH[i].cost,0);
 /* picker */
 function drawPicker(){let h='';for(const k of [1,2,3,4,5]){h+=`<div class="costh">${k}코스트</div>`;
@@ -736,7 +741,7 @@ function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;}}
 const BONUS=D.bonus;const curve=ids=>{const n=k=>ids.filter(i=>CH[i].cost===k).length,lo=ids.filter(i=>CH[i].cost<=2).length,hi=n(4)+n(5);
   return -50*Math.max(0,n(4)-2)-4*Math.max(0,1-n(4))-6*Math.max(0,hi-4)-8*Math.max(0,n(5)-1)-4*Math.max(0,3-lo)-3*Math.max(0,2-n(3))-3*Math.max(0,n(3)-2);};
 const power=ids=>{const cn=ids.filter(i=>col.has(i)).length;return ids.reduce((s,i)=>s+0.6*CH[i].cost+(BONUS[i]||0),0)+curve(ids)+(cn>=3?1.5*cn:0)+(cn>=5?3:0);};
-const val=ids=>Math.min(nAct(ids),9)*100+Math.min(ids.filter(i=>col.has(i)).length,3)*15+power(ids)-(needBP&&!hasBP(ids)?150:0);
+const val=ids=>Math.min(nAct(ids),9)*100+Math.min(ids.filter(i=>col.has(i)).length,3)*15+power(ids)-(needBP&&!hasBP(ids)?150:0)-(hasJz(ids)?0:150)+(jzN(ids)>=2?3:0);
 function search(size,pool,R,fixed){fixed=[...new Set([...must,...(fixed||[])])].slice(0,size-1);const out=new Map();
   for(let rep=0;rep<600;rep++){let b=fixed.slice();const colIn=pool.filter(id=>col.has(id)).sort(()=>R()-.5);
     if(rep%3===0)for(const x of colIn.slice(0,3))if(!b.includes(x)&&b.length<size)b.push(x);
@@ -744,7 +749,7 @@ function search(size,pool,R,fixed){fixed=[...new Set([...must,...(fixed||[])])].
     while(b.length<size){const x=pool[R()*pool.length|0];if(!b.includes(x))b.push(x);}
     let v=val(b);
     for(let it=0;it<600;it++){const i=fixed.length+(R()*(size-fixed.length)|0),x=pool[R()*pool.length|0];if(b.includes(x))continue;const nb=b.slice();nb[i]=x;const nv=val(nb);if(nv>=v){b=nb;v=nv;}}
-    if(nAct(b)>=9){const k=b.slice().sort().join(',');if(!out.has(k))out.set(k,{ids:b.slice(),c:costOf(b),p:power(b),colN:b.filter(x=>col.has(x)).length});}}
+    if(nAct(b)>=9&&hasJz(b)){const k=b.slice().sort().join(',');if(!out.has(k))out.set(k,{ids:b.slice(),c:costOf(b),p:power(b)+(size===9?0.6*(smeechIn(b)||{pct:0}).pct:0),colN:b.filter(x=>col.has(x)).length});}}
   return [...out.values()].sort((a,b)=>b.p-a.p||a.c-b.c);}
 /* 대안 고르기: 1위와 점수 차가 margin 안이면, 이미 고른 덱과 겹치는 유닛이 가장 적은 덱부터 */
 function pickDiverse(list,n,key,margin){if(!list.length)return [];key=key||'p';margin=margin==null?4:margin;const res=[list[0]];const top=list[0][key];
@@ -752,7 +757,7 @@ function pickDiverse(list,n,key,margin){if(!list.length)return [];key=key||'p';m
   while(res.length<n){let best=null,bo=1e9;for(const x of pool){if(res.includes(x))continue;const o=Math.max(...res.map(r=>ov(r,x)));if(o>=x.ids.length-1)continue;if(o<bo||(o===bo&&x[key]>best[key])){best=x;bo=o;}}
     if(!best){for(const x of list){if(res.length>=n)break;if(!res.includes(x)&&res.every(r=>ov(r,x)<x.ids.length-1))res.push(x);}break;}res.push(best);}
   return res;}
-$('go').onclick=()=>{rpList=null;if(mode==='mine'){$('status').textContent='찾는 중…';setTimeout(()=>{deckFind();$('status').textContent='';},20);return;}$('status').textContent='찾는 중…';if(!keepOwn){owned.clear();localStorage.removeItem('smeechOwned');}keepOwn=false;$('replanMsg').textContent='';$('ownNote').textContent='';setTimeout(()=>{
+$('go').onclick=()=>{rpList=null;if(mode==='mine'){$('status').textContent='찾는 중…';setTimeout(()=>{deckFind();$('status').textContent='';},20);return;}$('status').textContent='찾는 중…';owned.clear();must.clear();mOpt={};noCol=false;localStorage.removeItem('smeechOwned');$('replanMsg').textContent='';$('ownNote').textContent='';setTimeout(()=>{
   const pool=D.champs.filter(c=>(c.cost<=4||$('five').checked)&&(!c.locked||$('lock').checked)).map(c=>c.id);
   if(col.size<3){$('status').textContent='콜라보 챔피언을 3명 이상 골라 주세요. 콜라보는 3명부터 켜져야 소나 해금이 쌓여요.';return;}
   const found=search(9,pool,rng(12345)).filter(x=>x.colN>=3);
@@ -761,14 +766,14 @@ $('go').onclick=()=>{rpList=null;if(mode==='mine'){$('status').textContent='찾�
   if(!picks.some(p=>n4(p.ids)===1)){const o=found.find(x=>n4(x.ids)===1&&!picks.includes(x));if(o){if(picks.length>=4)picks[picks.length-1]=o;else picks.push(o);}}
   const fx=['Annie','Malzahar'].filter(i=>pool.includes(i));const noI=pickDiverse(search(9,pool,rng(4242),fx).filter(x=>x.colN>=3&&!picks.some(p=>p.ids.slice().sort().join()===x.ids.slice().sort().join())).sort((a,b)=>b.p-a.p).map(x=>Object.assign(x,{q:x.p,noItem:true})),2,'q',6);picks=picks.concat(noI);curPool=pool;
   const gpool=gfPool(pool);const gf=gpool.includes('Wukong')?pickDiverse(search(9,gpool,rng(777),['Xayah','Wukong']).filter(x=>x.colN>=3&&nAct(x.ids)>=9&&x.ids.filter(i=>CH[i].cost===4).length<=2).sort((a,b)=>b.p-a.p).map(x=>Object.assign(x,{q:x.p,gf:true})),2,'q',6):[];picks=picks.concat(gf);
-  needBP=true;let ash;try{ash=search(9,pool.includes('Ashe')?pool:pool.concat(['Ashe']),rng(2025),['Ashe']).filter(x=>x.colN>=3&&hasBP(x.ids)&&gfOk(x))[0];}finally{needBP=false;}if(ash)picks.unshift(Object.assign(ash,{q:ash.p,ash:true}));
-  if(!picks.length){$('status').textContent=must.size?mustWhy(pool):'콜라보 3명 이상으로 9개를 켜는 조합을 못 찾았어요. 5코스트·해금 유닛을 켜 보세요.';$('mustMsg')&&($('mustMsg').textContent=$('status').textContent);$('out').style.display='none';return;}
+  needBP=true;let ash;try{ash=search(9,pool.includes('Ashe')?pool:pool.concat(['Ashe']),rng(2025),['Ashe']).filter(x=>x.colN>=3&&hasBP(x.ids)&&gfOk(x))[0];}finally{needBP=false;}noAsh=!ash;if(ash)picks.unshift(Object.assign(ash,{q:ash.p,ash:true}));
+  if(!picks.length){$('status').textContent='콜라보 3명과 루시안·갈리오 중 1명을 넣고 9개를 켜는 조합을 못 찾았어요. 5코스트·해금 유닛을 켜 보세요.';$('out').style.display='none';return;}
   picks.forEach(p=>{p.colOn=active(p.ids).some(x=>x.t==='Collab');});
-  if($('mustMsg'))$('mustMsg').textContent=must.size?`★ ${mustNames()} 넣은 스미치 덱 ${picks.length}개를 아래에 띄웠어요.`:'';
   $('status').textContent=`조합 ${picks.length}개를 찾았어요. 콜라보 3명 이상(켜짐)을 유지하면서 9개를 켜는 가장 센 조합이에요.`+(emb.length?` 상징 반영: ${emb.map(t=>D.traits[t].name).join(', ')}.`:'');
-  cur=0;$('out').style.display='';drawOpts();drawSteps();drawFinal(pool);},20);};
-function drawOpts(){$('opts').innerHTML=picks.map((p,i)=>{const gsep=p.gf&&(i===0||!picks[i-1].gf)?'<div class="note" style="grid-column:1/-1;margin-top:6px"><b style="color:var(--acc)">자야가 일찍 나왔을 때 (고풍 2)</b>: 자야를 보드에 올려 두면 오공이 해금돼요(아군 피해 25,000, SeeMeta·hexandroll). 자야+오공으로 고풍 2를 켜는 덱이에요.</div>':'';const sep=p.noItem&&(i===0||!picks[i-1].noItem)?'<div class="note" style="grid-column:1/-1;margin-top:6px"><b style="color:var(--acc)">치감·방깎 템이 안 나올 때</b>: 스킬로 치유 감소를 거는 <b>애니</b>와 마법 저항 깎기를 거는 <b>말자하</b>를 넣은 덱이에요(tactics.tools). 방어력 깎기를 스킬로 거는 유닛은 없어서, 방어력 깎기는 템(최후의 속삭임·저녁갑주)으로만 돼요.</div>':'';const ids=p.ids.slice().sort((a,b)=>CH[a].cost-CH[b].cost||CH[a].name.localeCompare(CH[b].name,'ko'));
-  const f0=picks[0].ash?1:0;const asep=p.ash?'<div class="note" style="grid-column:1/-1"><b style="color:var(--acc)">애쉬 빌드업</b>: 비치 팝 유닛 한 명에게 템 2개를 끼워 싸우면 애쉬가 해금돼요. 애쉬로 초반을 버티고 스미치까지 가는 덱이에요.</div>':i===1&&f0?'<div class="note" style="grid-column:1/-1;margin-top:6px"><b style="color:var(--acc)">애쉬 없이 가는 덱</b></div>':'';return asep+gsep+sep+(`<div class="card opt ${i===cur?'cur':''}" data-i="${i}"><b>${p.ash?'애쉬 빌드업':p.gf?'자야 일찍 '+(i-picks.findIndex(x=>x.gf)+1):p.noItem?'치감·방깎 템 없을 때 '+(i-picks.findIndex(x=>x.noItem)+1):i===f0?'추천':'대안 '+(i-f0)}</b> <span class="note">· 힘 점수 ${p.p.toFixed(1)} · ${p.c}골드 · 콜라보 ${p.colN}명${p.colOn?' (콜라보 특성 켜짐)':''}</span>
+  cur=0;$('out').style.display='';fitKey='';drawMust();fitLive();drawOpts();drawSteps();drawFinal(pool);},20);};
+function drawOpts(){$('tabs').innerHTML=picks.length>1?'<span class="note" style="margin:0">덱 고르기:</span>'+picks.map((p,i)=>`<button type="button" class="tg" data-tab="${i}" aria-pressed="${i===cur}">${p.ash?'애쉬':p.fit?'덱 '+p.fit:p.gf?'자야 일찍':p.noItem?'치감·방깎':'일반'} · ${p.p.toFixed(1)}점</button>`).join(''):'';
+  $('opts').innerHTML=(noAsh&&!picks[0].fit?'<div class="note" style="grid-column:1/-1"><b style="color:var(--pink)">애쉬 빌드업은 이 콜라보에서 안 돼요.</b> 애쉬, 콜라보 3명, 루시안·갈리오를 같이 넣으면 특성이 8개까지만 켜져요.</div>':'')+picks.map((p,i)=>{const gsep=p.gf&&(i===0||!picks[i-1].gf)?'<div class="note" style="grid-column:1/-1;margin-top:6px"><b style="color:var(--acc)">자야가 일찍 나왔을 때 (고풍 2)</b>: 자야를 보드에 올려 두면 오공이 해금돼요(아군 피해 25,000, SeeMeta·hexandroll). 자야+오공으로 고풍 2를 켜는 덱이에요.</div>':'';const sep=p.noItem&&(i===0||!picks[i-1].noItem)?'<div class="note" style="grid-column:1/-1;margin-top:6px"><b style="color:var(--acc)">치감·방깎 템이 안 나올 때</b>: 스킬로 치유 감소를 거는 <b>애니</b>와 마법 저항 깎기를 거는 <b>말자하</b>를 넣은 덱이에요(tactics.tools). 방어력 깎기를 스킬로 거는 유닛은 없어서, 방어력 깎기는 템(최후의 속삭임·저녁갑주)으로만 돼요.</div>':'';const ids=p.ids.slice().sort((a,b)=>CH[a].cost-CH[b].cost||CH[a].name.localeCompare(CH[b].name,'ko'));
+  const f0=picks[0].ash?1:0;const asep=p.ash?'<div class="note" style="grid-column:1/-1"><b style="color:var(--acc)">애쉬 빌드업</b>: 비치 팝 유닛 한 명에게 템 2개를 끼워 싸우면 애쉬가 해금돼요. 애쉬로 초반을 버티고 스미치까지 가는 덱이에요.</div>':i===1&&f0?'<div class="note" style="grid-column:1/-1;margin-top:6px"><b style="color:var(--acc)">애쉬 없이 가는 덱</b></div>':'';return asep+gsep+sep+(`<div class="card opt ${i===cur?'cur':''}" data-i="${i}"><b>${p.fit?'완성 덱 '+p.fit:p.ash?'애쉬 빌드업':p.gf?'자야 일찍 '+(i-picks.findIndex(x=>x.gf)+1):p.noItem?'치감·방깎 템 없을 때 '+(i-picks.findIndex(x=>x.noItem)+1):i===f0?'추천':'대안 '+(i-f0)}</b> <span class="note">· 힘 점수 ${p.p.toFixed(1)} · ${p.c}골드 · 콜라보 ${p.colN}명${p.colOn?' (콜라보 특성 켜짐)':''}</span>${(z=>z?`<div class="note" style="margin:4px 0 0;color:var(--ok)">스미치 넣으면 재즈 ${z.j} · 특성 ${z.n}개 → 체력·피해 +${+z.pct.toFixed(1)}%</div>`:'')(smeechIn(p.ids))}
   <div class="mini">${ids.map(id=>`<span class="${col.has(id)?'c':''}">${CH[id].name}</span>`).join('')}</div></div>`);}).join('');}
 $('opts').onclick=e=>{const o=e.target.closest('.opt');if(!o)return;cur=+o.dataset.i;drawOpts();drawSteps();};
 /* 빌드업: 최종 조합에서 한 명씩 빼며 특성이 가장 많이 남는 부분집합 (비싼 유닛을 나중으로) */
@@ -784,7 +789,7 @@ function drawSteps(){const p=picks[cur],F=p.ids;
     {w:'4-1',s:'7레벨',ids:s7.ids,t:'7명으로 늘려요. 콜라보는 계속 켜 둬요.'},
     {w:'5-1',s:'8레벨',ids:s8.ids,t:'8명으로 늘려요. 남은 1명은 보이면 사서 대기석에 들고 있어요.'}];
   const nm=a=>a.slice().sort((x,y)=>CH[x].cost-CH[y].cost||ko(x,y)).map(i=>CH[i].name).join(' · ');const early=p.ash?asheEarly(F):null;
-  plan.push({w:'9레벨',s:'PvE 라운드 추천',ids:F,subs:true,ash:p.ash,t:(early?`<b style="color:var(--acc)">초반(5~6레벨)</b>: ${nm(early)}. 먼저 <b>${CH[early.bp].name}</b>에게 템 2개를 끼워 애쉬를 열어요(이겨야 열린다는 자료도 있으니 약한 상대일 때 하세요). 애쉬가 나오면 아래 템 순서대로 애쉬에게 몰아 주세요.<br><b style="color:var(--acc)">9레벨</b>: `:'')+'9명이 되면 9개가 켜져 스미치가 해금돼요. 8명만 있어도 괜찮으면 8명으로 가도 돼요. 다른 유닛을 골라서 9명을 채울 수도 있어요. 다음 상점에 스미치가 나오니 7골드 이상 남겨 두세요. 소나도 이때쯤 열려 있으면 좋아요.'});
+  plan.push({w:'9레벨',s:'PvE 라운드 추천',ids:F,subs:true,ash:p.ash,t:(early?`<b style="color:var(--acc)">초반(5~6레벨)</b>: ${nm(early)}. 먼저 <b>${CH[early.bp].name}</b>에게 템 2개를 끼워 애쉬를 열어요(이겨야 열린다는 자료도 있으니 약한 상대일 때 하세요). 애쉬가 나오면 아래 템 순서대로 애쉬에게 몰아 주세요.<br><b style="color:var(--acc)">9레벨</b>: `:'')+'9명이 되면 9개가 켜져 스미치가 해금돼요. 8명만 있어도 괜찮으면 8명으로 가도 돼요. 다른 유닛을 골라서 9명을 채울 수도 있어요. 다음 상점에 스미치가 나오니 7골드 이상 남겨 두세요.'+((z)=>z?` <b style="color:var(--ok)">스미치를 사면 ${jo(CH[z.out].name,'을','를')} 빼고 넣으세요: 재즈 ${z.j}명이 켜지고 특성 ${z.n}개라 팀 체력과 피해가 ${+z.pct.toFixed(1)}%씩 올라요.</b>`:'')(smeechIn(F))+' 소나도 이때쯤 열려 있으면 좋아요.'});
   const out=F.filter(i=>!col.has(i)&&!(p.noItem&&(i==='Annie'||i==='Malzahar'))).sort((a,b)=>(CH[a].cost+(BONUS[a]||0))-(CH[b].cost+(BONUS[b]||0)))[0]||F[0];
   plan.push({w:'10레벨',s:'마무리',ids:F.filter(i=>i!==out).concat(['Smeech','Sona']),t:`10레벨을 찍고 ${CH[out].name} 자리에 스미치와 소나를 넣어요(10명). 소나도 콜라보라 콜라보가 한 명 더 늘어요. 소나가 아직 안 열렸으면 ${CH[out].name} 자리를 그대로 두세요.`,done:true});
   let prev=[];$('steps').innerHTML=plan.filter(s=>s.w==='9레벨').map((st,k)=>{const nxt=plan[k+1];const hold=nxt?nxt.ids.filter(i=>!st.ids.includes(i)&&i!=='Smeech'&&i!=='Sona'):[];
@@ -800,7 +805,7 @@ function drawSteps(){const p=picks[cur],F=p.ids;
 function stepSubs(ids,ash){const base=ids.filter(i=>i!=='Smeech'&&i!=='Sona');const miss=base.filter(i=>!owned.has(i)&&!must.has(i));
   if(!miss.length)return `<div class="note" style="color:var(--ok);margin-top:6px">✓ 이 단계 유닛을 다 갖췄어요</div>`;
   const tgt=nAct(ids),need=Math.min(3,ids.filter(i=>col.has(i)||i==='Sona').length);
-  const rows=miss.map(u=>{const rest=ids.filter(i=>i!==u);const subs=curPool.filter(x=>!ids.includes(x)).map(x=>({x,b:rest.concat([x])})).filter(o=>nAct(o.b)>=tgt&&(!ash||hasBP(o.b))&&o.b.filter(i=>col.has(i)||i==='Sona').length>=need).sort((p,q)=>power(q.b)-power(p.b)).slice(0,4).map(o=>CH[o.x].name);
+  const rows=miss.map(u=>{const rest=ids.filter(i=>i!==u);const subs=curPool.filter(x=>!ids.includes(x)).map(x=>({x,b:rest.concat([x])})).filter(o=>nAct(o.b)>=tgt&&(!ash||hasBP(o.b))&&jzN(o.b)>=1&&o.b.filter(i=>col.has(i)||i==='Sona').length>=need).sort((p,q)=>power(q.b)-power(p.b)).slice(0,4).map(o=>CH[o.x].name);
     return `<tr><td>${CH[u].name}</td><td>${subs.length?subs.join(' · '):'<span style="color:var(--pink)">대신할 유닛 없음 (꼭 구해야 함)</span>'}</td></tr>`;}).join('');
   return `<details open style="margin-top:8px"><summary class="note" style="cursor:pointer;color:var(--acc)">아직 없는 ${miss.length}명 · 못 구하면 대신 쓸 유닛 (특성 ${tgt}개 유지)</summary><table class="subs">${rows}</table></details>`;}
 function subsHtml(F){const rows=F.slice().sort((a,b)=>CH[a].cost-CH[b].cost).map(u=>{const rest=F.filter(i=>i!==u);
@@ -810,13 +815,8 @@ function subsHtml(F){const rows=F.slice().sort((a,b)=>CH[a].cost-CH[b].cost).map
 drawPicker();
 document.querySelectorAll('.emb').forEach(sel=>{sel.innerHTML='<option value="">상징 없음</option>'+D.emblems.map(([t,r])=>`<option value="${t}">${D.traits[t].name} 상징 (${r})</option>`).join('');
   sel.onchange=()=>{emb=[...document.querySelectorAll('.emb')].map(x=>x.value).filter(Boolean);};});
-function toggleOwn(e){const u=e.target.closest('[data-own]');if(!u)return;const id=u.dataset.own;if(id==='Smeech'||id==='Sona')return;rpList=null;owned.has(id)?owned.delete(id):owned.add(id);
-  localStorage.setItem('smeechOwned',JSON.stringify([...owned]));if(picks.length)drawSteps();drawPivot();clearTimeout(window.__ct);window.__ct=setTimeout(countOwnDecks,400);document.querySelectorAll('#finA [data-own],#finB [data-own]').forEach(x=>x.classList.toggle('own',owned.has(x.dataset.own)));}
+function toggleOwn(e){const u=e.target.closest('[data-own]');if(!u)return;setUnit(u.dataset.own,'own');}
 $('pivot').addEventListener('click',toggleOwn);$('steps').addEventListener('click',toggleOwn);$('finA').addEventListener('click',toggleOwn);$('finB').addEventListener('click',toggleOwn);
-/* 지금 체크한 유닛을 고정했을 때, 스미치 해금(일반 특성 9개 + 콜라보 3명 이상)이 되는 후보 덱이 몇 개인지 */
-function countOwnDecks(){if(!curPool.length)return;const fixed=[...new Set([...must,...[...owned].filter(i=>ownPool(curPool).includes(i)&&i!=='Smeech'&&i!=='Sona')])].slice(0,8);
-  const n=search(9,ownPool(curPool),rng(31337),fixed).filter(x=>x.colN>=3&&nAct(x.ids)>=9&&gfOk(x)).length;
-  $('replanMsg').textContent=fixed.length?`가진 유닛 ${fixed.length}명 기준 해금 가능한 후보 덱 ${n}개를 찾았어요.`:'가진 유닛을 체크하면 해금 가능한 후보 덱 수가 떠요.';}
 /* 1번 항목 "내 덱" 모드: 고른 유닛을 보유로 보고, 콜라보를 세지 않고 9특성이 되는 덱을 찾는다 */
 $('modeBtn').onclick = () => {
   mode = mode === 'collab' ? 'mine' : 'collab';
@@ -840,27 +840,53 @@ function deckFind() {
   note('가진 유닛 ' + fixed.length + '명 기준으로 콜라보 없이 9특성이 되는 덱 ' + found.length + '개를 찾았어요. 새로 구할 유닛이 적은 순서예요.<br>' +
     rows.map((r, k) => (k + 1) + '. 새로 구할 ' + r.miss.length + '명: ' + (r.miss.map(i => CH[i].name).join(', ') || '없음') + ' (덱: ' + r.ids.map(i => CH[i].name).join(', ') + ')').join('<br>'));
 }
-/* 가진 유닛으로 다시 짜기: 후보 덱 목록(체크 수 옆 'N개'와 같은 목록)을 한 번 만들고, 누를 때마다 다음 4개, 끝나면 처음으로 돌아감 */
-$('replan').onclick=()=>{clearTimeout(window.__ct);const msg=t=>{$('replanMsg').textContent=t;};
-  if(!curPool.length){msg('먼저 위에서 "조합 찾기"를 눌러 주세요.');return;}
-  const fixed=[...new Set([...must,...[...owned].filter(i=>ownPool(curPool).includes(i)&&i!=='Smeech'&&i!=='Sona')])].slice(0,8);
-  if(!fixed.length){msg('보유 체크된 유닛이 없어요. 아래 빌드업에서 가진 유닛 초상화를 먼저 눌러 ✓ 보유로 표시하세요.');return;}
-  if(!rpList){const hi=ids=>ids.filter(i=>!owned.has(i)&&CH[i].cost>=4).length;
-    rpList=search(9,ownPool(curPool),rng(31337),fixed).filter(x=>x.colN>=3&&nAct(x.ids)>=9&&gfOk(x));
-    rpList.forEach(x=>{x.q=x.p-0.5*hi(x.ids);});rpList.sort((p,q)=>q.q-p.q);rpIdx=0;}
-  if(!rpList.length){msg('가진 유닛만으로는 9개를 켜는 조합을 못 찾았어요. 못 구한 유닛 중 "꼭 구해야 함"으로 뜬 것을 먼저 노리세요.');return;}
-  const n=rpList.length,k=Math.min(4,n),start=rpIdx%n;
-  picks=Array.from({length:k},(_,j)=>rpList[(start+j)%n]);rpIdx=(start+k)%n;
-  picks.forEach(p=>{p.colOn=active(p.ids).some(x=>x.t==='Collab');});
-  cur=0;drawOpts();drawSteps();
-  const nums=Array.from({length:k},(_,j)=>(start+j)%n+1).join(', ');
-  const t=`가진 유닛 ${fixed.length}명(${fixed.map(i=>CH[i].name).join(', ')})을 고정한 후보 덱 ${n}개 중 ${nums}번째예요. 다시 누르면 다음 덱, 끝까지 가면 처음부터 다시 돌아요.`;
-  msg(t);$('ownNote').textContent=t;
-  $('ownNote').scrollIntoView({behavior:'smooth',block:'center'});};
-$('ownClr').onclick=()=>{owned.clear();localStorage.removeItem('smeechOwned');drawPivot();if(picks.length)drawSteps();document.querySelectorAll('#finA .own,#finB .own').forEach(x=>x.classList.remove('own'));};
+/* ===== 가진 유닛 + 뜬 캐리로 스미치 덱 완성 =====
+   고른 유닛을 전부 고정하고 콜라보 → 루시안·갈리오 → 나머지 순으로 모든 경우를 확인해 "된다/안 된다"를 확실히 말함 */
+const fitF=()=>[...new Set([...must,...owned])].filter(i=>i!=='Smeech'&&i!=='Sona');
+const fitPool=F=>[...new Set([...(F.includes('Xayah')?gfPool(curPool):curPool),...F])];
+const TL=Object.keys(D.traits),TI={};TL.forEach((t,i)=>TI[t]=i);const TB=TL.map(t=>D.traits[t].uniq?99:D.traits[t].b0),CT={};D.champs.forEach(c=>CT[c.id]=c.tr.map(t=>TI[t]));
+function exactFit(F,needCol,first){const cnt=new Int16Array(TL.length),CI=TI.Collab,out=[],pool=fitPool(F).filter(i=>!F.includes(i));let on=0,best=0,done=false,left=first?4e6:4e7;
+  const inc=t=>{if(++cnt[t]===TB[t])on++;},dec=t=>{if(cnt[t]--===TB[t])on--;},add=i=>{CT[i].forEach(inc);if(col.has(i))inc(CI);},rem=i=>{CT[i].forEach(dec);if(col.has(i))dec(CI);};
+  emb.forEach(t=>inc(TI[t]));F.forEach(add);const cs=pool.filter(i=>col.has(i)),js=pool.filter(i=>JZ.includes(i)&&!col.has(i)),rs=pool.filter(i=>!col.has(i)&&!JZ.includes(i)),ch=[];
+  const rest=(s,l)=>{if(done)return;if(!l){if(on>best)best=on;if(on>=9){out.push(F.concat(ch));if(first||out.length>=30000)done=true;}return;}
+    if(on+3*l<9&&on+3*l<=best)return;if(--left<0){done=true;return;}for(let i=s;i<=rs.length-l;i++){add(rs[i]);ch.push(rs[i]);rest(i+1,l-1);ch.pop();rem(rs[i]);if(done)return;}};
+  const sub=(a,next)=>{const go=i=>{if(done||F.length+ch.length>9)return;if(i===a.length){next();return;}go(i+1);if(F.length+ch.length<9){add(a[i]);ch.push(a[i]);go(i+1);ch.pop();rem(a[i]);}};go(0);};
+  sub(cs,()=>{if(needCol&&F.concat(ch).filter(i=>col.has(i)).length<3)return;sub(js,()=>{if(hasJz(F)||hasJz(ch))rest(0,9-F.length-ch.length);});});return{out,best};}
+/* 완성 덱 목록 (센 순서, 4개씩 서로 다르게) */
+function fitList(F,needCol){if(F.length>9)return{list:[],n:0,best:0};let ids,best=0,n;
+  const e=exactFit(F,needCol);best=e.best;n=e.out.length;ids=e.out.map(b=>({b,v:power(b)})).sort((a,b)=>b.v-a.v).slice(0,240).map(x=>x.b);
+  const hi=b=>b.filter(i=>!F.includes(i)&&CH[i].cost>=4).length;let L=ids.map(b=>{const z=smeechIn(b),p=power(b)+0.6*(z?z.pct:0);return{ids:b,c:costOf(b),p,q:p-0.5*hi(b),colN:b.filter(i=>col.has(i)).length};}).sort((a,b)=>b.q-a.q);
+  const res=[];while(L.length){const g=pickDiverse(L,4,'q',6);res.push(...g);L=L.filter(x=>!g.includes(x));}return{list:res,n,best};}
+const fitOk=(F,needCol)=>F.length<=9&&exactFit(F,needCol,true).out.length>0;
+const nms=a=>a.map(i=>CH[i].name).join('·');
+/* 안 될 때: 캐리는 지키고 가진 유닛에서 최소로 뺄 사람을 찾음 */
+function fitWhy(F){if(F.length>9)return{over:true};const ms=[...must],os=F.filter(i=>!must.has(i));let drop=null;const test=d=>fitOk(F.filter(i=>!d.includes(i)),true);
+  const tryK=(a,k)=>{const rec=(s,c)=>{if(c.length===k)return test(c)?c.slice():null;for(let i=s;i<a.length;i++){c.push(a[i]);const r=rec(i+1,c);if(r)return r;c.pop();}return null;};return rec(0,[]);};
+  for(let k=1;k<=os.length&&!drop;k++)drop=tryK(os,k);const carryBad=!drop&&ms.length>0;const all=os.concat(ms);if(!drop)for(let k=1;k<all.length&&!drop;k++)drop=tryK(all,k);let wide=false;if(!$('five').checked||!$('lock').checked){const sv=curPool;try{curPool=D.champs.map(c=>c.id);wide=fitOk(F,true);}finally{curPool=sv;}}return{drop,carryBad,wide,free:fitOk(F,false)};}
+function fitBuild(){const F=fitF(),key=F.slice().sort().join()+'|'+noCol+'|'+emb.join();if(key!==fitKey){fitKey=key;const r=fitList(F,!noCol);rpList=r.list;fitN=r.n;rpIdx=0;rpList.best=r.best;}return F;}
+/* 고를 때마다 바로 된다/안 된다를 보여 줌 */
+function fitLive(){const box=$('fitRes');if(!curPool.length)return;const F=fitF();$('replan').disabled=!F.length;
+  if(!F.length){box.innerHTML='<div class="fit">지금 가진 유닛과 뜬 캐리를 고르면, 그 유닛들을 전부 넣고 스미치 덱이 되는지 바로 알려 줘요.</div>';return;}
+  fitBuild();if(fitN){$('replan').disabled=false;$('pivotWrap').open=false;const z=rpList[0],add=z.ids.filter(i=>!F.includes(i)).sort((a,b)=>CH[a].cost-CH[b].cost||ko(a,b));
+    box.innerHTML='<div class="fit ok"><b class="v">✓ 돼요! 완성되는 스미치 덱 '+fitN.toLocaleString()+(fitN>=30000?'개 이상':'개')+'</b>'+(add.length?'가장 센 덱은 <b>'+nms(add)+'</b> '+add.length+'명만 더 구하면 돼요.':'이미 9명이 다 모였어요.')+(noCol?' (콜라보는 포기한 덱이에요)':'')+'</div>';return;}
+  $('replan').disabled=true;const w=fitWhy(F);let t='<div class="fit no"><b class="v">✗ 안 돼요</b>';
+  if(w.over)t+='고른 유닛이 '+F.length+'명이에요. 9명까지만 넣을 수 있으니 '+(F.length-9)+'명을 빼 주세요.';
+  else{t+=jo(nms(F),'을','를')+' 전부 넣으면 콜라보 3명, 루시안·갈리오, 특성 9개를 같이 못 맞춰요.'+(rpList.best?' 특성이 '+rpList.best+'개까지만 켜져요.':'');
+    if(w.carryBad&&must.size>1)t+='<br>뜬 캐리끼리('+nms([...must])+') 한 스미치 덱에 같이 못 들어가요.';if(w.drop)t+='<br><b>'+jo(nms(w.drop),'을','를')+' 빼면 돼요.</b> <button type="button" class="tg" data-drop="'+w.drop.map(encodeURIComponent).join(',')+'">빼고 맞추기</button>';else t+='<br>이 콜라보에서는 이 유닛으로 스미치 덱을 만들 수 없어요.';
+    if(w.wide)t+='<br>5코스트나 해금 유닛까지 쓰면 돼요. <button type="button" class="tg" data-wide>그 덱 보기</button>';if(w.free)t+=' <button type="button" class="tg" data-nocol>콜라보를 포기하면 돼요: 그 덱 보기</button>';}
+  box.innerHTML=t+'</div>';$('pivotWrap').open=must.size>0;}
+function setUnit(id,as){if(id==='Smeech'||id==='Sona')return;const A=as==='must'?must:owned,B=as==='must'?owned:must;if(A.has(id))A.delete(id);else{B.delete(id);A.add(id);}afterPick();}
+function afterPick(){localStorage.setItem('smeechOwned',JSON.stringify([...owned]));noCol=false;const y=$('mustPick').scrollTop;drawMust();$('mustPick').scrollTop=y;$('replanMsg').textContent='';if(curPool.length)$('fitRes').innerHTML='<div class="fit">확인하는 중…</div>';if(picks.length)drawSteps();
+  document.querySelectorAll('#finA [data-own],#finB [data-own]').forEach(x=>x.classList.toggle('own',owned.has(x.dataset.own)));clearTimeout(window.__ct);window.__ct=setTimeout(fitLive,250);}
+/* 완성하기: 누를 때마다 다음 4개, 끝나면 처음부터 */
+$('replan').onclick=()=>{clearTimeout(window.__ct);if(!curPool.length||!fitF().length)return;const F=fitBuild();fitLive();if(!rpList.length)return;
+  const n=rpList.length,k=Math.min(4,n),start=rpIdx%n;picks=Array.from({length:k},(_,j)=>Object.assign(rpList[(start+j)%n],{fit:(start+j)%n+1}));rpIdx=(start+k)%n;picks.forEach(p=>{p.colOn=active(p.ids).some(x=>x.t==='Collab');});
+  cur=0;drawOpts();drawSteps();drawFinal(curPool);$('replanMsg').textContent=n>k?'덱 '+picks.map(p=>p.fit).join(', ')+'번이에요. 다시 누르면 다음 덱이 나와요.':'덱 '+n+'개가 전부예요.';$('ownNote').textContent='고른 유닛 '+nms(F)+'을(를) 전부 넣은 덱이에요.'.replace('을(를)',jo(CH[F[F.length-1]].name,'을','를').slice(-1));
+  $('fitRes').scrollIntoView({behavior:'smooth',block:'start'});};
+$('ownClr').onclick=()=>{owned.clear();must.clear();afterPick();};
 /* 최종 덱: 고정 유닛 + 나머지를 힘 점수 + 특성 수 + 콜라보 유지로 고름 */
 function finSearch(size,fixed,pool,R){fixed=fixed.concat([...must].filter(i=>!fixed.includes(i)));pool=pool.filter(i=>!fixed.includes(i));const out=new Map();const fv=ids=>{const all=fixed.concat(ids);const cn=all.filter(i=>col.has(i)||i==='Sona').length;
-    return ids.reduce((t,i)=>t+CH[i].cost+(BONUS[i]||0),0)+6*nAct(all);};const k=size-fixed.length;
+    return ids.reduce((t,i)=>t+CH[i].cost+(BONUS[i]||0),0)+6*nAct(all)+0.6*jzPct(all)-(hasJz(all)?0:150);};const k=size-fixed.length;
   for(let rep=0;rep<400;rep++){let b=[];const ci=pool.filter(i=>col.has(i)).sort(()=>R()-.5);for(const x of ci.slice(0,rep%2?3:5))if(b.length<k)b.push(x);
     while(b.length<k){const x=pool[R()*pool.length|0];if(!b.includes(x))b.push(x);}let v=fv(b);
     for(let it=0;it<500;it++){const i=R()*k|0,x=pool[R()*pool.length|0];if(b.includes(x))continue;const nb=b.slice();nb[i]=x;const nv=fv(nb);if(nv>=v){b=nb;v=nv;}}
@@ -869,7 +895,7 @@ function finSearch(size,fixed,pool,R){fixed=fixed.concat([...must].filter(i=>!fi
 function finCard(f,i){const ids=f.ids.slice().sort((a,b)=>CH[a].cost-CH[b].cost||CH[a].name.localeCompare(CH[b].name,'ko'));const a=active(f.ids).sort((x,y)=>y.n-x.n);
   return `<div class="card"><b>${i===0?'가장 센 덱':'대안 '+i}</b> <span class="note">· 특성 ${a.length}개</span><div class="units" style="margin-top:8px">${ids.map(id=>unit(CH[id],'',(col.has(id)||id==='Sona')?'콜라보':'',(col.has(id)||id==='Sona')?'co':'lk')).join('')}</div>
   <div class="tr">${a.map(x=>`<span class="${x.t==='Collab'?'co':''}">${D.traits[x.t].name}<em>${x.n}</em></span>`).join('')}</div>${itemHtml(f.ids)}</div>`;}
-function drawFinal(pool0){const R=rng(999);const pool=D.champs.filter(c=>c.cost>=4&&(!c.locked||$('lock').checked)).map(c=>c.id);$('finA').innerHTML=finSearch(10,['Smeech'],pool,R).map(finCard).join('');$('finB').innerHTML=finSearch(10,['Smeech','Sona'],pool,R).map(finCard).join('');}
+function drawFinal(pool0){const R=rng(999);const pool=D.champs.filter(c=>(c.cost>=4||JZ.includes(c.id))&&(!c.locked||$('lock').checked)).map(c=>c.id);$('finA').innerHTML=finSearch(10,['Smeech'],pool,R).map(finCard).join('');$('finB').innerHTML=finSearch(10,['Smeech','Sona'],pool,R).map(finCard).join('');}
 /* 템 순서: 메인 딜러 템 2개 → 탱커 1개 → 딜러 3번째 → 탱커 2번째 → 서브 딜러 1개 */
 const IT=D.items,RC=D.rec;const isTank=i=>(IT[i]||[]).slice(0,2).includes("Warmog's Armor");
 const WOUND={items:['Red Buff','Morellonomicon','Sunfire Cape'],units:['Annie','Twisted Fate']},SHRED={items:['Void Staff','Ionic Spark'],units:['Malzahar']},SUNDER={items:['Last Whisper','Evenshroud'],units:[]};
@@ -887,14 +913,13 @@ function itemHtml(ids,ash){const P=itemPlan(ids,ash);if(!P.seq.length)return '';
 /* ===== 캐리·탱커가 떴을 때: ★ 꼭 넣기 + 갈아탈지 판단 ===== */
 /* 받침에 맞는 조사 */
 const jo=(w,a,b)=>w+((w.charCodeAt(w.length-1)-44032)%28?a:b);
-const mustNames=()=>[...must].map(i=>CH[i].name).join('·');
-/* ★을 다 넣으면 왜 안 되는지: 한 명씩 빼 보며 원인을 찾음 */
-function mustWhy(pool){const all=[...must],bad=[];try{for(const m of all){must=new Set(all.filter(x=>x!==m));if(search(9,pool,rng(12345)).some(x=>x.colN>=3))bad.push(CH[m].name);}}finally{must=new Set(all);}
-  return `★ ${jo(mustNames(),'을','를')} 다 넣으면 콜라보 3명과 특성 9개를 같이 못 맞춰요. `+(all.length>1&&bad.length?`${bad.join(' 또는 ')}의 ★을 빼면 돼요.`:'★을 빼거나, 위의 갈아탈 덱으로 가세요.');}
 const POP=D.champs.slice().sort((a,b)=>a.cost-b.cost||a.name.localeCompare(b.name,'ko'));
 function drawMust(){const q=$('mustQ').value.replace(/\s/g,'');
-  $('mustPick').innerHTML=POP.filter(c=>!q||c.name.replace(/\s/g,'').includes(q)||must.has(c.id)).map(c=>`<button type="button" class="mp ${must.has(c.id)?'on':''}" data-must="${c.id}" aria-pressed="${must.has(c.id)}"><i style="border-color:${BC[c.cost]}">${pic(c)}</i>${must.has(c.id)?'★ ':''}${c.name}</button>`).join('');
-  document.querySelectorAll('.star').forEach(b=>{const on=must.has(b.dataset.must);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});drawPivot();}
+  $('mustPick').innerHTML=POP.filter(c=>!q||c.name.replace(/\s/g,'').includes(q)).map(c=>{const m=must.has(c.id),o=owned.has(c.id);return `<button type="button" class="mp ${m?'on':o?'ow':''}" data-pk="${c.id}" aria-pressed="${m||o}"><i style="border-color:${BC[c.cost]}">${pic(c)}</i>${m?'★ ':o?'✓ ':''}${c.name}</button>`;}).join('');
+  document.querySelectorAll('.seg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.as===pickAs));
+  const chip=(id,as)=>`<button type="button" class="tg" data-un="${as}" data-id="${id}" aria-label="${CH[id].name} 빼기" style="border-color:var(--${as==='must'?'acc':'ok'})">${as==='must'?'★':'✓'} ${CH[id].name} ✕</button>`;
+  $('chosen').innerHTML=[...must].map(i=>chip(i,'must')).concat([...owned].map(i=>chip(i,'own'))).join('');
+  document.querySelectorAll('.star').forEach(b=>{const on=must.has(b.dataset.must);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});$('pivotWrap').style.display=must.size?'':'none';if(!must.size)$('pivotWrap').open=false;drawPivot();}
 const tg=(k,id,t,on)=>`<button type="button" class="tg" data-tg="${k}" data-id="${id}" aria-pressed="${!!on}">${on?'✓ ':''}${t}</button>`;
 const opt=id=>mOpt[id]||(mOpt[id]={});
 /* 콜라보 덱 기준 등수: 고른 묶음의 op.gg 성적, 없으면 콜라보 전체 평균(SeeMeta 19.2, 4.66등) */
@@ -910,32 +935,30 @@ function pivotScore(d,o){const lead=d.core.slice().sort((a,b)=>(keyOf(d.c,a).tan
   if(k.tank){p-=1;why.push('탱커만 떠서 피해를 줄 캐리가 아직 없음');}if(gold){p+=1;why.push('골드 30 이상');}if(hp){p+=x.s2?1:-1;why.push(x.s2?'체력이 낮아 당장 센 2성이 필요':'체력이 낮은데 1성이라 갈아타면 더 약해짐');}
   return{p,lead,k,why};}
 function drawPivot(){const sel=$('mustSel'),box=$('pivot');if(!must.size){sel.innerHTML='';box.innerHTML='';return;}
-  sel.innerHTML=[...must].map(id=>`<div class="mrow"><b>★ ${CH[id].name}</b>${tg('s2',id,'2성',opt(id).s2)}${tg('it',id,'맞는 템 2개 이상',opt(id).it)}<button type="button" class="tg" data-must="${id}">빼기</button></div>`).join('')
+  sel.innerHTML=[...must].map(id=>`<div class="mrow"><b>★ ${CH[id].name}</b>${tg('s2',id,'2성',opt(id).s2)}${tg('it',id,'맞는 템 2개 이상',opt(id).it)}</div>`).join('')
     +`<div class="mrow"><span class="note" style="margin:0">지금 상황:</span>${tg('hp','','체력 40 이하',mOpt.hp)}${tg('gold','','골드 30 이상',mOpt.gold)}</div>
-    <div class="mrow"><button type="button" class="main" id="mustGo">★ 넣고 스미치 덱 찾기</button><span class="note" id="mustMsg" role="status" style="margin:0;color:var(--acc);font-weight:700">${col.size<3?'먼저 위에서 이번 판 콜라보 묶음을 고르세요.':''}</span></div>`;
-  const ds=pivotDecks(),nm=mustNames();
+`;
+  const ds=pivotDecks(),nm=nms([...must]);
   if(!ds.length){box.innerHTML=`<div class="verdict stay"><b class="v">지금 덱 유지</b>${nm}: 메타 덱에서 메인 캐리나 메인 탱커로 쓰이지 않는 유닛이에요. 갈아타지 말고 지금 덱에 끼워 넣으세요.</div>`;return;}
   const d=ds[0],r=pivotScore(d),L=CH[r.lead].name,role=r.k.tank?'메인 탱커':'메인 캐리',o=opt(r.lead);
   const need=[];if(r.p<4){const cs=[['s2','2성을 만들면'],['it','맞는 템 2개가 모이면'],['gold','골드 30 이상이면']].filter(([k])=>k==='gold'?!mOpt.gold:!o[k]);const base={s2:o.s2,it:o.it,hp:mOpt.hp,gold:mOpt.gold};
     const ok=a=>pivotScore(d,Object.assign({},base,...a.map(k=>({[k]:true})))).p>=4;const one=cs.filter(([k])=>ok([k]));if(one.length)need.push(one.map(x=>x[1]).join(' 또는 '));else for(let i=0;i<cs.length&&!need.length;i++)for(let j=i+1;j<cs.length;j++)if(ok([cs[i][0],cs[j][0]])){need.push(cs[i][1].replace(/면$/,'고')+' '+cs[j][1]);break;}}
   const deck=`${CH[d.c.key[0].id].name} 덱(${D.traits[d.c.t].name})`,v=r.p>=4?'go':r.p>=2?'wait':'stay';
   const head=v==='go'?`갈아타세요 → ${deck}`:v==='wait'?`${jo(L,'은','는')} 대기석에 두고, 지금 덱을 유지하세요`:'아직 갈아타지 마세요. 지금 덱 유지';
-  const more=v==='go'?(CH[r.lead].cost<=3?'리롤해서 핵심 유닛 2~3성을 먼저 만드세요.':'8레벨에서 나머지 핵심 유닛을 찾으세요.')+' 새 덱이 모일 때까지 콜라보 유닛은 하나씩만 바꾸세요.':need.length?`<b>${need[0]}</b> 갈아타세요.`:'다른 캐리가 더 뜨면 다시 눌러 보세요. 이 유닛은 아래 스미치 덱에 넣어 쓰면 돼요.';
+  const more=v==='go'?(CH[r.lead].cost<=3?'리롤해서 핵심 유닛 2~3성을 먼저 만드세요.':'8레벨에서 나머지 핵심 유닛을 찾으세요.')+' 새 덱이 모일 때까지 콜라보 유닛은 하나씩만 바꾸세요.':need.length?`<b>${need[0]}</b> 갈아타세요.`:'다른 캐리가 더 뜨면 다시 눌러 보세요. 이 유닛은 스미치 덱에 넣어 쓰면 돼요.';
   box.innerHTML=`<div class="verdict ${v}"><b class="v">${head}</b>${more}<div class="note" style="margin-top:4px">${L}: ${role} · 맞는 템: ${r.k.it.join(', ')}${r.why.length?'<br>판단 이유: '+r.why.join(' · '):''}<br>덱 평균 등수는 op.gg 통계이고, 갈아타는 기준은 공략 글을 참고한 제 추정이에요.</div></div>
   <div class="grid2" style="margin-top:10px">${ds.map((x,i)=>{const ids=x.c.ids.slice().sort((a,b)=>CH[a].cost-CH[b].cost||ko(a,b));
     return `<div class="card pdeck"><b>${i===0?'갈아탈 덱':'다른 선택 '+i}: ${CH[x.c.key[0].id].name} (${D.traits[x.c.t].name})</b><div class="note">평균 ${x.c.avg.toFixed(2)}등 · ${x.c.g.toLocaleString()}판${x.ov?' · 가진 유닛 '+x.ov+'명':''}</div><div class="units" style="margin-top:8px">${ids.map(id=>{const k=keyOf(x.c,id);return unit(CH[id],'',k?(k.tank?'탱커':'캐리'):CH[id].locked||id==='Smeech'?'해금':'',k?'co':'lk');}).join('')}</div>${x.c.key.map(k=>`<div class="note" style="margin-top:4px"><b style="color:var(--acc)">${CH[k.id].name}</b> ${k.it.join(' → ')}</div>`).join('')}</div>`;}).join('')}</div>`;}
-function toggleMust(id){if(must.has(id))must.delete(id);else{if(must.size>=3){if($('mustMsg'))$('mustMsg').textContent='최대 3명까지예요. 하나를 빼고 눌러 주세요.';return;}must.add(id);}rpList=null;const y=$('mustPick').scrollTop;drawMust();$('mustPick').scrollTop=y;
-  if(must.size&&$('mustMsg')&&picks.length)$('mustMsg').textContent='아래 스미치 덱에 반영하려면 왼쪽 버튼을 누르세요.';}
-document.addEventListener('click',e=>{const m=e.target.closest('[data-must]');if(m){e.stopPropagation();e.preventDefault();toggleMust(m.dataset.must);return;}
-  const t=e.target.closest('[data-tg]');if(t){const k=t.dataset.tg,o=t.dataset.id?opt(t.dataset.id):mOpt;o[k]=!o[k];const msg=$('mustMsg').textContent;drawPivot();$('mustMsg').textContent=msg;return;}
-  if(e.target.closest('#mustGo')){if(col.size<3){$('mustMsg').textContent='먼저 위에서 이번 판 콜라보 묶음을 고르세요.';return;}if(mode==='mine')$('modeBtn').onclick();$('mustMsg').textContent='덱 찾는 중… (10초쯤 걸려요)';keepOwn=true;$('go').onclick();return;}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-must]');if(m){e.stopPropagation();e.preventDefault();setUnit(m.dataset.must,'must');return;}
+  const g=e.target.closest('[data-pk],[data-as],[data-un],[data-drop],[data-nocol],[data-wide],[data-tab]');if(g){const x=g.dataset;if(x.pk){if(must.has(x.pk))setUnit(x.pk,'must');else if(owned.has(x.pk))setUnit(x.pk,'own');else setUnit(x.pk,pickAs);}else if(x.as){pickAs=x.as;drawMust();}else if(x.un)setUnit(x.id,x.un);else if(x.drop!=null){x.drop.split(',').map(decodeURIComponent).forEach(i=>{must.delete(i);owned.delete(i);});afterPick();}else if('wide' in x){$('five').checked=$('lock').checked=true;curPool=D.champs.map(c=>c.id);fitKey='';fitLive();$('replan').onclick();}else if('nocol' in x){noCol=true;fitLive();$('replan').onclick();}else{cur=+x.tab;drawOpts();drawSteps();}return;}
+  const t=e.target.closest('[data-tg]');if(t){const k=t.dataset.tg,o=t.dataset.id?opt(t.dataset.id):mOpt;o[k]=!o[k];drawPivot();return;}
   if(e.target.closest('[data-reset]'))resetAll();},true);
-$('mustQ').oninput=drawMust;$('goPop').onclick=()=>$('popH').scrollIntoView({behavior:'smooth',block:'start'});
+$('mustQ').oninput=drawMust;$('goPop').onclick=()=>{if($('out').style.display==='none'){$('grpMsg').textContent='먼저 이번 판 콜라보 묶음을 골라 주세요. 그다음 캐리를 고를 수 있어요.';$('grpBox').scrollIntoView({behavior:'smooth',block:'start'});return;}pickAs='must';drawMust();$('fitBox').scrollIntoView({behavior:'smooth',block:'start'});};
 /* 리셋: 콜라보·보유·★·상징·검색·결과를 모두 지움. 잘못 눌렀을 때 되돌리기 */
 let bak=null;function resetAll(){bak={col:[...col],owned:[...owned],must:[...must],mOpt:JSON.stringify(mOpt),emb:[...document.querySelectorAll('.emb')].map(x=>x.value),five:$('five').checked,lock:$('lock').checked,mode,picks,cur,curPool,out:$('out').style.display};
   if(mode==='mine')$('modeBtn').onclick();col.clear();owned.clear();must.clear();mOpt={};emb=[];document.querySelectorAll('.emb').forEach(x=>x.value='');$('five').checked=$('lock').checked=false;localStorage.removeItem('smeechOwned');picks=[];cur=0;curPool=[];rpList=null;clearTimeout(window.__ct);
-  ['grpQ','mustQ'].forEach(i=>$(i).value='');['status','replanMsg','ownNote','deckNote','pickHint'].forEach(i=>$(i).textContent='');['opts','steps','finA','finB'].forEach(i=>$(i).innerHTML='');$('out').style.display='none';drawPicker();drawMust();window.scrollTo({top:0,behavior:'smooth'});$('undo').style.display='flex';clearTimeout(window.__ut);window.__ut=setTimeout(()=>$('undo').style.display='none',8000);}
-$('undoB').onclick=()=>{if(!bak)return;const b=bak;bak=null;$('undo').style.display='none';if(b.mode==='mine')$('modeBtn').onclick();col=new Set(b.col);owned=new Set(b.owned);must=new Set(b.must);mOpt=JSON.parse(b.mOpt);document.querySelectorAll('.emb').forEach((x,i)=>x.value=b.emb[i]);emb=b.emb.filter(Boolean);$('five').checked=b.five;$('lock').checked=b.lock;picks=b.picks;cur=b.cur;curPool=b.curPool;$('out').style.display=b.out;drawPicker();if(picks.length&&b.out!=='none'){drawOpts();drawSteps();drawFinal(curPool);}drawMust();};
+  ['grpQ','mustQ'].forEach(i=>$(i).value='');['status','replanMsg','ownNote','deckNote','pickHint'].forEach(i=>$(i).textContent='');fitKey='';noCol=false;pickAs='must';['opts','steps','finA','finB','tabs','fitRes'].forEach(i=>$(i).innerHTML='');$('out').style.display='none';drawPicker();drawMust();window.scrollTo({top:0,behavior:'smooth'});$('undo').style.display='flex';clearTimeout(window.__ut);window.__ut=setTimeout(()=>$('undo').style.display='none',8000);}
+$('undoB').onclick=()=>{if(!bak)return;const b=bak;bak=null;$('undo').style.display='none';if(b.mode==='mine')$('modeBtn').onclick();col=new Set(b.col);owned=new Set(b.owned);must=new Set(b.must);mOpt=JSON.parse(b.mOpt);document.querySelectorAll('.emb').forEach((x,i)=>x.value=b.emb[i]);emb=b.emb.filter(Boolean);$('five').checked=b.five;$('lock').checked=b.lock;picks=b.picks;cur=b.cur;curPool=b.curPool;$('out').style.display=b.out;drawPicker();if(picks.length&&b.out!=='none'){drawOpts();drawSteps();drawFinal(curPool);}drawMust();fitLive();};
 drawMust();
-window.__t={pivot:()=>pivotDecks().map(d=>({n:d.c.key[0].id,avg:d.c.avg,p:pivotScore(d).p})),must:()=>[...must],owned:()=>[...owned],col:()=>[...col],comps:D.comps,item:itemHtml,plan:itemPlan,fin:()=>[...document.querySelectorAll('#finA .card,#finB .card')].map(c=>[...c.querySelectorAll('.u')].map(u=>u.textContent.replace(/콜라보|해금/g,'').trim().split(/(?=[가-힣])/)[0])),active,nAct,CH,setCol:a=>{col=new Set(a)},picks:()=>picks};
+window.__t={sm:smeechIn,fitN:()=>fitN,fitOk,fitF,setUnit,rp:()=>rpList,cp:()=>curPool,pivot:()=>pivotDecks().map(d=>({n:d.c.key[0].id,avg:d.c.avg,p:pivotScore(d).p})),must:()=>[...must],owned:()=>[...owned],col:()=>[...col],comps:D.comps,item:itemHtml,plan:itemPlan,fin:()=>[...document.querySelectorAll('#finA .card,#finB .card')].map(c=>[...c.querySelectorAll('.u')].map(u=>u.textContent.replace(/콜라보|해금/g,'').trim().split(/(?=[가-힣])/)[0])),active,nAct,CH,setCol:a=>{col=new Set(a)},picks:()=>picks};
 </script></body></html>
