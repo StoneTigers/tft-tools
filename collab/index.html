@@ -102,7 +102,7 @@ a{color:#9fc4ff}.foot{margin-top:30px;font-size:12.5px;color:var(--dim)}
 <div class="mrow" id="poolN" style="margin-bottom:8px"></div>
 <div class="steps" id="steps"></div>
 <h2>4. 스미치·소나 해금 뒤 최종 덱 (10레벨)</h2>
-<div class="note">위에서 고른 덱에서 그대로 이어지는 덱이에요. 재즈는 <b>스미치 + 루시안이나 갈리오 1명</b>으로 최소만 켜고, 나머지는 <b>4~5코스트</b>로 채워요. 3코스트 이상 콜라보 챔피언으로 가능하면 콜라보 3명도 켜요(소나도 콜라보라 2명만 더 있으면 돼요).</div>
+<div class="note">위에서 고른 덱에서 그대로 이어지는 덱이에요. 재즈는 <b>스미치 + 루시안이나 갈리오 1명</b>으로 최소만 켜고, 나머지는 <b>4~5코스트</b>로 가장 세게 채워요. 10레벨에는 콜라보를 억지로 켜지 않아요. 센 유닛만으로 3명이 되면 덤으로 켜져요.</div>
 <div id="finB" style="margin-top:8px"></div>
 <details id="finAw" style="margin-top:12px"><summary class="note" style="cursor:pointer;color:var(--acc)">소나를 못 열었을 때 덱 보기</summary><div id="finA" style="margin-top:8px"></div></details>
 <div class="card" style="margin-top:12px"><b>통계로 확인된 스미치 덱 (참고, 해금 유닛 포함)</b><div class="note" style="color:var(--ink)">
@@ -895,9 +895,9 @@ const colN=ids=>ids.filter(i=>col.has(i)||i==='Sona').length;
 function finScore(all,keep){let v=0;const cnt={};emb.forEach(t=>cnt[t]=(cnt[t]||0)+1);for(const i of all){v+=CH[i].cost*1.5+(BONUS[i]||0)+(keep.has(i)?2.5:0);for(const t of CH[i].tr)cnt[t]=(cnt[t]||0)+1;}
   for(const t in cnt){const T=D.traits[t];if(T.uniq)continue;const k=T.br.filter(b=>cnt[t]>=b).length;if(k)v+=2+3*(k-1);}
   const back=all.filter(i=>!isTank(i)&&i!=='Smeech'&&i!=='Sona').length;
-  return v+(colN(all)>=3?7:0)-1.5*balPen(all)-6*Math.max(0,2-back)-(hasJz(all)?0:200)-60*Math.max(0,jzN(all)-2)-(all.includes('Wukong')&&!all.includes('Xayah')&&!must.has('Wukong')?100:0);}
+  return v+(colN(all)>=3?2:0)-1.5*balPen(all)-6*Math.max(0,2-back)-(hasJz(all)?0:200)-60*Math.max(0,jzN(all)-2)-(all.includes('Wukong')&&!all.includes('Xayah')&&!must.has('Wukong')?100:0);}
 const finC={};
-function finPool(ids,out){return D.champs.filter(c=>c.id!==out&&(!c.tr.includes('Jazz')||JZ.includes(c.id))&&(c.cost>=4||JZ.includes(c.id)||(c.cost===3&&col.has(c.id)))&&(!c.locked||$('lock').checked||ids.includes(c.id)||owned.has(c.id))).map(c=>c.id);}
+function finPool(ids,out){return D.champs.filter(c=>c.id!==out&&(!c.tr.includes('Jazz')||JZ.includes(c.id))&&(c.cost>=4||JZ.includes(c.id))&&(!c.locked||$('lock').checked||ids.includes(c.id)||owned.has(c.id))).map(c=>c.id);}
 function finBest(ids,sona){const key=[ids.join(),sona,[...must].join(),[...owned].join(),$('lock').checked,emb.join(),[...col].join()].join('|');if(finC[key])return finC[key];
   const z=smeechIn(ids);if(!z)return null;const keep=new Set(z.ids),fixed=[...new Set(['Smeech'].concat(sona?['Sona']:[],[...must]))],pool=finPool(ids,z.out).filter(i=>!fixed.includes(i)),k=10-fixed.length,R=rng(999);let best=null;
   for(let rep=0;rep<30;rep++){let b=rep?[]:pool.filter(i=>keep.has(i)).slice(0,k);while(b.length<k){const x=pool[R()*pool.length|0];if(!b.includes(x))b.push(x);}
@@ -910,8 +910,8 @@ function finBest(ids,sona){const key=[ids.join(),sona,[...must].join(),[...owned
 function finCard(f,sona){const ids=f.ids.slice().sort((a,b)=>CH[a].cost-CH[b].cost||ko(a,b)),a=active(f.ids).sort((x,y)=>y.n-x.n),cn=colN(f.ids),ic=i=>`<span class="sw" style="border-color:${BC[CH[i].cost]}">${pic(CH[i])}</span>${CH[i].name}`;let n=0;
   const row=(t,h)=>`<li><span class="note" style="margin:0">${t}</span> ${h}</li>`;
   return `<div class="card"><b style="font-size:16px">${f.keep.length?'고른 덱에서 '+f.keep.length+'명은 그대로 써요':'고른 덱에서 모두 바꿔요'}</b> <span class="note">· ${balTxt(f.ids)} · 특성 ${a.length}개</span>
-  <div class="units" style="margin-top:10px">${ids.map(i=>unit(CH[i],'',f.keep.includes(i)?'그대로':(col.has(i)||i==='Sona')?'콜라보':CH[i].locked?'해금':'',f.keep.includes(i)?'kp':(col.has(i)||i==='Sona')?'co':'lk')).join('')}</div>
-  <div class="note" style="${cn>=3?'color:var(--ok)':''}">${cn>=3?'콜라보 '+cn+'명이 켜져 있어요 ('+nms(ids.filter(i=>col.has(i)||i==='Sona'))+').':'콜라보는 꺼져요. 이 묶음에는 같이 쓸 만한 고코스트 콜라보 챔피언이 모자라서 4~5코스트로 채웠어요.'}</div>
+  <div class="units" style="margin-top:10px">${ids.map(i=>unit(CH[i],'',f.keep.includes(i)?'그대로':cn>=3&&(col.has(i)||i==='Sona')?'콜라보':CH[i].locked?'해금':'',f.keep.includes(i)?'kp':cn>=3&&(col.has(i)||i==='Sona')?'co':'lk')).join('')}</div>
+  ${cn>=3?`<div class="note" style="color:var(--ok)">콜라보 ${cn}명도 덤으로 켜져요 (${nms(ids.filter(i=>col.has(i)||i==='Sona'))}).</div>`:''}
   <div class="tr">${a.map(x=>`<span class="${x.t==='Collab'?'co':''}">${D.traits[x.t].name}<em>${x.n}</em></span>`).join('')}</div>
   <div style="margin-top:10px"><b>바꾸는 순서</b><ol class="itl swl">${row('스미치가 열리면',ic(f.out)+' → '+ic('Smeech'))}${sona?row('10레벨에 소나가 열리면','빈자리에 '+ic('Sona')):f.add.map(i=>row('10레벨이 되면','빈자리에 '+ic(i))).join('')}${f.sw.map(([o,i])=>row('나오면',ic(o)+' → '+ic(i))).join('')}</ol></div>${carryItems(picks[cur],f)}</div>`;}
 /* 템 이어 가기: 남는 유닛은 템을 그대로 들고, 빠지는 유닛의 템은 추천 템이 가장 많이 겹치는 새 유닛에게 */
